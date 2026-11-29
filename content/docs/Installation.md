@@ -58,16 +58,19 @@ For the full integration walkthrough, see the [Streamer.bot guide](/docs/stream-
 
 ---
 
-## Importing the example actions
+## Importing the ready-made actions
 
-A starter Streamer.bot action is included in the application's `Streamer Kit/Streamerbot Example`
-folder:
+The application's `Streamer Kit/Streamerbot Example` folder has ready-made Streamer.bot actions for
+Twitch, YouTube and Kick events:
 
-1. Open the export file in the example folder.
-2. Select all of its contents and copy them.
-3. In Streamer.bot, choose **Import** and paste the contents.
-4. Confirm the import warning. Streamer.bot warns on any imported code by design; this is expected.
-5. Edit the imported sub-action to target the chain you want to trigger.
+1. Open `Stream Connector Actions (Streamer.bot import).txt` and copy all of it.
+2. In Streamer.bot, choose **Import** and paste it.
+3. Confirm the import warning. Streamer.bot warns on any imported code by design; this is expected.
+4. In Stream Connector, make a chain for each event you want, named like the action: `Twitch Sub`,
+   `Twitch Cheer`, `Kick Follow` and so on.
+
+The [Streamer.bot guide](/docs/stream-connector-dev-guide-streamer-bot#ready-made-actions) lists
+every action and the chain it runs.
 
 ---
 

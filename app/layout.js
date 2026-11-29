@@ -40,8 +40,8 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <div className="promo-banner">
-          <a href="https://www.lovense.com/r/2t6myx" target="_blank" rel="sponsored noopener">
-            <img border="0" width="728" height="90" alt="Lovense" src="https://cdn.lovense.com/UploadFiles/web/black-friday-2026/affiliate/phase2/toolkit-728x90.jpg?v=1288877560" />
+          <a href="https://www.lovense.com/r/g5u0l8" target="_blank" rel="sponsored noopener">
+            <img border="0" width="728" height="90" alt="Lovense" src="https://cdn.lovense.com/UploadFiles/web/affiliateMaterials/20250319/a7c754a50de846d6b59778cfc3a6abbf.jpg" />
           </a>
         </div>
         <header className="site-header">
@@ -53,6 +53,7 @@ export default function RootLayout({ children }) {
             <nav className="nav">
               <Link href="/docs">Docs</Link>
               <Link href="/docs/roadmap">Roadmap</Link>
+              <Link href="/toys">Toys</Link>
               <a href={SITE.links.wiki} target="_blank" rel="noopener noreferrer">Wiki</a>
               <a href={SITE.links.discord} target="_blank" rel="noopener noreferrer">Discord</a>
               <a href={SITE.links.vrchat} target="_blank" rel="noopener noreferrer">VRChat</a>

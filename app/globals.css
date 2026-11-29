@@ -207,6 +207,13 @@ a.card:hover {
 .cta-band h2 { margin: 0 0 10px; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; }
 .cta-band p { margin: 0 0 22px; color: var(--text-dim); }
 
+/* ---------- Toys ---------- */
+.device-list { display: grid; gap: 16px; max-width: 840px; margin: 0 auto; }
+.device-banner { display: block; margin: 0 0 16px; }
+.device-banner img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: var(--radius-sm); }
+.device .btn { margin-top: 14px; }
+.disclosure { max-width: 840px; margin: 0 auto; padding: 0 20px 48px; text-align: center; color: var(--text-faint); font-size: 0.85rem; }
+
 /* ---------- Docs ---------- */
 .docs-shell {
   display: grid;

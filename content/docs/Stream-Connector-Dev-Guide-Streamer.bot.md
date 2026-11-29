@@ -19,6 +19,35 @@ automatically with backoff, and never opens an inbound internet port.
 
 ---
 
+## Ready-made actions
+
+The easiest way to start. The application's `Streamer Kit/Streamerbot Example` folder has
+`Stream Connector Actions (Streamer.bot import).txt`. Copy all of it, choose **Import** in
+Streamer.bot, and paste it. Streamer.bot warns about imported code; that is expected.
+
+You get one action per event, all on a queue named **Stream Connector** so events go out in order.
+Each action runs the Stream Connector chain with the name below. Make the chains you want, or change
+the name at the top of an action's code. Capitals do not matter.
+
+| Action | Chain it runs |
+| --- | --- |
+| Twitch Follow, Sub, Resub, Gift Sub, Gift Bomb | `Twitch Follow`, `Twitch Sub`, `Twitch Resub`, `Twitch Gift Sub`, `Twitch Gift Bomb` |
+| Twitch Cheer, Raid, Hype Train Start | `Twitch Cheer`, `Twitch Raid`, `Twitch Hype Train` |
+| Twitch Reward Redemption | `Twitch Reward` |
+| YouTube Super Chat, Super Sticker, New Member, Gift Members, New Subscriber | `YouTube Super Chat`, `YouTube Super Sticker`, `YouTube New Member`, `YouTube Gift Members`, `YouTube Subscriber` |
+| Kick Follow, Sub, Resub, Gift Sub, Mass Gift, Kicks | `Kick Follow`, `Kick Sub`, `Kick Resub`, `Kick Gift Sub`, `Kick Mass Gift`, `Kick Kicks` |
+| Tools Test (no trigger) | `Test` |
+
+- A gift bomb runs its chain once. The single gift subs inside it are skipped, so devices do not fire
+  once per gift.
+- **Twitch Reward Redemption** needs a reward: open its trigger in Streamer.bot and pick one.
+- To pick a chain on the fly, set an argument named `chain` before the action's code step.
+- Every Streamer.bot argument is passed to the chain, along with the user, the platform and the
+  event name.
+- Use **Tools Test** to check the connection: make a chain named `Test`, then run the action.
+
+---
+
 ## Subscription
 
 On connect, Stream Connector sends this subscription request and listens only for general custom
@@ -58,7 +87,7 @@ Connector reads these fields from the broadcast `data` object:
 
 - **type** selects the event parser (use `external_hook` for the standard path)
 - **provider** is the routing namespace (`streamconnector` for chains)
-- **commandId** is the target chain's name, lower-cased
+- **commandId** is the target chain's name (capitals do not matter)
 - **context** is optional structured data, forwarded to the chain untouched
 
 All three of `type`, `provider`, and `commandId` are required, or the event is ignored.
@@ -147,12 +176,11 @@ public class CPHInline
    connects and subscribes.
 2. Create an action and add a trigger (for example, a Twitch channel-point reward or chat command).
 3. Add a **Execute C# Code** sub-action and paste the code above.
-4. Change `commandId` to the name of the chain you want to run, lower-cased.
+4. Change `commandId` to the name of the chain you want to run.
 5. Save and compile, then use **Test Trigger**. The chain runs and appears in the Stream Connector
    live log.
 
-A ready-made action is included in the application's `Streamer Kit/Streamerbot Example` folder; you
-can import it and edit only the `commandId`.
+The [ready-made actions](#ready-made-actions) already do all of this for the common events.
 
 ---
 
@@ -173,8 +201,8 @@ values are also recognized:
 | --- | --- |
 | `external_hook` | `provider`, `commandId`, `context` |
 | `twitch_chat` | `user`, `message` |
-| `twitch_sub` | `user`, `tier`, `months`, `is_gift` |
-| `twitch_cheer` | `user`, `bits` |
+| `twitch_sub` | `user`, `tier`, `months`, `isGift`, `gifter` |
+| `twitch_cheer` | `user`, `bits`, `message` |
 | `obs_scene` | `scene` |
 | `timer` | `timer` |
 | `button` | `button` |
@@ -208,5 +236,7 @@ Chain runs
 
 - The WebSocket connection is local-only, with no inbound internet exposure
 - Only payloads with a known `type` run, and the app never runs code it receives
+- Chains are looked up by name each time, so new, renamed and edited chains work without a restart
+- A chain that is switched off, or that belongs to another avatar, does not run. The log says why
 - Malformed events are logged and ignored rather than guessed at
 - Reconnection uses backoff and avoids duplicate subscriptions

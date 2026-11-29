@@ -18,6 +18,7 @@ The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrit
 * **Improvement:** Better automatic OSC port handling. The app now explicitly logs that taking its own automatic port leaves VRChat's default port free for other OSC apps. If the app fails to bind a listen port, it will now directly warn you if another app might already be holding it.
 * **Improvement:** Added a dedicated "Clear Queue" toolbar button that will empty all pending queued items and immediately stop any chain that is currently running.
 * **Improvement:** The activity console now keeps the newest 2,000 lines. It used to grow for as long as the app ran.
+* **Improvement:** Ready-made Streamer.bot actions in the `Streamer Kit` folder: one import gives you an action for each Twitch, YouTube and Kick event, on one queue, plus a test action. Each runs the Stream Connector chain with the same name, like `Twitch Sub` or `Kick Follow`. See the Streamer.bot guide.
 * **Improvement:** Warnings now show up in the log on release builds. Some were filed as debug messages and never appeared.
 * **Improvement:** Updated to Python 3.15, and refreshed the bundled libraries to pick up their security fixes.
 * **Bugfix:** Fixed standalone chain evaluation logic. Chains using an OwO vest or Intiface will now correctly evaluate as standalone and bypass avatar step requirements even if PiShock is configured but disabled.
@@ -34,6 +35,12 @@ The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrit
 * **Bugfix:** Switching Intiface off on a chain didn't stop live touches from driving Intiface. It does now.
 * **Bugfix:** After you changed avatars, chains held for your previous avatar could keep responding to touches on the new one. Every avatar change now starts fresh, so only the new avatar's chains respond.
 * **Bugfix:** The TikFinity action list didn't match your live chains. It missed global chains saved under another avatar, listed chains you'd switched off, and ran random chains in step order. It now lists exactly the chains that are live.
+* **Bugfix:** Chains set to the TikTok Subscribe trigger now run when someone subscribes. Before, the app ignored new subscriptions, so those chains never ran.
+* **Bugfix:** Chains set to the `custom_diamonds` (diamond total) trigger now run. Each chain counts the diamonds from gifts that pass its filters and runs once when the count reaches your number. The count starts when the app opens, and changing the number lets the chain run again. Before, these chains never ran.
+* **Bugfix:** Streamer.bot and the local API always reach your current chains. Before, they only knew the chains that existed when the app started, so new or renamed chains needed a restart, edits were ignored, and deleted chains still ran.
+* **Bugfix:** Switched-off chains no longer run from Streamer.bot, the local API or TikTok gifts, and neither do chains that belong to another avatar. Before, switching a chain off only stopped it inside the app.
+* **Bugfix:** Haptics Nexus no longer shows a "License" status in the top bar, and no message asks Nexus users for a license.
+* **Bugfix:** Closing the app now stops your PiShock and Intiface devices too. Before, it only stopped GiggleTech and DG-LAB, so a PiShock or Intiface device that was running when you closed the app could keep going.
 * **Bugfix:** Saved controls your avatar no longer has are now removed when the avatar loads. VRChat's live parameter list decides, so nothing is removed while VRChat is closed or wearing a different avatar. Controls you add with "Add OSC Control" from this version on are always kept.
 * **Bugfix:** Avatar snapshots were never saved, so "Save Avatar Snapshot" did nothing and parameter resets had nothing to restore. The app now saves a snapshot every time your avatar changes. Gift chains and Twitch rows are only created when you press the button.
 * **Bugfix:** On startup the app didn't reload the avatar you used last, because it looked for an old settings file that no longer exists. It reads your saved settings now.
