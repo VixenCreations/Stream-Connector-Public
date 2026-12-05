@@ -1,8 +1,10 @@
 ## Is Stream Connector available to download right now?
 
-Not at this time. The project is in active re-development and is not currently distributed as a
-public product. There is no public download or storefront listing. This documentation covers the
-current feature set while development continues.
+Yes. The Python app is free in both editions, on Gumroad:
+[Stream Connector](https://vixenlicous.gumroad.com/l/stream-connector) and
+[VixForge Haptics Nexus](https://vixenlicous.gumroad.com/l/hapticsnexus-free). Enter $0, or pay what
+you like to support the project. The paid [Rust app](/docs/rust-rewrite) is still in testing and
+isn't for sale yet.
 
 ---
 

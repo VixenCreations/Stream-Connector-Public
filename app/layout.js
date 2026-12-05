@@ -67,7 +67,7 @@ export default function RootLayout({ children }) {
 
         <footer className="site-footer">
           <div className="container">
-            <span>© {new Date().getFullYear()} Vixenlicious. In active re-development.</span>
+            <span>© {new Date().getFullYear()} Vixenlicious. The Python app is free.</span>
             <div className="footer-links">
               <Link href="/docs">Docs</Link>
               <Link href="/docs/licensing">Licensing</Link>

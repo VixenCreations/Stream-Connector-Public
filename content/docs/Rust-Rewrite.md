@@ -6,7 +6,7 @@ Stream Connector and VixForge Haptics Nexus are being rebuilt in Rust, with a ne
 
 Each part is run against the current app with the same inputs, step by step, and has to come out the same. That turned up real bugs in the current app too, like random chains that never ran and OwO patterns playing on the wrong muscles. Those fixes are in [v7.6.0](/docs/changelog#v7-6-0).
 
-The new app reads the same `saved/app.db`, so your chains, controls and settings come with you.
+The new app reads the same `saved/app.db`, so your chains, controls and settings come with you. When it finds your current app's data, it offers to bring it over, and it keeps what it had before in a backup folder.
 
 ## Where it's at
 
@@ -14,17 +14,18 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 |---|---|---|
 | Saved data | Done | Settings, filters, controls and chains, from the same `saved/app.db` |
 | VRChat OSC | Done | Receiving, sending, filters, and finding VRChat |
-| Avatar loading | Done | At startup and when you change avatars |
+| Avatar loading | Done | At startup, when you change avatars, and the avatar you're already wearing |
 | Chains | Done | Steps, the queue, and random chains |
 | Live touch (SPS / OGB) and Custom OSC | Done | Devices join in as each one is hooked into the app |
 | Live touch shapes | Done | |
-| Intiface Central | Built | Checked against a live Intiface Central. Not hooked into chains yet |
-| PiShock | Built | Checked against a stand-in PiShock server. Not hooked into chains yet |
-| OwO vest | Built | Try it on the OwO Controls test screen. Not hooked into chains yet |
-| GiggleTech | Not started | |
-| DG-LAB Coyote V3 | Not started | |
+| Intiface Central | Done | In chains and live touch. Checked against a live Intiface Central |
+| PiShock | Done | In chains and live touch. Checked against a stand-in PiShock server |
+| OwO vest | Built | Try it on the OwO Controls test screen |
+| GiggleTech | Done | In chains and live touch |
+| DG-LAB Coyote V3 | Built | Bluetooth and the DG-LAB relay, in chains and live touch. Checked against stand-ins, not a real Coyote yet |
+| Discord presence | Done | |
 | Joystick TV | Built | New in the Rust app. Checked against a stand-in Joystick TV server. Streamers test it next |
-| TikFinity, Streamer.bot, local API, Discord, update check, license | Not started | |
+| TikFinity, Streamer.bot, local API, update check, license | Not started | |
 
 ### Screens
 
@@ -34,11 +35,26 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Chain Controls | Done | Running chains, the on/off switch, delete, groups, import, export, Clear Queue, and the chain editor with every device's settings and pattern tables |
 | OwO Controls | Test screen | For trying the vest and your sensation files |
 | Joystick TV | Built | Connect your channel, watch events come in, and send a test chat message |
-| Configuration | Not started | |
-| PiShock Controls | Done | Emergency Stop, claiming shared devices, refreshing devices, and a Test button for each device. It has its own login panel until the Configuration screen arrives |
+| Configuration | Done | Your logins, GiggleTech units, DG-LAB pairing and the Discord presence switch |
+| PiShock Controls | Done | Emergency Stop, claiming shared devices, refreshing devices, and a Test button for each device |
 | Support | Not started | |
 
 ## Progress log
+
+### 2026-12-04
+
+- Chains and live touch now drive Intiface toys and PiShock devices. Before, chains ran without moving them.
+- DG-LAB Coyote V3, over Bluetooth or the DG-LAB relay, in chains, live touch and the Configuration screen.
+- Discord presence, with the same on/off switch as the current app.
+- The new app offers to bring over your chains, controls, devices and settings from the current app.
+- A Stepper option for Intiface Custom mode, also new in [v7.6.0](/docs/changelog#v7-6-0).
+- Checking these against the current app turned up bugs in its Clear Queue, Configuration, DG-LAB Bluetooth and Discord presence. Those fixes are in [v7.6.0](/docs/changelog#v7-6-0).
+
+### 2026-12-01
+
+- The Configuration screen: your logins, GiggleTech units and DG-LAB pairing.
+- GiggleTech in chains and live touch.
+- On a fresh start, the new app asks VRChat which avatar you're wearing, like the current app.
 
 ### 2026-11-27
 

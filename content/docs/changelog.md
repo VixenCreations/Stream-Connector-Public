@@ -10,11 +10,13 @@ The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrit
 * **Heads up:** Intiface patterns now play as written. Each step runs at the strength in its box and waits its Delay. Before, a normal chain run played every step above 1% at full power and skipped the delays. Check your Intiface patterns after you update.
 * **Heads up:** PiShock pattern steps set to Oscillation now move by their Wave value. Before, they moved by their position in the list. Check those steps after you update.
 * **Heads up:** VixForge Haptics Nexus is now free and fully unlocked. The License button and the Free tier device picker are gone, and the app no longer checks a license online. A license key you saved before stays on your PC, unused.
+* **Heads up:** Chains now always run at the strength you set. Before, once you'd used live touch, chains on the same Intiface toys stayed held under the live-touch limit from each motor's Step and Int% boxes, so they could run weaker than set. If a chain feels stronger than you remember, that's why.
 * **Feature:** VRChat current avatar startup probe. The app now uses OSCQuery on startup to automatically ask VRChat which avatar you are currently wearing. You no longer need to manually change your avatar to get the app to recognize it on a fresh start.
 * **Feature:** Interface visual overhaul. Buttons across the main toolbar, chain editor, and control panels have been significantly upgraded to use crisp icons and a cleaner layout.
 * **Feature:** Collapsible chain groups. You can now click the chevron arrow on any group header in your chain library to easily hide or show those chains.
 * **Feature:** Upgraded chain cards. Chain cards in the library are now taller and feature a new subtitle that quickly summarizes the chain's trigger and its targeted devices. Play buttons also include a new visual "chip" indicator that clearly shows if a chain is ready, switched off, or currently locked to a specific avatar.
 * **Feature:** A "Check for Updates" button in the Support tab. The app has always checked once a day on its own, quietly. Now you can ask it whenever you like, and it tells you either way instead of only speaking up when there is news.
+* **Feature:** A Stepper option for Intiface Custom mode. Tick Stepper next to a motor's Int% and that motor climbs one Step at a time, once every Interval, up to its Int%, then starts again from the bottom. Step 10 with Interval 0.5 gives 10%, 20%, 30% and so on, every half second. It works with pulse, burst, vibrate and constrict, and Step can go up to 100% whatever the toy's own step count.
 * **Improvement:** Better automatic OSC port handling. The app now explicitly logs that taking its own automatic port leaves VRChat's default port free for other OSC apps. If the app fails to bind a listen port, it will now directly warn you if another app might already be holding it.
 * **Improvement:** Added a dedicated "Clear Queue" toolbar button that will empty all pending queued items and immediately stop any chain that is currently running.
 * **Improvement:** The activity console now keeps the newest 2,000 lines. It used to grow for as long as the app ran.
@@ -74,6 +76,16 @@ The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrit
 * **Bugfix:** Importing chains dropped their PiShock devices when the devices were shared with you or your PiShock username wasn't set. They're kept now.
 * **Bugfix:** One chain without a name in an import file failed the whole import. The app now skips it. A file that isn't a chain list says so, and a name that appears twice in one file is only added once.
 * **Bugfix:** Saving a chain dropped GiggleTech units that weren't in your device list, like a renamed unit. They're kept now.
+* **Bugfix:** If you started the app from a shortcut or launcher with a different "Start in" folder, it could look for your settings there and start empty. It now always uses the folder the app is in.
+* **Bugfix:** Clear Queue didn't stop an Intiface chain step that was already playing. A pattern went on to its next step, and modes like pulse or oscillation kept going until their time ran out. It stops them now.
+* **Bugfix:** After Clear Queue, the next chain could still wait out the full length of the Intiface, GiggleTech or DG-LAB step you'd just cleared. It starts straight away now.
+* **Bugfix:** Clear Queue stopped a GiggleTech motor for a moment, then the running hold switched it back on until the hold ended. It stays off now.
+* **Bugfix:** A PiShock login or TikTok name you saved in Configuration could go back to the old one, at the latest when you closed the app. It stays saved now.
+* **Bugfix:** A new PiShock login saved in Configuration wasn't used until you restarted the app. PiShock reconnects with it straight away now.
+* **Bugfix:** Typing `inf` into a GiggleTech number box made Save do nothing, with no message. It now tells you the boxes must be numbers.
+* **Bugfix:** If your settings couldn't be written, Configuration still said they were saved. It now tells you the save failed.
+* **Bugfix:** After you pressed Disconnect for a DG-LAB Coyote over Bluetooth, Connect did nothing until you restarted the app. It reconnects now.
+* **Bugfix:** Turning on Discord presence while the app was waiting for VRChat showed "Idle" on your profile. It shows "Waiting for VRChat" now.
 
 Questions or feedback? Come hang out on [Discord](https://discord.com/invite/3vbJCKcPtJ) or in the [VRChat group](https://vrc.group/THEVIX.6475). You can support the work on [Ko-fi](https://ko-fi.com/vixenlicous) or [Throne](https://throne.com/vixenlicious), and find more of my work on [Gumroad](https://vixenlicous.gumroad.com/), [VixenToolBox](https://vixencreations.github.io/VixenToolBox/), [Latex Ultra](https://vixenlicous.gumroad.com/l/latex-ultra) and [VixForge Toon](https://vixenlicous.gumroad.com/l/vixforge-toon). Follow along on [X](https://x.com/VixForge) and [YouTube](https://www.youtube.com/@vixenlicious).
 

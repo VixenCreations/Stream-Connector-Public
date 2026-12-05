@@ -49,7 +49,7 @@ export default function HomePage() {
     <>
       <section className="hero">
         <div className="container">
-          <span className="eyebrow">In active re-development</span>
+          <span className="eyebrow">Free for Windows</span>
           <h1>{SITE.tagline}</h1>
           <p className="sub">
             An interactivity app for streamers and avatar creators. It ties live events, VRChat
@@ -57,7 +57,8 @@ export default function HomePage() {
             on your PC.
           </p>
           <div className="hero-actions">
-            <Link href="/docs" className="btn primary">Read the Docs</Link>
+            <a href={SITE.links.streamConnector} className="btn primary" target="_blank" rel="noopener noreferrer">Download Free</a>
+            <Link href="/docs" className="btn">Read the Docs</Link>
             <Link href="/docs/features" className="btn">Explore Features</Link>
             <a href={SITE.links.repo} className="btn" target="_blank" rel="noopener noreferrer">View on GitHub</a>
           </div>
@@ -103,16 +104,16 @@ export default function HomePage() {
           </div>
 
           <div className="cta-band">
-            <h2>Project status: in active re-development</h2>
+            <h2>Get it free</h2>
             <p>
-              Stream Connector is currently being rebuilt and is not offered as a public product at
-              this time. There is no public download or storefront listing. This site documents the
-              current feature set while development continues. The public
-              re-release and what is landing next are tracked on the roadmap.
+              The Python app is free and fully unlocked, in both editions. Download it on Gumroad and
+              pay what you like, or nothing. A paid Rust app is in testing, and the roadmap shows what
+              is coming next.
             </p>
             <div className="hero-actions">
-              <Link href="/docs/roadmap" className="btn primary">See the Roadmap</Link>
-              <Link href="/docs" className="btn">Browse the Docs</Link>
+              <a href={SITE.links.streamConnector} className="btn primary" target="_blank" rel="noopener noreferrer">Stream Connector</a>
+              <a href={SITE.links.hapticsNexus} className="btn" target="_blank" rel="noopener noreferrer">VixForge Haptics Nexus</a>
+              <Link href="/docs/roadmap" className="btn">See the Roadmap</Link>
               <a href={SITE.links.vrchat} className="btn" target="_blank" rel="noopener noreferrer">VRChat Group</a>
               <a href={SITE.links.repo} className="btn" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>

@@ -62,6 +62,7 @@ Stream Connector supports far more than vibration.
 - Per-device mode, intensity, and duration in the chain editor
 - Per-device motor selection on multi-actuator toys: drive only the actuators you pick, all of them, or a random subset that re-rolls each trigger (Selected / All Motors / Random Motors)
 - A per-device Custom mode gives each motor its own waveform (vibrate, pulse, oscillation, constrict, ...) and its own intensity, all running at once
+- Stepper, in Custom mode: a motor climbs one Step every Interval up to its intensity, then starts again from the bottom (Step 10 gives 10%, 20%, 30% and so on), for pulse, burst, vibrate and constrict
 - Patterns: a list of steps, each with its own actuator, strength, length, and delay
 - Buttplug v4, with automatic v3 fallback for older Intiface servers
 - Live battery readout and on-demand device rescan

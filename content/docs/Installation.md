@@ -1,7 +1,7 @@
-> **Project status:** Stream Connector is in active re-development and is not currently
-> distributed as a public product. There is no public download or storefront listing at this time.
-> The steps below describe how the application is set up and configured, for reference and for
-> existing builds.
+> **Download:** Get the free Python app on Gumroad:
+> [Stream Connector](https://vixenlicous.gumroad.com/l/stream-connector) or
+> [VixForge Haptics Nexus](https://vixenlicous.gumroad.com/l/hapticsnexus-free). Both are free and
+> fully unlocked.
 
 ---
 
@@ -17,7 +17,7 @@
 ## First launch
 
 1. Extract the application folder to any location you choose.
-2. Run `Stream Connector.exe`.
+2. Run `Stream Connector.exe` (or `VixForge Haptics Nexus.exe`).
 3. Approve the one-time Windows Firewall prompt if it appears, so the application can use its local OSC and WebSocket connections.
 4. Let the application create its `saved/` folder on first run.
 
