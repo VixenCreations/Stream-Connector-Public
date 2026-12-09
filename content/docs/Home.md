@@ -1,6 +1,6 @@
 > **Free download:** The Python app is out, **free and fully unlocked** in both editions. Get
-> [Stream Connector](https://vixenlicous.gumroad.com/l/stream-connector) or
-> [VixForge Haptics Nexus](https://vixenlicous.gumroad.com/l/hapticsnexus-free) on Gumroad. A paid
+> [Stream Connector](https://vixenlicous.gumroad.com/l/stream-connector-free) or
+> [VixForge Haptics Nexus](https://vixenlicous.gumroad.com/l/haptics-nexus-free) on Gumroad. A paid
 > [Rust app](/docs/rust-rewrite) is in testing, and its [pricing](/docs/pricing) may still change.
 
 ## The unified toolkit for VRChat, TikTok, and real-time interactivity

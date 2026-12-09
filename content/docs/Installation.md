@@ -1,13 +1,13 @@
 > **Download:** Get the free Python app on Gumroad:
-> [Stream Connector](https://vixenlicous.gumroad.com/l/stream-connector) or
-> [VixForge Haptics Nexus](https://vixenlicous.gumroad.com/l/hapticsnexus-free). Both are free and
+> [Stream Connector](https://vixenlicous.gumroad.com/l/stream-connector-free) or
+> [VixForge Haptics Nexus](https://vixenlicous.gumroad.com/l/haptics-nexus-free). Both are free and
 > fully unlocked.
 
 ---
 
 ## Requirements
 
-- Windows 10 or newer
+- Windows 10 or 11 (64-bit)
 - VRChat (optional, only if you use OSC)
 - TikFinity (optional, and how TikTok events reach the app)
 - PiShock, OwO, Intiface, GiggleTech, or DG-LAB devices (all optional)
@@ -16,14 +16,24 @@
 
 ## First launch
 
-1. Extract the application folder to any location you choose.
-2. Run `Stream Connector.exe` (or `VixForge Haptics Nexus.exe`).
-3. Approve the one-time Windows Firewall prompt if it appears, so the application can use its local OSC and WebSocket connections.
-4. Let the application create its `saved/` folder on first run.
+1. Run the setup file you downloaded from Gumroad.
+2. If Windows SmartScreen warns you, click **More info**, then **Run anyway**. The app isn't signed with a trusted certificate yet.
+3. Click through the installer. Leave **Desktop shortcut** ticked if you want one.
+4. Open the app from the Start menu, or tick the **Start** box on the installer's last page.
+5. Approve the one-time Windows Firewall prompt if it appears, so the application can use its local OSC and WebSocket connections.
 
-Stream Connector runs as a standard user and does not request administrator rights. The only Windows
-prompt you may see on first launch is the Windows Firewall dialog for local network access. No
-account, login, or activation step is required.
+The installer and the app run as a standard user and never ask for administrator rights. The app
+installs to `%LOCALAPPDATA%\Programs\Stream Connector` (or `VixForge Haptics Nexus`) unless you pick
+another folder, and keeps your settings in the `saved` folder there. No account, login, or
+activation step is required.
+
+---
+
+## Updating and uninstalling
+
+- **Update:** close the app and run the new setup file. Your settings, chains and devices stay as they are.
+- **Uninstall:** use **Settings > Apps** in Windows. Your settings are kept unless you tick
+  **Settings and data** in the uninstaller.
 
 ---
 
@@ -60,7 +70,7 @@ For the full integration walkthrough, see the [Streamer.bot guide](/docs/stream-
 
 ## Importing the ready-made actions
 
-The application's `Streamer Kit/Streamerbot Example` folder has ready-made Streamer.bot actions for
+The `Streamer Kit\Streamerbot Example` folder in Stream Connector's install folder has ready-made Streamer.bot actions for
 Twitch, YouTube and Kick events:
 
 1. Open `Stream Connector Actions (Streamer.bot import).txt` and copy all of it.

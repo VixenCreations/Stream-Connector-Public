@@ -41,6 +41,14 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 
 ## Progress log
 
+### 2026-12-06
+
+- VRChat now finds the new app and knows which one it is, Stream Connector or VixForge Haptics Nexus, like the current app. Before, VRChat couldn't find it.
+- PiShock Pulse can send shocks, vibrations or beeps, with Hit and Delay set in seconds, also new in [v7.6.0](/docs/changelog#v7-6-0).
+- The PiShock and Intiface fixes from [v7.6.0](/docs/changelog#v7-6-0) are in the new app too, so Burst, Oscillation, Randomized wobble and Intiface Random Devices work as their settings say.
+- The Joystick TV Client ID now shows as dots, so it stays off your stream. Click Show to see it.
+- Fixed a stray teal bracket at the top of every screen.
+
 ### 2026-12-04
 
 - Chains and live touch now drive Intiface toys and PiShock devices. Before, chains ran without moving them.

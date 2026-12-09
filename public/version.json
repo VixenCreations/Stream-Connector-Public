@@ -2,8 +2,8 @@
   "latest": "7.6.0",
   "min_supported": "7.0.0",
   "downloads": {
-    "stream_connector": "https://vixenlicous.gumroad.com/l/stream-connector",
-    "nexus": "https://vixenlicous.gumroad.com/l/hapticsnexus-free"
+    "stream_connector": "https://vixenlicous.gumroad.com/l/stream-connector-free",
+    "nexus": "https://vixenlicous.gumroad.com/l/haptics-nexus-free"
   },
   "notes_url": "https://vixencreations.github.io/Stream-Connector-Public/docs/changelog/",
   "released": "2026-12-05"
