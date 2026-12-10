@@ -4,6 +4,10 @@ Full version history for Stream Connector. Newest releases first.
 
 The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrite).
 
+## v7.6.1
+* **Heads up:** Live touch now works on avatars uploaded with a newer VRCFury. Before, it did nothing on them, because VRCFury renamed the SPS parameters it sends. If you set up live touch on one of those avatars and gave up on it, it will now drive your devices, so check those settings before you go live.
+* **Bugfix:** Closing the app while Intiface wasn't connected logged a warning that Intiface didn't stop in time. It doesn't anymore.
+
 ## v7.6.0
 * **Heads up:** Older chains that list Intiface devices but never saved an Intiface on/off setting now count as switched on, so they drive those devices when the chain runs as well as from live touches. Turn Intiface off on the chain if you don't want that.
 * **Heads up:** The PiShock Emergency Stop no longer closes the app. It now stops every PiShock device straight away and clears the PiShock queue. Before, its stop signal never reached your devices and it only closed the app, so a command that was already running kept going until its time ran out.

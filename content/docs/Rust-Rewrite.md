@@ -41,6 +41,12 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 
 ## Progress log
 
+### 2026-12-10
+
+- VRChat now finds the new app. After the 2026-12-06 update it still couldn't.
+- Live touch works on avatars uploaded with a newer VRCFury, the same fix as [v7.6.1](/docs/changelog#v7-6-1).
+- The new app now keeps its log in `saved/app.db`, like the current app, so problems after a stream can be looked into.
+
 ### 2026-12-06
 
 - VRChat now finds the new app and knows which one it is, Stream Connector or VixForge Haptics Nexus, like the current app. Before, VRChat couldn't find it.
