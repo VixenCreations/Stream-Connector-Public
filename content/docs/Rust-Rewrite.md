@@ -25,7 +25,8 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | DG-LAB Coyote V3 | Built | Bluetooth and the DG-LAB relay, in chains and live touch. Checked against stand-ins, not a real Coyote yet |
 | Discord presence | Done | |
 | Joystick TV | Built | New in the Rust app. Checked against a stand-in Joystick TV server. Streamers test it next |
-| TikFinity, Streamer.bot, local API, update check, license | Not started | |
+| Update check | Built | On the Support screen. It shows new builds once the new app is released |
+| TikFinity, Streamer.bot, local API, license | Not started | |
 
 ### Screens
 
@@ -37,9 +38,15 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Joystick TV | Built | Connect your channel, watch events come in, and send a test chat message |
 | Configuration | Done | Your logins, GiggleTech units, DG-LAB pairing and the Discord presence switch |
 | PiShock Controls | Done | Emergency Stop, claiming shared devices, refreshing devices, and a Test button for each device |
-| Support | Not started | |
+| Support | Built | Links to the guides, this page and our Discord, and Check for Updates |
 
 ## Progress log
+
+### 2026-12-11
+
+- The Support screen is in. The guides, this page and our Discord are one click away, and Check for Updates is ready for when the new app is out.
+- The same log fixes as [v7.6.2](/docs/changelog#v7-6-2), for toys that drop off Intiface, Intiface closing, and DG-LAB.
+- Resetting an avatar no longer fills the log with warnings about VRChat's own parameters, which it can't change anyway.
 
 ### 2026-12-10
 

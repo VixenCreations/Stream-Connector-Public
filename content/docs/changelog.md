@@ -4,6 +4,11 @@ Full version history for Stream Connector. Newest releases first.
 
 The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrite).
 
+## v7.6.2
+* **Bugfix:** When a toy dropped off Intiface, for example when its Bluetooth cut out, the log filled with warnings and errors until it came back, many times a second during live touch. Now the app says once that the toy isn't connected and stops sending to it until it's back.
+* **Bugfix:** When Intiface Central closed the connection normally, for example when you quit it, the log called it a fatal error. It now just says the connection closed.
+* **Bugfix:** Stopping DG-LAB with no Coyote connected, when you closed the app or cleared the queue, logged two warnings. It doesn't anymore.
+
 ## v7.6.1
 * **Heads up:** Live touch now works on avatars uploaded with a newer VRCFury. Before, it did nothing on them, because VRCFury renamed the SPS parameters it sends. If you set up live touch on one of those avatars and gave up on it, it will now drive your devices, so check those settings before you go live.
 * **Bugfix:** Closing the app while Intiface wasn't connected logged a warning that Intiface didn't stop in time. It doesn't anymore.
