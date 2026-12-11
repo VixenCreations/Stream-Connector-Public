@@ -8,6 +8,7 @@ The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrit
 * **Bugfix:** When a toy dropped off Intiface, for example when its Bluetooth cut out, the log filled with warnings and errors until it came back, many times a second during live touch. Now the app says once that the toy isn't connected and stops sending to it until it's back.
 * **Bugfix:** When Intiface Central closed the connection normally, for example when you quit it, the log called it a fatal error. It now just says the connection closed.
 * **Bugfix:** Stopping DG-LAB with no Coyote connected, when you closed the app or cleared the queue, logged two warnings. It doesn't anymore.
+* **Bugfix:** A chain with PiShock or Intiface set to Stand-Alone, or an OwO chain with no OSC steps, skipped GiggleTech and DG-LAB in the same chain. Both now run too.
 
 ## v7.6.1
 * **Heads up:** Live touch now works on avatars uploaded with a newer VRCFury. Before, it did nothing on them, because VRCFury renamed the SPS parameters it sends. If you set up live touch on one of those avatars and gave up on it, it will now drive your devices, so check those settings before you go live.
