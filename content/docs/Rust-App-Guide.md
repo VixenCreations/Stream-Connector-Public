@@ -75,6 +75,7 @@ Your saved chains. A chain is what happens when something triggers it: a tip, a 
 - **Create Chain** opens the [chain editor](#chain-editor). **Edit** and **Delete** sit on each card.
 - **Export Chains** and **Import Chains** move chains between PCs or share them.
 - **Clear Queue** stops the running chain and every device, drops the chains that were still waiting, and turns your avatar's fluid toggles off.
+- **Now running** shows what's going on right now. **Running** lists the chain the queue is working on, chains that run right away, and live touch chains driving your devices, each with how long it's been going. **Up next** numbers the waiting chains in the order they'll run. A chain stays under Running until its device buzz and timers finish.
 
 ### Starter chains
 
@@ -284,6 +285,16 @@ Help, news and updates.
 ![Support](/docs-images/rust/support.png)
 
 **Support Docs**, **Changelog** and **Join Discord** open in your browser. **Setup Assistant** opens the assistant again. **Check for Updates** looks for a newer version; the app also checks once a day when it starts. It never downloads or installs anything itself: an update opens its download page.
+
+### PiShock troubleshooting
+
+Quick fixes for the PiShock problems people hit most:
+
+- **Login not accepted:** make a new API key on the PiShock website, then paste it under Configuration.
+- **The app says it sent, but the shocker does nothing:** check the shocker is on, charged, paired to your hub and in range. A test from PiShock's own site tells you whether it's the shocker.
+- **Connect over USB fails:** close PiShock's web console or any other program using the hub. Only one can use it at a time.
+
+**PiShock FAQ** opens [PiShock's own FAQ](https://docs.pishock.com/faqs.html) in your browser. It covers setup, pairing, hub connection problems, a shocker that won't turn on or doesn't react, and logging in.
 
 ### What does what
 

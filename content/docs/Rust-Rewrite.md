@@ -40,12 +40,12 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Screen | Status | Notes |
 |---|---|---|
 | OSC Controls | Done | Your avatar's parameters, sending, the filter manager and Save Layout |
-| Chain Controls | Done | Running chains, starter chains (with sets for your avatar), the on/off switch, delete, groups, import, export, Clear Queue, and the chain editor with every device's settings and pattern tables |
+| Chain Controls | Done | Running chains, a Now running board of what's running and what's waiting, starter chains (with sets for your avatar), the on/off switch, delete, groups, import, export, Clear Queue, and the chain editor with every device's settings and pattern tables |
 | OwO Controls | Test screen | For trying the vest and your sensation files |
 | Joystick TV | Built | Connect your channel, goals, tip for time, timers, watch events come in, and send a test chat message |
 | Configuration | Done | Your logins, GiggleTech units, DG-LAB pairing, Lovense toys, serial devices and the Discord presence switch |
 | PiShock Controls | Done | Emergency Stop, claiming shared devices, refreshing devices, a Test button for each device, and the USB hub card |
-| Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, and What does what with the live touch shapes and the VRChat OSC list |
+| Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, PiShock troubleshooting, and What does what with the live touch shapes and the VRChat OSC list |
 | Automations | Built | AFK helper, face automation, reminders, outfit presets and the panic hotkey |
 | Chatbox | Built | Your messages, how long each one stays up, in turn or at random, and Send Now |
 
@@ -70,6 +70,8 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 - New Automations screen: an AFK helper, face automation for avatars without a face tracker, chatbox reminders, outfit presets, and a panic hotkey.
 - Chatbox messages can show the song playing on your PC, your stream's uptime, and your CPU and RAM use.
 - The menu is shorter: Live touch shapes and VRChat OSC moved into What does what on Support. Every screen got the new look.
+- Support has PiShock troubleshooting: quick fixes for a login that isn't accepted, a shocker that doesn't react, and USB, plus a button for PiShock's own FAQ. Join Discord on Support opens again; it was refused before.
+- Chain Controls has a Now running board: the chains running right now, including live touch, and the waiting chains in the order they'll run.
 - TCode strokers, OpenShock hubs, sending to a PiShock over USB, and the new automations haven't been tried with real devices or in VRChat yet.
 
 ### 2026-12-11
