@@ -2,6 +2,8 @@ Stream Connector and VixForge Haptics Nexus are being rebuilt in Rust, with a ne
 
 > There's nothing to download yet. The current app keeps getting updates until the new one can do everything it does.
 
+The [Rust App Guide](/docs/rust-app-guide) has a picture of every screen and step-by-step tutorials.
+
 ## How it's checked
 
 Each part is run against the current app with the same inputs, step by step, and has to come out the same. That turned up real bugs in the current app too, like random chains that never ran and OwO patterns playing on the wrong muscles. Those fixes are in [v7.6.0](/docs/changelog#v7-6-0).
@@ -15,17 +17,22 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Saved data | Done | Settings, filters, controls and chains, from the same `saved/app.db` |
 | VRChat OSC | Done | Receiving, sending, filters, and finding VRChat |
 | Avatar loading | Done | At startup, when you change avatars, and the avatar you're already wearing |
-| Chains | Done | Steps, the queue, and random chains |
+| Chains | Done | Steps, the queue, and random chains. Steps can wait a set time after the chain starts |
 | Live touch (SPS / OGB) and Custom OSC | Done | Devices join in as each one is hooked into the app |
 | Live touch shapes | Done | |
 | Intiface Central | Done | In chains and live touch. Checked against a live Intiface Central |
-| PiShock | Done | In chains and live touch. Checked against a stand-in PiShock server |
+| PiShock | Done | In chains and live touch, and over USB. Checked against a stand-in PiShock server, and a real hub over USB |
 | OwO vest | Built | Try it on the OwO Controls test screen |
 | GiggleTech | Done | In chains and live touch |
 | DG-LAB Coyote V3 | Built | Bluetooth and the DG-LAB relay, in chains and live touch. Checked against stand-ins, not a real Coyote yet |
+| Lovense | Built | Over your PC's Bluetooth or the Lovense USB dongle, in chains and live touch. Tested with a real Hush on the dongle |
+| Serial devices | Built | Your own USB builds, TCode strokers and OpenShock hubs, in chains and live touch. Not tried with real ones yet |
 | Discord presence | Done | |
-| Joystick TV | Built | New in the Rust app. Checked against a stand-in Joystick TV server. Streamers test it next |
+| Chatbox | Built | Messages that take turns, and messages from chains. Not tried in VRChat yet |
+| VRChat inputs, size, avatar switch and camera | Built | Chain sections. Not tried in VRChat yet |
+| Joystick TV | Built | New in the Rust app, with goals, tip for time and timers. Checked against a stand-in Joystick TV server. Streamers test it next |
 | Update check | Built | On the Support screen. It shows new builds once the new app is released |
+| Automations | Built | AFK helper, face automation, reminders, outfit presets and a panic hotkey. Not tried in VRChat yet |
 | TikFinity, Streamer.bot, local API, license | Not started | |
 
 ### Screens
@@ -33,20 +40,51 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Screen | Status | Notes |
 |---|---|---|
 | OSC Controls | Done | Your avatar's parameters, sending, the filter manager and Save Layout |
-| Chain Controls | Done | Running chains, the on/off switch, delete, groups, import, export, Clear Queue, and the chain editor with every device's settings and pattern tables |
+| Chain Controls | Done | Running chains, starter chains (with sets for your avatar), the on/off switch, delete, groups, import, export, Clear Queue, and the chain editor with every device's settings and pattern tables |
 | OwO Controls | Test screen | For trying the vest and your sensation files |
-| Joystick TV | Built | Connect your channel, watch events come in, and send a test chat message |
-| Configuration | Done | Your logins, GiggleTech units, DG-LAB pairing and the Discord presence switch |
-| PiShock Controls | Done | Emergency Stop, claiming shared devices, refreshing devices, and a Test button for each device |
-| Support | Built | Links to the guides, this page and our Discord, and Check for Updates |
+| Joystick TV | Built | Connect your channel, goals, tip for time, timers, watch events come in, and send a test chat message |
+| Configuration | Done | Your logins, GiggleTech units, DG-LAB pairing, Lovense toys, serial devices and the Discord presence switch |
+| PiShock Controls | Done | Emergency Stop, claiming shared devices, refreshing devices, a Test button for each device, and the USB hub card |
+| Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, and What does what with the live touch shapes and the VRChat OSC list |
+| Automations | Built | AFK helper, face automation, reminders, outfit presets and the panic hotkey |
+| Chatbox | Built | Your messages, how long each one stays up, in turn or at random, and Send Now |
 
 ## Progress log
+
+### 2026-12-12
+
+- PiShock over USB: plug your hub into your PC, press Connect over USB on PiShock Controls, and its shockers get their commands over the cable. They keep working when PiShock's servers are down, and the app remembers your choice.
+- Serial devices on Configuration: your own Arduino or ESP32 build, TCode strokers like OSR2 and SR6, OpenShock hubs, and the Lovense USB dongle, in chains and live touch. A new Serial section in the chain editor picks them.
+- The Lovense USB dongle works with both models. It was tested with a real Hush: it pairs, shows the toy's battery, and stops on its own when a chain ends.
+- Emergency Stop on PiShock Controls now stops your serial devices too.
+- Joystick TV goals: tips, follows or subscriptions count toward goals you set, and a chain runs when one is reached. Viewers can type `!goal` to see how far along you are.
+- Tip for time: tips add time to a bank, and chains run while time is left. Timers post a chat message or run chains every few minutes, and wait for chat to be active.
+- Chat commands can have a wait per viewer, a wait for everyone, and a limit per stream.
+- Chatbox messages can show your connected devices, how many there are, and your toys' battery. Insert buttons add them where your cursor is, and a preview under each message shows exactly what VRChat gets.
+- Themes: follow Windows, dark, light, an accent color, or your own colors, under Configuration > Appearance.
+- A fresh look: menu icons, softer panels and buttons, and clearer highlights.
+- The [Rust App Guide](/docs/rust-app-guide) is new, with a picture of every screen.
+- Chain steps can wait: a step's Wait is how many seconds after the chain starts it runs, so an avatar toggle can turn on near the end of a buzz.
+- Starter chains read the avatar you're wearing. Finishers for big tips, goals and the time bank turn on the finish toggle near the end of the buzz: Rock-it Shaft's or Thicc Water's Shoot, or PCS's Force Orgasm. There are also build-ups for tips, an `!edge` chain with the drip on, touch reactions for boops and headpats, a chain that follows PCS's lust, `!mouth` and other position commands for RimoShop's Quick settings SPS, and stream start and end routines.
+- Clear Queue, Emergency Stop and the panic hotkey turn your avatar's fluid toggles off.
+- New Automations screen: an AFK helper, face automation for avatars without a face tracker, chatbox reminders, outfit presets, and a panic hotkey.
+- Chatbox messages can show the song playing on your PC, your stream's uptime, and your CPU and RAM use.
+- The menu is shorter: Live touch shapes and VRChat OSC moved into What does what on Support. Every screen got the new look.
+- TCode strokers, OpenShock hubs, sending to a PiShock over USB, and the new automations haven't been tried with real devices or in VRChat yet.
 
 ### 2026-12-11
 
 - The Support screen is in. The guides, this page and our Discord are one click away, and Check for Updates is ready for when the new app is out.
-- The same log fixes as [v7.6.2](/docs/changelog#v7-6-2), for toys that drop off Intiface, Intiface closing, and DG-LAB.
+- The same fixes as [v7.6.2](/docs/changelog#v7-6-2), for toys that drop off Intiface, Intiface closing, DG-LAB, and Stand-Alone chains that skipped GiggleTech and DG-LAB.
+- The same fixes as [v7.6.3](/docs/changelog#v7-6-3), for VRChat's input controls on OSC Controls and for a PiShock login that PiShock doesn't accept. PiShock Controls then shows Login not accepted and what to do. Your PiShock username is now sent exactly as you typed it, the API key is sent the way PiShock's servers now expect, and PiShock's new device list format is read.
 - Resetting an avatar no longer fills the log with warnings about VRChat's own parameters, which it can't change anyway.
+- Chatbox messages: a new Chatbox screen shows your messages in turn or at random, with `{time}` and `{avatar}` filled in, and Send Now. A chain can post its own message too, with a typing bubble first if you like.
+- Starter chains: add ready-made chains from Chain Controls in one click, then make them your own. Joystick TV tips at four sizes, follows, subscriptions, a `!buzz` chat command, and live touch.
+- A setup assistant opens the first time you start the app. It checks VRChat, reads your avatar's touch zones, finds your devices, offers the starter chains, and ends with a short, gentle test. Open it again from Support.
+- Lovense toys connect straight over your PC's Bluetooth, with nothing else to install. Add them on Configuration, then use them in chains and live touch.
+- New chain sections for VRChat itself: press inputs like Jump or walking, change your avatar's size for a while, switch avatars, and take photos or change camera settings.
+- Clear Queue now also drops chatbox messages that were still waiting to post.
+- Chatbox, Lovense and the new VRChat sections haven't been tried in VRChat or with a real toy yet.
 
 ### 2026-12-10
 

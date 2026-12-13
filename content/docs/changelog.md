@@ -4,6 +4,13 @@ Full version history for Stream Connector. Newest releases first.
 
 The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrite).
 
+## v7.6.3
+* **Bugfix:** Sending one of VRChat's input controls from OSC Controls, such as `/input/Jump` or `/input/Vertical`, logged a "Param not writable" error every time, and a movement value like 1 went out as a whole number instead of the decimal VRChat expects. They now send cleanly.
+* **Bugfix:** When PiShock didn't accept your username and API key, the app kept trying for about 30 seconds, then logged errors that didn't say why, and PiShock couldn't be used. It now stops at once and says that PiShock didn't accept the login, so you know to make a new API key on the PiShock website. The PiShock status at the top of the window now says Login not accepted instead of Ready.
+* **Bugfix:** PiShock changed how its servers check API keys, so the app couldn't find your user ID or your devices, even with a correct key. The app now sends the key the same way PiShock's own website does. It also reads PiShock's new device list format, which it skipped as invalid before, so your devices show up again.
+* **Bugfix:** The app changed your PiShock username to lowercase before signing in. It now sends it exactly as you typed it, and tries lowercase only if PiShock doesn't accept that. A username or API key with a space or a symbol such as & or + now also reaches PiShock intact.
+* **Bugfix:** Live touch on avatars with the current version of PCS (Penetration Contact System) couldn't follow its lust. A chain watching `lust` never moved, and one watching `lust-int` went to full power from the first stroke. The app now reads PCS lust as `lust`, from nothing at the start to full at the climax, and back to nothing after it until PCS resets. PCS's newer `hand-touch` name also counts as TouchOthers.
+
 ## v7.6.2
 * **Bugfix:** When a toy dropped off Intiface, for example when its Bluetooth cut out, the log filled with warnings and errors until it came back, many times a second during live touch. Now the app says once that the toy isn't connected and stops sending to it until it's back.
 * **Bugfix:** When Intiface Central closed the connection normally, for example when you quit it, the log called it a fatal error. It now just says the connection closed.

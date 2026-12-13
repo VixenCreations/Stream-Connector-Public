@@ -1,0 +1,372 @@
+A tour of every screen in the new Rust app, with pictures, then step-by-step tutorials for the things people set up first.
+
+> The Rust app is still in testing, so there's nothing to download yet. The [Rust Rewrite](/docs/rust-rewrite) page shows what's done. The pictures use sample data.
+
+**Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Configuration](#configuration) · [Appearance](#appearance) · [Automations](#automations) · [PiShock Controls](#pishock-controls) · [OwO Controls](#owo-controls) · [Joystick TV](#joystick-tv) · [Support](#support) · [Tutorials](#tutorials)
+
+## Setup assistant
+
+The setup assistant opens the first time you start the app. Open it again any time from **Support**.
+
+![Setup assistant](/docs-images/rust/setup-assistant.png)
+
+It walks you through five steps:
+
+1. **VRChat:** checks that VRChat and the app can talk over OSC.
+2. **Your avatar:** shows the avatar you're wearing, how many OSC controls it has, and its touch zones. Live touch chains react to touches on those zones.
+3. **Devices:** shows which devices are ready. **Open Configuration** takes you to the logins and device settings, and **Get Intiface Central** opens its download page.
+4. **Starter chains:** adds ready-made chains you can change later.
+5. **Test:** sends a light buzz, 10% for 1 second, to the devices you tick. PiShock only vibrates here, and DG-LAB starts unticked.
+
+## OSC Controls
+
+Your avatar's parameters. Pick one, set a value and send it to VRChat.
+
+![OSC Controls](/docs-images/rust/osc-controls.png)
+
+- **Send** a value with the button or the Enter key. A **Timer** puts the value back to its default after that many seconds.
+- **Add OSC Control** adds one parameter. **Add INT Series** adds a numbered run of integer controls in one go.
+- **Filter Selected** hides the rows you picked and keeps them from coming back. **Manage Filters** opens the filter list.
+- **Save Layout** saves this avatar's controls. **Save Avatar Snapshot** saves the avatar's current values now.
+- Right-click a row for more. The **Activity** log at the bottom shows what the app is doing; tick **Show debug lines** for the detail.
+
+### Filters
+
+Filters stop the app reacting to OSC addresses that change all the time, like face tracking. Touch addresses used for live touch always get through.
+
+![Filter manager](/docs-images/rust/filter-manager.png)
+
+Pick a list at the top, then add or remove entries. **Noisy** lists match exact addresses, address prefixes and VRCFury names. **Nuclear** lists match tracking addresses loosely, so they catch every variation.
+
+## Chatbox
+
+Messages that take turns in your VRChat chatbox.
+
+![Chatbox](/docs-images/rust/chatbox.png)
+
+1. Add your messages and press **Save**. Each one can be up to 144 characters and 9 lines.
+2. Click into a message, then use the **Insert** buttons to add live details where your cursor is.
+3. Set how long each message stays up, tick **Random order** or **Play the chatbox sound** if you like, and press **Start**.
+
+| Insert | Adds | VRChat shows, for example |
+|---|---|---|
+| Time | `{time}` | 9:41 PM |
+| Avatar | `{avatar}` | Fox |
+| Devices | `{devices}` | Lush 3, OSR2, Collar |
+| Device count | `{device_count}` | 3 |
+| Battery | `{battery}` | Lush 3 82%, Lovense Hush 100% |
+| Song | `{song}` | Artist - Song title |
+| Uptime | `{uptime}` | 1h 23m |
+| CPU | `{cpu}` | 27% |
+| RAM | `{ram}` | 48% |
+
+Devices lists what's connected right now: PiShock shockers, Intiface toys, Lovense toys and serial devices. Battery covers the toys that report one, the Lovense toys. With nothing connected, both say "none". Song is whatever is playing on your PC, in a player Windows knows about, and says "none" when nothing is playing. Uptime is how long you've been live on Joystick TV, and says "none" off stream.
+
+Under each message, **VRChat shows** is exactly what the game gets, with the live details filled in. **Send Now** posts one message straight away. A chain can post its own message too (see [Chatbox](#chatbox-section) in the chain editor), and that one goes first while the cycle waits its turn.
+
+## Chain Controls
+
+Your saved chains. A chain is what happens when something triggers it: a tip, a touch, a click.
+
+![Chain Controls](/docs-images/rust/chain-controls.png)
+
+- Press a chain to run it. The switch on each card turns it on or off.
+- Chains are grouped by avatar. A chain with OSC steps only runs on the avatar it was made for.
+- **Create Chain** opens the [chain editor](#chain-editor). **Edit** and **Delete** sit on each card.
+- **Export Chains** and **Import Chains** move chains between PCs or share them.
+- **Clear Queue** stops the running chain and every device, drops the chains that were still waiting, and turns your avatar's fluid toggles off.
+
+### Starter chains
+
+Ready-made chains for your stream. **Starter Chains** opens the list.
+
+![Starter chains](/docs-images/rust/starter-chains.png)
+
+Tick the ones you want and the devices to use, then press **Add Chains**. They land in your chain list like any other chain. PiShock starter chains only vibrate, DG-LAB starts unticked with a low strength cap, and you can add a thank-you message in your chatbox.
+
+The list also reads the avatar you're wearing and offers chains built for it:
+
+![Starter chains for your avatar](/docs-images/rust/starter-chains-avatar.png)
+
+| Set | What you get | Shows up when your avatar has |
+|---|---|---|
+| Finishers | Tips 300+, a goal reached, or the time bank running out: a buzz, with the finish toggle in its last 6 seconds | A finish toggle: Rock-it Shaft's Shoot, Thicc Water's Shoot, or PCS's Force Orgasm |
+| Build-ups | Tips raise it a little, more, or all the way, then it relaxes | Rock-it Shaft's State |
+| Edge with drip | `!edge` in chat: a slow 20-second buzz with the drip on and no finish | A drip toggle |
+| Touch reactions | A tiny buzz when someone boops, pats, rubs your belly, pokes an ear or kisses you | Those touch contacts. They start unticked |
+| Follow your lust | Your toys follow PCS's lust: gentle at first, full at the climax, then off | PCS |
+| Positions | Viewers type `!mouth`, `!pussy`, `!ass` and the rest to move your active SPS spot | RimoShop's Quick settings SPS. They start unticked |
+| Stream routines | Stream started: resets your avatar and says hello. Stream ending: fluids off, avatar reset, and a thank-you | Always offered. They start unticked |
+
+## Chain editor
+
+Every chain has a list of sections on the left. **Settings** and **Steps** are always there. Each device or VRChat section has an **Enable** box, and only what you enable runs. Press **Save Chain** when you're done.
+
+### Settings
+
+![Chain editor: Settings](/docs-images/rust/chain-editor-settings.png)
+
+Name the chain and pick its **Trigger**: Click to run, Random, Joystick TV, SPS touch or OSC parameter. Gift, New subscriber and Diamond total are TikTok triggers, which the Rust app can't receive yet.
+
+- **Queue mode** waits for the chain before it to finish. **Priority** decides which waiting chain goes first: a lower number runs first.
+- **Reset before** and **Reset after** put every OSC value back to its default around the chain.
+- With the **Joystick TV** trigger, you pick the **Event**: a tip (with an amount range or a tip menu item), a follow, a subscription, a chat command, one of your goals, the time bank, a timer, or a Joystick TV event such as a wheel spin or your stream starting. A chat command can have **Wait per viewer**, **Wait for everyone** and **Uses per stream**, and you pick who can use it. You, the streamer, are never held back.
+
+### Steps
+
+![Chain editor: Steps](/docs-images/rust/chain-editor-steps.png)
+
+The OSC values this chain sends. Tick the ones to use, then set each **Value** and **Timer** (seconds before the value resets, 0 keeps it). **Wait** is how many seconds after the chain starts the step runs. Device buzzes start with the chain, so on a 20-second buzz a Wait of 14 fires the step near the end. A step marked **not on this avatar** belongs to another avatar and is kept when you save.
+
+### PiShock
+
+![Chain editor: PiShock](/docs-images/rust/chain-editor-pishock.png)
+
+Tick your devices, pick a **Mode** (Vibrate, Shock, Beep, Pulse, Randomized wobble, Burst, Oscillation, Pattern or Rage), and set **Intensity** and **Duration**. **Stand-Alone** runs PiShock on its own with no OSC steps, and **Random Devices** fires a random number of the devices you ticked. For live touch, pick a **Shape** and whether a touch **Sends** a vibration or a shock.
+
+Read **Where to put it** before you use shock: never across the chest, the throat or the head.
+
+### Intiface
+
+![Chain editor: Intiface](/docs-images/rust/chain-editor-intiface.png)
+
+Your Intiface Central toys, with each motor listed. Pick the motors and a mode, and set **Max %** and **Interval**. **Rescan** picks up toys you turned on after the app started. **Mode** at the bottom runs every device its own way (**Per-device**) or plays a pattern.
+
+### OwO
+
+![Chain editor: OwO](/docs-images/rust/chain-editor-owo.png)
+
+**Template** plays one of your saved sensation files. **Pattern** plays a step list you build here. **Queue with chain** waits for this chain's turn.
+
+### GiggleTech
+
+![Chain editor: GiggleTech](/docs-images/rust/chain-editor-giggletech.png)
+
+Tick your units and set **Power**, **Live cap** and **Seconds**, plus a live touch **Shape**.
+
+### DG-LAB
+
+![Chain editor: DG-LAB](/docs-images/rust/chain-editor-dg-lab.png)
+
+Pick channel A, B or both, and set **Power**, **Strength cap** (0 to 200), **Frequency** and **Seconds**. Your Coyote's own strength limit always wins.
+
+### Lovense
+
+![Chain editor: Lovense](/docs-images/rust/chain-editor-lovense.png)
+
+Tick the toys connected over your PC's Bluetooth and set **Power**, **Live cap** and **Seconds**. Every motor on a toy runs at the same power.
+
+### Serial
+
+![Chain editor: Serial](/docs-images/rust/chain-editor-serial.png)
+
+Drives the devices on a USB cable that you added under [Configuration](#serial-devices): your own builds, TCode strokers, OpenShock shockers and toys on the Lovense USB dongle. Set **Power**, **Live cap** and **Seconds**. An OpenShock shocker uses the mode and the max % you set for it. A TCode stroker on an L or R axis strokes faster at higher power, and follows the touch when live.
+
+<a id="chatbox-section"></a>
+
+### Chatbox
+
+![Chain editor: Chatbox](/docs-images/rust/chain-editor-chatbox.png)
+
+Posts a message in your chatbox when the chain runs. The same **Insert** buttons add the time, your avatar, your devices or their battery, and **VRChat shows** previews it. **Show typing first** shows your typing bubble for a few seconds before it posts. A chain can be just a message, with no steps or devices.
+
+### Inputs
+
+![Chain editor: Inputs](/docs-images/rust/chain-editor-inputs.png)
+
+Presses VRChat inputs like Jump, Run or walking. Each row has a **Value**, a **Start** time and a **Hold** time, and rows that overlap run together. **Try It** sends them now without saving. Take care with Voice and Panic Button, which the list marks as careful.
+
+### Avatar Size
+
+![Chain editor: Avatar Size](/docs-images/rust/chain-editor-avatar-size.png)
+
+Changes your avatar's size: a multiple of your size, an exact eye height, or the largest or smallest the world allows. **Change over** grows or shrinks you smoothly, and **Back after** returns you to your size (0 keeps the new size). Clear Queue and closing the app also put you back.
+
+### Avatar Switch
+
+![Chain editor: Avatar Switch](/docs-images/rust/chain-editor-avatar-switch.png)
+
+Switches you to another avatar. Pick one you've worn or paste an avatar ID. With more than one, each run picks at random. **Back after** switches you back, and the app waits at least 10 seconds between switches so a burst of events can't keep swapping you.
+
+### Camera
+
+![Chain editor: Camera](/docs-images/rust/chain-editor-camera.png)
+
+Takes photos and changes camera settings in VRChat. Rows run at their start times, so you can zoom in, take a photo and zoom back out. Open your camera in VRChat first. The dolly needs VRC+.
+
+## Configuration
+
+Your logins and your device settings.
+
+![Configuration](/docs-images/rust/configuration.png)
+
+- **Accounts:** your TikTok username, your PiShock username and API key (you'll find the key in your PiShock account settings), and the Discord Rich Presence switch.
+- **GiggleTech:** add each unit with its IP address. **Power** is a ceiling on the motor, and **Start** is the smallest value that gets it moving. **Test** runs the selected unit at 60% for one second.
+- **DG-LAB:** pair your Coyote V3 here.
+- **Lovense:** tick **Use Lovense over Bluetooth**, switch your toy on, press **Scan** and add it. A toy talks to one app at a time, so disconnect it in Intiface Central or the Lovense app first.
+
+### Serial devices
+
+Devices on a USB cable, no Intiface Central needed. Tick **Use serial devices**, pick a kind and press **Add**, then fill in its settings and press **Save**.
+
+![Serial device editor](/docs-images/rust/serial-device-editor.png)
+
+| Kind | What you set |
+|---|---|
+| Custom serial device | Port, speed, an **On line** like `V{percent}` and an **Off line**. Placeholders: `{percent}` (0 to 100), `{level}` (0.000 to 1.000), `{byte}` (0 to 255) and `{duration_ms}` |
+| TCode stroker | Port, speed (most use 115200), the **Axis** (L0 is the main stroke, V0 and V1 vibrate) and the stroke's low and high ends |
+| OpenShock hub | Port, the shocker's **model** and **ID** as set in OpenShock, the **Mode** (vibrate, shock or sound) and **Max %**. Add one entry per shocker; they can share a hub |
+| Lovense USB dongle | Nothing. Plug in the dongle and switch your toy on, and it pairs with the first toy it finds. Both dongle models work |
+
+**Show Ports** lists the USB serial ports on your PC, with a guess at what each one is and whether something is already using it. **Test** runs a device at 50% for a second and a half. An OpenShock shocker always vibrates on Test, whatever its mode.
+
+## Appearance
+
+Pick how the app looks, under **Configuration > Appearance**.
+
+![Appearance](/docs-images/rust/appearance.png)
+
+- **Theme:** Follow Windows switches between dark and light with your Windows setting. Or pick Dark, Light, or Custom colors.
+- **Accent:** a color for the buttons and highlights.
+- **Custom colors:** pick your own background, panels, fields, text, buttons and accent. Button text turns dark or light by itself so it stays readable.
+- **Show icons in the menu** turns the icons on or off, in the menu, beside each screen's title and in the chain editor. **Reset to Default** goes back to the start.
+
+![Chatbox in light mode](/docs-images/rust/chatbox-light.png)
+
+## Automations
+
+Helpers that run on their own.
+
+![Automations](/docs-images/rust/automations.png)
+
+- **AFK helper:** when VRChat marks you AFK, it can stop your toys and chains, pauses the chatbox cycle and posts your AFK message. When you're back it posts your back message and picks the cycle up again. Chains can still run while you're AFK.
+- **Face automation:** no face tracker? On avatars with face tracking parameters, the app blinks naturally, moves the eyes, opens the mouth with your voice, and holds a resting smile you set. Leave it off if you use a real face tracker.
+- **Reminders:** chatbox lines that post every few minutes, like "Drink some water!". Tick **Only while I'm live on Joystick TV** to skip them off stream, and press **Save Reminders**.
+- **Outfit presets:** type a name and press **Save Current Outfit** to keep what this avatar is wearing. **Apply** puts it back on, and **Make Chain** turns it into a chain you can give a chat command.
+- **Panic hotkey:** one key that stops every device (PiShock, USB and serial ones too), turns fluid toggles off and clears the queue, even when the app is in the background. It starts on, set to Ctrl + Shift + F12; pick another key if a program already uses that one. **Try It Now** runs it straight away.
+
+## PiShock Controls
+
+Your PiShock devices, a quick test for each, and the emergency stop.
+
+![PiShock Controls](/docs-images/rust/pishock-controls.png)
+
+- **Connection** shows whether you're signed in. Your login lives under Configuration.
+- **Devices** lists your own and shared shockers. **Test** sends a 3-second vibration at 50%. To add a shocker someone shared with you, paste its share code and press **Claim Shared Devices**.
+- **USB hub:** plug your hub into your PC with a USB data cable and press **Connect over USB**. While it's connected, commands for its shockers go over the cable instead of PiShock's servers, and those shockers get a USB tag in the list. The card shows the hub, its firmware, Wi-Fi network, server connection and shockers. The app remembers your choice next time.
+- **Emergency Stop** stops every PiShock device and every serial device at once, including over USB, even when PiShock's servers are down. It also turns your avatar's fluid toggles off.
+
+## OwO Controls
+
+Connect to the OwO app, play your sensation files and try the vest.
+
+![OwO Controls](/docs-images/rust/owo-controls.png)
+
+Press **Start** to connect. Leave **App address** empty to find the OwO app on your network, or type its address. **Sensation files** lists the files in your `saved/controls/owo` folder, each with a **Play** button. **Test sensation** lets you pick muscles and set intensity, length and frequency, and **Pattern** runs a step list.
+
+## Joystick TV
+
+Connect your Joystick TV channel so tips, follows, subscriptions and chat commands can run your chains.
+
+![Joystick TV](/docs-images/rust/joystick-tv.png)
+
+- **Connection:** press **Connect** and sign in. The Client ID is already filled in and stays hidden, so it doesn't show on stream.
+- **Chat:** send a message to your channel to check it works.
+- **Goals:** tips, follows or subscriptions count toward each goal. When one is reached, chains with the **Goal reached** event run. Viewers can type the chat command (like `!goal`) to see how far along you are.
+- **Tip for time:** tips add time to a bank. Chains with the **Time bank: while time is left** event run until it's used up. Set the seconds per token, the smallest tip, a tip menu item, the most time the bank can hold, and how often the chain runs.
+- **Timers:** post a chat message, run chains with the **Timer** event, or both, every few minutes. A timer waits for enough chat messages since its last run, so it stays quiet when nobody's there. Type `{goals}` or `{time}` in the message to show your goals or the time bank.
+- **Events:** a live list of what's coming in from your channel.
+
+## Support
+
+Help, news and updates.
+
+![Support](/docs-images/rust/support.png)
+
+**Support Docs**, **Changelog** and **Join Discord** open in your browser. **Setup Assistant** opens the assistant again. **Check for Updates** looks for a newer version; the app also checks once a day when it starts. It never downloads or installs anything itself: an update opens its download page.
+
+### What does what
+
+A tile for every screen, with a line on what it's for. Press one to go there. Below the tiles are two references you open when you need them.
+
+### Live touch shapes
+
+How a device turns a live VRChat touch into output over time. You pick a shape per device in each chain.
+
+![Live touch shapes](/docs-images/rust/live-touch-shapes.png)
+
+| Shape | What it does |
+|---|---|
+| Steady | Follows the touch directly |
+| Hold | Follows the touch and keeps the last strength when they stop |
+| Edge | Follows the touch and drops to nothing the moment they stop |
+| Climb | Builds the longer they keep moving. Stopping starts it over |
+| Pace | Short hits that come faster the faster the motion is |
+| Peak | One hit per stroke at the deepest point, harder for a fast stroke |
+| Tease | Strongest when they hold still and deep, and fades once they move |
+
+### VRChat OSC
+
+A reference of everything VRChat sends and accepts over OSC, sorted into tabs: Avatar, Built-in parameters, Camera, Dolly, Input, Chatbox and Tracking.
+
+![VRChat OSC](/docs-images/rust/vrchat-osc.png)
+
+Each entry shows its address, its type, and which way it goes: **From VRChat**, or **Both ways** when you can send it too. Use the search box to find one fast.
+
+## Tutorials
+
+### Make your first chain
+
+1. Open **Chain Controls** and press **Create Chain**.
+2. On **Settings**, give it a name and set **Trigger** to **Click to run**.
+3. Open a device section, for example **PiShock**, and tick **Enable**.
+4. Tick a device, set **Mode** to Vibrate, **Intensity** to 20 and **Duration** to 1.
+5. Press **Save Chain**, then press the chain's card to run it.
+
+Want something quicker? Press **Starter Chains** and add a ready-made set instead.
+
+### React to touches on your avatar
+
+1. Make a chain and set **Trigger** to **SPS touch**.
+2. Enable a device section, tick your devices, and set **Live cap** to how strong a touch may get.
+3. Pick a **Shape** under Live touch. Steady follows the touch directly; [Live touch shapes](#live-touch-shapes) on Support explains the rest.
+4. Save. The devices now follow touches on your avatar while they happen.
+
+### Run chains from Joystick TV
+
+1. On **Joystick TV**, press **Connect** and sign in.
+2. Make a chain and set **Trigger** to **Joystick TV**.
+3. Pick the **Event**. For tips, set **Tip at least** and **Tip at most**, or a **Tip menu item**. For a chat command, type it (like `!buzz`), pick who can use it, and set the waits so chat can't spam it.
+4. Save, then send a test message from the Joystick TV screen to check the connection.
+
+**Goal:** add a goal on the Joystick TV screen, then make a chain with the **Goal reached** event. **Tip for time:** turn on **Tips add time**, then make a chain with the **Time bank: while time is left** event, and another with **Time bank: time's up** to stop your toys. **Timer:** add a timer, then use the **Timer** event.
+
+### Drive your PiShock over USB
+
+1. Plug your PiShock hub into your PC with a USB data cable. Close PiShock's own web console if it's open, because only one program can use the hub at a time.
+2. On **PiShock Controls**, press **Connect over USB**.
+3. When the card says **Connected**, its shockers show a USB tag. Your chains and the Test buttons now reach them over the cable.
+
+Unplug the hub and the app goes back to PiShock's servers by itself.
+
+### Add a serial device
+
+1. On **Configuration**, tick **Use serial devices**.
+2. Pick the kind and press **Add**. The settings open right away.
+3. Pick the **Port** (press **Show Ports** if you're not sure which one), fill in the rest and press **Save**.
+4. When the row says **Connected**, press **Test**.
+5. In a chain, enable the **Serial** section and tick the device.
+
+### Turn on a toggle near the end of a buzz
+
+1. Make a chain, enable a device section, and set it to run for 20 seconds.
+2. On **Steps**, tick the avatar toggle, set its **Value** to 1, **Timer** to 6 and **Wait** to 14.
+3. Save and run it. The buzz runs for 20 seconds, and the toggle turns on for its last 6.
+
+The finisher starter chains are set up this way already, if your avatar has a finish toggle.
+
+### Stop everything
+
+- **Clear Queue** (Chain Controls) stops the running chain and every device, drops the waiting chains, and turns fluid toggles off.
+- **Emergency Stop** (PiShock Controls) stops every PiShock and serial device right now.
+- The **panic hotkey** (Automations) does all of that in one key press, even when the app is in the background.
