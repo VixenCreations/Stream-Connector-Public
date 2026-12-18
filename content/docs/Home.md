@@ -47,7 +47,7 @@ Stream Connector ships in two editions built from the same code:
   GiggleTech, DG-LAB, OwO, the external HTTP API, and chains.
 - **VixForge Haptics Nexus** - a haptics-focused edition for VRChat. It keeps VRChat OSC and
   OSCQuery, SPS / OGB live-touch, Intiface and Bluetooth devices, PiShock, GiggleTech, DG-LAB,
-  OwO, and chains, but leaves out the livestreaming sources (no TikTok, TikFinity,
+  OwO, the local HTTP API, and chains, but leaves out the livestreaming sources (no TikTok, TikFinity,
   or Streamer.bot). It is for people who only want VRChat touch driving real devices - a lighter,
   focused interface with its own dark-alloy theme.
 

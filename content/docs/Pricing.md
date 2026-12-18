@@ -6,7 +6,7 @@ license, billing, and support.
 
 > **The Python app is free.** Both editions of the current Python app are free of charge and fully
 > unlocked: every feature and every device, with no license key. The prices on this page are for the
-> upcoming [Rust app](/docs/rust-rewrite), which is not yet available for purchase. Its store listings
+> upcoming [Rust app](/docs/rust-rewrite), which is in testing and not yet available for purchase. Its store listings
 > and activation are still being finalized, and availability will be announced when the store goes
 > live. Prices can change before then, and the store listing at the time of purchase is always the
 > authoritative one.
@@ -54,22 +54,20 @@ The Python app is free and is not part of this table.
   selection and rate limits that go with it.
 - **Excludes:** running more than one device or platform at once, saved chains, and custom OSC
   triggers.
-- **Support:** community channels only; no guaranteed response SLA.
+- **Support:** our Discord community, with no set reply time.
 
 ### Pro Monthly - $9.99 / month per edition
 
-- **Purpose:** full access for active creators who want continuous updates and fast support.
-- **Includes:** the full feature set, continuous API and integration updates, automatic minor updates
-  and security patches, priority Discord support with a guaranteed response SLA, and access to
-  roadmap feedback channels.
+- **Purpose:** full access, paid by the month, for as long as you need it.
+- **Includes:** the full feature set, every update and security fix while you're subscribed, and support
+  tickets that are answered before free ones.
 
 ### Lifetime - $99 one-time per edition
 
 - **Purpose:** a one-time purchase for creators who prefer owning a perpetual license. It costs less
   than a year of Pro, so it is the cheapest way to own the app outright.
 - **Includes:** a perpetual license for the purchased major version, minor updates and security
-  patches, on-call support escalation for critical issues, and major upgrades as specified in the
-  Lifetime terms.
+  patches, major upgrades as specified in the Lifetime terms, and the same support as Pro.
 
 ---
 
@@ -84,11 +82,10 @@ The Python app is free and is not part of this table.
   independently. Subscriptions are per-account and per-edition. Lifetime licenses are perpetual for
   the purchased major version. See the [Licensing](/docs/licensing) page for the full EULA.
 - **Updates.** Subscriptions include continuous API and integration maintenance. Lifetime licenses
-  include minor updates and security patches; major architectural upgrades are included as specified
+  include minor updates and security patches; major upgrades are included as specified
   in the Lifetime terms.
-- **Support.** The free Python app and the Free Tier use community channels. Pro includes priority Discord support with a
-  guaranteed response SLA. Lifetime holders receive on-call escalation for critical issues. Response
-  targets are defined in the [Service Level Agreement](/docs/sla).
+- **Support.** Stream Connector is made by one person. Pro and Lifetime tickets are answered before free
+  ones. The [Service Level Agreement](/docs/sla) says how soon to expect a reply.
 - **Refunds and transfers.** All sales are final. Because these are digital products delivered
   instantly, purchases are non-refundable once delivered, and cancelling a subscription stops future
   charges but does not refund payments already made. Full terms are on the store listing and in the
@@ -107,8 +104,8 @@ with no license key and no paid tiers. The prices on this page are for the Rust 
 Yes. In the Rust app, Stream Connector and Haptics Nexus are sold separately, each at its own price.
 
 **What does Lifetime cover?**
-Perpetual use of the purchased major version, minor updates, and security patches; on-call
-escalation for critical issues; and major upgrades as specified in the Lifetime terms.
+Perpetual use of the purchased major version, minor updates and security patches, and major upgrades as
+specified in the Lifetime terms. Support is the same as Pro.
 
 **Is there a trial?**
 The Rust app's Free Tier is the way to try it: one device on one platform, for as long as you like, with no time
@@ -120,8 +117,8 @@ Not yet. Its store listings and activation are still being finalized, and availa
 announced at launch.
 
 **How do I get support?**
-Pro subscribers receive priority Discord support with a guaranteed response SLA. Lifetime holders
-receive on-call escalation for critical issues. See the [Service Level Agreement](/docs/sla).
+Open a ticket on our [Discord](https://discord.com/invite/3vbJCKcPtJ). Pro and Lifetime tickets are answered
+before free ones. The [Service Level Agreement](/docs/sla) has the reply times to expect.
 
 ---
 

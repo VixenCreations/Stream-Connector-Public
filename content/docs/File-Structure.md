@@ -1,5 +1,5 @@
 This page describes how Stream Connector is laid out on disk. Everything it saves lives under a
-single `saved/` folder next to the executable, so the app is easy to back up and easy to reset.
+single `saved/` folder next to the app, so it is easy to back up and easy to reset.
 
 ---
 
@@ -8,8 +8,13 @@ single `saved/` folder next to the executable, so the app is easy to back up and
 ```
 Stream Connector/
 ├── Stream Connector.exe
+├── uninstall.exe
+├── Streamer Kit/             (Stream Connector only)
 └── saved/
 ```
+
+The installer puts it in `%LOCALAPPDATA%\Programs` unless you pick another folder. `Streamer Kit` has the
+ready-made Streamer.bot actions and some art for your stream.
 
 Delete `saved/` and the app starts fresh. That is the whole reset procedure.
 
@@ -79,5 +84,7 @@ version history, which is why the old `chains/` folder is gone.
 ## Notes
 
 - Everything persistent lives under `saved/`.
-- Logs are in `app.db`, one table per part of the app, and they now survive across runs.
+- Logs are in `app.db`, one table per part of the app, and they survive across runs.
+- The [Rust app](/docs/rust-rewrite) uses the same layout, and adds `saved/sounds/` for the MP3s you pick for
+  your overlays and `saved/support/` for the log files you save.
 - If something fails, the logs record the cause.

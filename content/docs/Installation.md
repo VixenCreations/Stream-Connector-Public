@@ -27,6 +27,9 @@ installs to `%LOCALAPPDATA%\Programs\Stream Connector` (or `VixForge Haptics Nex
 another folder, and keeps your settings in the `saved` folder there. No account, login, or
 activation step is required.
 
+Your Gumroad download also shows a key. The app doesn't need it. It's for the role on our
+[Discord](https://discord.com/invite/3vbJCKcPtJ): run `/verify` there and paste it.
+
 ---
 
 ## Updating and uninstalling
@@ -44,10 +47,13 @@ activation step is required.
 
 Optional settings include:
 
-- PiShock account and API key
-- OSC (VRChat)
+- TikTok username (Stream Connector only)
+- PiShock username and API key
+- Discord Rich Presence, on or off
 - GiggleTech units (name, IP, and port)
 - DG-LAB pairing
+
+VRChat needs no setup here. Turn on OSC in VRChat (Action Menu > Options > OSC > Enabled), and the app finds it.
 
 Any integration you do not use can be left blank without affecting the others.
 

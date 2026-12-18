@@ -1,6 +1,9 @@
 This page lists every port and connection Stream Connector uses. If the app opens a port or makes an
 outbound connection, it's listed here. Features you don't use stay off.
 
+The tables cover the free Python app, in both editions. What the [Rust app](/docs/rust-rewrite) does
+differently is [further down](#the-rust-app).
+
 ---
 
 ## Where the settings live
@@ -13,94 +16,84 @@ saved/config/routing/
   └── endpoints.json        (ports, hosts, and related network settings)
 ```
 
-If you change ports, change them here; otherwise the defaults apply. Local services bind to
-`127.0.0.1`.
+If you change ports, change them here; otherwise the defaults apply.
 
 ---
 
-## OwO vest (your local network)
+## Ports on your PC
 
-The vest pairs with the **OwO app** on your PC or phone. Stream Connector sends sensations to that
-app; it never talks to the vest directly.
+Everything the app listens on is bound to `127.0.0.1`, so nothing outside your PC can reach it.
 
-- Finds the OwO app with a broadcast on your local network
-- Sends sensations over UDP, port `54020`
-- Opens no internet-facing listener
+| Port | What it's for |
+| --- | --- |
+| UDP `33776` (Haptics Nexus: `33876`) | Receives avatar values from VRChat. If the port is taken, the app picks the next free one |
+| TCP `8085` (Haptics Nexus: `8185`) | OSCQuery, which lets VRChat see the app. Also moves to the next free port |
+| TCP `8832` | The app's own control surface, used by TikFinity and local tools |
+| TCP `8840` | The [External API](/docs/stream-connector-dev-guide-external-api) for your scripts and tools |
 
----
-
-## GiggleTech (outbound to your LAN)
-
-GiggleTech units are driven directly, with no vendor router in between.
-
-- One UDP packet per unit, to the unit's own IP on port `8888` by default
-- Outbound only; the app opens no listener for GiggleTech
-- Addresses are yours to edit in `saved/config/devices/giggletech_devices.json`
+Both APIs turn away requests that come from a web page on another site.
 
 ---
 
-## DG-LAB Coyote (Bluetooth)
+## Connections on your PC
 
-By default the Coyote connects straight to your PC over Bluetooth.
+| Goes to | Address | What it's for |
+| --- | --- | --- |
+| VRChat | UDP `127.0.0.1:9000` | Sends avatar values and inputs |
+| Intiface Central | `ws://127.0.0.1:12345` | Toys |
+| TikFinity | `ws://127.0.0.1:21213` | TikTok events, Stream Connector only |
+| Streamer.bot | `ws://127.0.0.1:8080` | Twitch, YouTube and Kick events, Stream Connector only |
+| Discord | Discord's local pipe | Rich Presence, which you can turn off |
 
-- Bluetooth LE only, nothing over the internet
-- Each channel has a strength limit, and the app never goes above it
-
-### Relay mode (optional)
-
-If you switch DG-LAB to relay mode, the app connects through the vendor's relay instead.
-
-- Outbound secure WebSocket to the DG-LAB relay
-- Pairing is a QR code you scan in the DG-LAB phone app
-
----
-
-## Internal API (127.0.0.1:8832)
-
-The app's own control surface, used by the app and by local tools.
-
-- Lists and runs chains and avatar parameters
-- Not reachable from other machines
+VRChat and the app find each other with mDNS, the standard way programs announce themselves on a local
+network. The announcement holds the app's name and its two VRChat ports, nothing else.
 
 ---
 
-## External API (127.0.0.1:8840)
+## Devices on your network or over Bluetooth
 
-The surface for your own scripts and tools, on the same machine.
-
-- Local-only binding
-- Checks every request for a provider and a command
-- No remote access by default
-
-Exposing it beyond localhost is not part of the default configuration. See the
-[External API guide](/docs/stream-connector-dev-guide-external-api) for usage details.
+| Device | How | Notes |
+| --- | --- | --- |
+| OwO vest | UDP port `54020`, to the OwO app | Finds the OwO app with a broadcast on your network. The OwO app drives the vest |
+| GiggleTech | UDP to each unit's IP, port `8888` | The app only sends. Addresses are in `saved/config/devices/giggletech_devices.json` |
+| DG-LAB Coyote | Bluetooth | Each channel has a strength limit, and the app never goes above it |
 
 ---
 
-## PiShock (outbound only)
+## Connections to the internet
 
-PiShock is a brokered platform, so it needs internet access:
+| Goes to | When | What it's for |
+| --- | --- | --- |
+| PiShock: `broker`, `api`, `auth` and `ps` on `pishock.com` | Once you enter a PiShock login | Commands over secure WebSocket, account and device lookups over HTTPS |
+| DG-LAB relay: `ws.dungeon-lab.cn` | Only in relay mode | Pairs with the DG-LAB phone app by QR code. Bluetooth is the default |
+| This website | Once a day, and when you ask it to check | Downloads a small `version.json` file to see whether a new version is out |
 
-- Outbound secure WebSocket (WSS) to the broker for real-time commands
-- Outbound HTTPS for account and device lookups
-- No inbound ports opened on your machine
-
----
-
-## Update check (outbound)
-
-Once a day, and whenever you ask it to check, the app downloads a small `version.json` file from this site to see whether a new
-version is out. It sends nothing about you or your setup, and it never downloads or installs
+The update check sends nothing about you or your setup, and the app never downloads or installs
 anything else.
 
 ---
 
-## License check
+## The Rust app
 
-The free Python app makes no license calls, in either edition. The paid Rust app checks
-your license with the Gumroad license API when you activate it, then about once a day. It sends the
-license key and the product's ID, nothing else. Without a key it runs on the Free Tier and makes no
-license calls.
+The Rust app is still in testing. It uses the same ports and connections as above for VRChat, Intiface
+Central, the OwO vest, GiggleTech, DG-LAB, PiShock, Discord and the update check. These are different:
+
+| What | Address | When |
+| --- | --- | --- |
+| Stream overlays | TCP `127.0.0.1:8790`, or the next free port | Only when you turn overlays on |
+| Joystick TV | `joystick.tv` and `api.joystick.tv` | Once you connect your channel. Signing in opens your browser, and the answer comes back to a port on your own PC |
+| OpenShock | `api.openshock.app`, or your own server | Once you connect with a token |
+| Lovense | Bluetooth, or the Lovense USB dongle | When you turn it on |
+| Serial devices and PiShock over USB | A USB cable | When you turn them on |
+
+It has no TikFinity, Streamer.bot or local API yet, so ports `8832` and `8840` stay closed.
+
+### License check
+
+The free Python app makes no license calls, in either edition. The Rust app makes none while it's in
+testing. Once it's released, it checks your license with Gumroad when you activate it, then about once a
+day. It sends the license key and the product's ID, nothing else. Without a key it runs on the Free Tier
+and makes no license calls.
 
 ---
 

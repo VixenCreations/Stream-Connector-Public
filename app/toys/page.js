@@ -61,7 +61,7 @@ export default function ToysPage() {
         <div className="container">
           <div className="section-head">
             <h2>Lovense</h2>
-            <p>Lovense toys connect through Intiface Central.</p>
+            <p>Lovense toys connect through Intiface Central. The new Rust app, now in testing, can also connect them on its own, over Bluetooth or the Lovense USB dongle.</p>
           </div>
           <div className="device-list">
             {LOVENSE.map((t) => (

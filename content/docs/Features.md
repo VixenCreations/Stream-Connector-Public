@@ -9,6 +9,7 @@ TikTok events reach Stream Connector through **TikFinity**, which handles the co
 live stream. Set TikFinity up once and point it at the app.
 
 - Run a chain when someone sends a gift, with an optional gift count
+- Run a chain when someone subscribes
 - Run a chain when the stream's diamond total passes a number you set
 - Filter gifts by diamond value, gifter level, and subscriber or moderator status
 

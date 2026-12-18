@@ -2,6 +2,8 @@ Stream Connector exposes a small, local-only HTTP API so external tools, scripts
 trigger automations on the same machine. Nothing here is internet-facing; all services bind to
 `127.0.0.1`.
 
+> This is for the Python app, in both editions. The [Rust app](/docs/rust-rewrite) doesn't have these APIs yet.
+
 There are two local servers:
 
 | API | Base URL | Purpose |
@@ -59,7 +61,7 @@ Returns every registered external hook, so a tool can discover what it is allowe
 
 ### `POST /api/external/exec`
 
-Executes a hook. Accepts a JSON body (recommended), and also falls back to form data or query-string
+Runs a hook. Accepts a JSON body (recommended), and also falls back to form data or query-string
 parameters. `commandId` may also be sent as `command_id` or `command`.
 
 Request body:
@@ -114,7 +116,10 @@ resp = requests.post(
 print(resp.json())  # {"ok": true}
 ```
 
-### JavaScript (Node or browser)
+### JavaScript
+
+This works in Node, and in a page you serve from your own PC. For a page on another address, see
+[Calling it from a web page](#calling-it-from-a-web-page).
 
 ```js
 await fetch("http://127.0.0.1:8840/api/external/exec", {
@@ -190,11 +195,26 @@ curl -X POST http://127.0.0.1:8832/api/features/actions/exec \
 
 ---
 
+## Calling it from a web page
+
+Both servers answer web pages only when the page comes from your own PC (`localhost` or `127.0.0.1`) or
+from TikFinity. Any other site gets HTTP `403` with `forbidden origin`, so a random page you visit can't
+run your chains. To allow one more address, add it to `allowed_origins` under `webhook` in
+`saved/config/routing/endpoints.json`, then restart the app:
+
+```json
+"allowed_origins": ["https://example.com"]
+```
+
+Scripts and tools that aren't web pages don't send an origin, so this doesn't affect them.
+
+---
+
 ## Error handling
 
-The External API returns HTTP `200` even on failure, so that calling bots and automations are not
-interrupted by transport errors. Inspect the `ok` field in the response body instead of relying on
-the status code.
+When a hook can't run, the External API still returns HTTP `200`, so that calling bots and automations
+are not interrupted by transport errors. Check the `ok` field in the response body. A request from a web
+page that isn't allowed gets `403`. On the Features API, an action it doesn't know gets `400`.
 
 ```json
 { "ok": false, "error": "provider and commandId required" }
@@ -205,6 +225,6 @@ the status code.
 ## Behavior and safety
 
 - All servers bind to `127.0.0.1` and are not exposed beyond the local machine by default
-- `context` is treated as data only; it is never evaluated or executed
+- `context` is treated as data only; it is never run as code
 - Unknown providers or command IDs are rejected and logged
 - Hooks run in the background, so triggering one does not block the caller

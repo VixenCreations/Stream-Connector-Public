@@ -1,147 +1,69 @@
-**Last Updated:** 11-27-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
+**Last Updated:** 12-18-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
 
-This Service Level Agreement (SLA) defines the support and service commitments for the paid Rust app,
-in both its editions, **Stream Connector** and **VixForge Haptics Nexus**. Each edition is licensed
-independently; the terms below apply per edition and per account. The free Python app gets community
-support, as described for the Free Tier below. For pricing and tiers see the [Pricing](/docs/pricing)
-page; for the license grant see the [Licensing](/docs/licensing) page.
+This page says what support you can expect for the paid Rust app, in both editions, **Stream Connector**
+and **VixForge Haptics Nexus**. For plans see [Pricing](/docs/pricing), and for the license itself see
+[Licensing](/docs/licensing).
 
-> **This SLA is provisional and subject to change at release.** It is published alongside a pricing
-> model that is not yet final, and the Rust app is not yet available for purchase. Support tiers,
-> response targets, and remedies may be adjusted before launch. The version in effect at the time of
-> your purchase is authoritative.
+> **Stream Connector is made by one person.** There is no support team and no night shift, so the times
+> below are goals, not guarantees.
 
-> **Local-first by design.** Both editions run entirely on your own machine. There is no hosted backend
-> that stores your data or runs your setup, so this SLA does **not** promise uptime for a cloud service
-> you do not depend on. Instead, it covers the two things we actually operate - **license validation**
-> and **update distribution** - plus our **support responsiveness**.
+> **This page can still change.** The Rust app isn't for sale yet. The version that's here when you buy is
+> the one that counts.
 
 ---
 
-## Scope of coverage
+## How to get help
 
-**Covered:**
+- **Discord:** join [our server](https://discord.com/invite/3vbJCKcPtJ) and press **Open a ticket** in the
+  ticket channel. A bot opens a private channel for you straight away, day or night. The answer comes from
+  a person, so it can take a little longer.
+- **Email:** Vixenlicious@outlook.com, if you don't use Discord.
 
-- **License validation.** Activation and periodic re-checks for paid licenses (processed through our
-  store provider, Gumroad).
-- **Update distribution.** Availability of update downloads and release artifacts we publish.
-- **Support responsiveness.** The initial-response and triage targets defined below, by tier.
+It helps to include:
 
-**Not covered:**
-
-- Your hardware, local network, or operating system.
-- Third-party services and integrations (VRChat, Intiface, PiShock, OwO, Streamer.bot, TikTok,
-  Discord, and Gumroad), which are governed by their own terms and availability.
-- Misconfiguration by the user, or features explicitly marked experimental or beta.
-- The moment-to-moment operation of the app on your machine, which runs locally and is not a service
-  we host.
+- Which app and version you have, and what you were doing when it went wrong
+- Your log file: in the Rust app, **Support > Save Log File**. It leaves out your logins, keys and email
+- Your license ID, if it's about a purchase. Never send your license key or a password
 
 ---
 
-## Support tiers and channels
+## How soon you'll hear back
 
-- **Free Tier and the free Python app** - community forum and public Discord channels. No guaranteed
-  response times.
-- **Pro Monthly** - priority Discord support and email Vixenlicious@outlook.com, with the
-  guaranteed initial-response targets below.
-- **Lifetime** - email Vixenlicious@outlook.com plus on-call escalation for critical incidents, with the
-  elevated targets below.
+| Your plan | First reply, as a goal |
+| --- | --- |
+| **Pro and Lifetime**, something critical | Within 2 days |
+| **Pro and Lifetime**, anything else | Within 5 days |
+| **Free Tier and the Python app** | No set time. Ask on Discord, where other users can help too |
 
----
+**Critical** means the app won't start, your key doesn't work, or a device doesn't stop when it should.
+If a device won't stop, don't wait for a reply: switch it off or unplug it first.
 
-## Severity definitions
-
-- **Severity 1 - Critical.** Core functionality unusable, activation or update distribution down for a
-  paid user, or a safety-relevant issue.
-- **Severity 2 - High.** Significant feature degradation affecting many users; a major workflow is
-  blocked but a workaround exists.
-- **Severity 3 - Medium.** Partial loss of functionality; single-user impact or a non-critical feature
-  broken.
-- **Severity 4 - Low.** Cosmetic issues, documentation requests, feature requests, or general
-  questions.
+Paid tickets are answered before free ones. Weekends, holidays and busy weeks can add some time. These are
+times for a first reply. How long a fix takes depends on the problem, and you'll be told what to expect.
 
 ---
 
-## Initial-response targets
+## What's covered
 
-| Tier | Sev 1 Critical | Sev 2 High | Sev 3 Medium | Sev 4 Low |
-|---|---:|---:|---:|---:|
-| **Pro** | Response within 1 hour; workaround plan within 4 hours | Response within 4 hours; plan within 24 hours | Response within 24 hours; plan within 72 hours | Response within 72 hours |
-| **Lifetime** | On-call acknowledgement within 30 minutes; mitigation plan within 2 hours | Response within 2 hours; plan within 12 hours | Response within 12 hours; plan within 48 hours | Response within 48 hours |
-| **Free** | Community response only | Community response only | Community response only | Community response only |
+Help with the app itself: installing it, your license, bugs, and how to set things up.
 
-These are **response** targets, not resolution guarantees. Resolution time depends on the issue's
-complexity, reproducibility, and the fix required. For Severity 1 incidents we commit to working
-continuously until a mitigation or workaround is in place.
+These aren't things we can fix, though we'll point you the right way when we can:
 
----
-
-## License validation and update availability
-
-Because the apps run locally, they keep working during a temporary outage of our licensing or update
-services:
-
-- **Activation grace period.** After a successful activation, a paid license continues to operate
-  offline for a grace period between successful online re-checks, so a brief validation outage does
-  not stop a licensed user from working. The app re-verifies when a connection is available.
-- **Best-effort availability.** We operate license validation and update distribution on a best-effort
-  basis and work to keep planned downtime short and announced. We do not commit to a fixed uptime
-  percentage for these services, and third-party providers we rely on (such as Gumroad) are outside
-  our control.
+- Your hardware, your network, or Windows
+- Other companies' apps and services, such as VRChat, Intiface, PiShock, OpenShock, OwO, TikTok,
+  Joystick TV, Streamer.bot, Discord and Gumroad
+- Anything marked as a test or a beta
 
 ---
 
-## Incident communication
+## If something on our side is down
 
-- **Reporting.** Open a ticket via email Vixenlicious@outlook.com or the priority Discord channel (Pro and
-  Lifetime). Include timestamps, logs, and reproduction steps.
-- **Status updates.** For a Severity 1 incident affecting our licensing or update services, we will
-  post status updates until mitigation. For Severity 2 incidents we will update periodically until
-  resolved.
-- **Post-incident summary.** For a Severity 1 incident affecting paid subscribers, a written summary
-  will be provided within 7 business days.
+The app runs on your PC and doesn't need a server of ours, so there's no uptime to promise. Only two things
+are online: the license check, which runs through Gumroad, and the update check on this website.
+
+If either one is down, the app keeps working. Your plan stays active for up to 90 days after the last
+successful license check.
 
 ---
 
-## Remedies
-
-If an outage of **our** license-validation or update-distribution services (not your hardware,
-network, or a third-party provider) prevents a paid user from using the Software for an extended
-period, the affected account may request a discretionary service credit. Submit a ticket with relevant
-logs within 14 days. Service credits are the sole remedy under this SLA. Lifetime holders receive
-on-call escalation and prioritized engineering support for critical incidents in place of recurring
-credits.
-
----
-
-## Escalation path
-
-1. **Support** - initial triage and workaround.
-2. **Senior engineering** - deeper diagnostics and patch coordination.
-3. **On-call lead** - engaged for Severity 1; automatic for Lifetime customers, by escalation for Pro.
-4. **Owner** - final escalation for unresolved critical issues.
-
-Include your ticket ID in all communications.
-
----
-
-## Maintenance
-
-Planned maintenance to our licensing or update services will be scheduled during low-traffic windows
-and announced in advance via Discord and email where practical. Planned maintenance does not count as
-an incident.
-
----
-
-## How to request support
-
-- **Pro:** priority Discord channel or email Vixenlicious@outlook.com. Include the app name, license email,
-  severity, and reproduction steps.
-- **Lifetime:** email Vixenlicious@outlook.com with "ON-CALL ESCALATION" in the subject for critical
-  incidents; include license details and incident data.
-- **Free Tier and the Python app:** community forum and public Discord channels.
-
----
-
-*© 2026 VixForge Interactive. This SLA is provisional and subject to change; the version in effect at
-the time of purchase is authoritative.*
+*© 2026 VixForge Interactive. The version of this page at the time of purchase applies.*

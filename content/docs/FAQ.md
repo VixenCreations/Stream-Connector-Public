@@ -11,8 +11,22 @@ isn't for sale yet.
 ## How much does it cost?
 
 The Python app is free and fully unlocked, in both editions (Stream Connector and Haptics Nexus).
-There is no license key and no paid tier. The upcoming [Rust app](/docs/rust-rewrite) is the paid
+There is nothing to activate and no paid tier. The upcoming [Rust app](/docs/rust-rewrite) is the paid
 one; its prices are on the [Pricing](/docs/pricing) page.
+
+---
+
+## My download came with a key. Do I need it?
+
+Not in the app. The Python app has nothing to activate. The key is for our
+[Discord](https://discord.com/invite/3vbJCKcPtJ): run `/verify` there, paste your key, and you get the role
+for your app.
+
+---
+
+## Does it work with OpenShock?
+
+In the [Rust app](/docs/rust-rewrite), yes, next to PiShock. The Python app works with PiShock only.
 
 ---
 
@@ -69,7 +83,7 @@ Yes, and it's predictable:
 - No remote control
 - No telemetry
 - No background services
-- No silent updates
+- No silent updates: the app tells you about a new version, and you decide
 
 Things happen because you set them up to.
 

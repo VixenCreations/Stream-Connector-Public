@@ -1,6 +1,6 @@
 Stream Connector and VixForge Haptics Nexus are being rebuilt in Rust, with a new window. The aim is the same features and the same saved data on a faster, steadier base. This page shows where it's at.
 
-> There's nothing to download yet. The current app keeps getting updates until the new one can do everything it does.
+> There's nothing to download yet: testers are trying it first. The current app keeps getting updates until the new one can do everything it does.
 
 The [Rust App Guide](/docs/rust-app-guide) has a picture of every screen and step-by-step tutorials.
 
@@ -34,7 +34,7 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Joystick TV | Built | New in the Rust app, with goals, tip for time and timers. Checked against a stand-in Joystick TV server. Streamers test it next |
 | Stream overlays | Built | 18 overlays for OBS, with your own sounds. Not tried in OBS yet |
 | Printing | Built | Notes from chains, on normal and receipt printers. Not tried with a real printer yet |
-| License | Built | A Free tier, and Pro and Lifetime keys for each app. Keys aren't on sale yet |
+| License | Built, off for now | A Free tier, and Pro and Lifetime keys for each app. It turns on at release |
 | Update check | Built | On the Support screen. It shows new builds once the new app is released |
 | Automations | Built | AFK helper, face automation, reminders, outfit presets and a panic hotkey. Not tried in VRChat yet |
 | TikFinity, Streamer.bot, local API | Not started | |
@@ -49,7 +49,6 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Stream Toys | Built | The overlays and their sounds, Joystick TV with goals, tip for time and timers, and the printer |
 | Configuration | Done | Your logins, GiggleTech units, DG-LAB pairing, Lovense toys, serial devices and the Discord presence switch |
 | Shock Controls | Done | PiShock and OpenShock: Emergency Stop, claiming shared devices, refreshing devices, a Test button for each device, and the USB hub card |
-| License | Built | Your plan, your key, and the Free tier device |
 | Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, Save Log File, PiShock troubleshooting, and What does what with the live touch shapes and the VRChat OSC list |
 | Automations | Built | AFK helper, face automation, reminders, outfit presets and the panic hotkey |
 | Chatbox | Built | Your messages, how long each one stays up, in turn or at random, and Send Now |
@@ -68,7 +67,7 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 - The OwO vest works in chains and live touch. Before, only the test screen reached it. Sensations also reach the OwO app and the Visualizer when both are open on your PC, and the app remembers your connection.
 - If you change avatars while the app is closed, it loads the one you're wearing when it starts. Before, it stayed on the last one.
 - VixForge Haptics Nexus has its own ports for VRChat, the same fix as in [v7.6.4](/docs/changelog#v7-6-4).
-- A License screen for Pro and Lifetime keys. Without a key, the app runs on the Free tier. [Pricing](/docs/pricing) has the details. Keys aren't on sale yet.
+- Licenses are ready but switched off while the app is in testing, so everything is unlocked. The Free tier, Pro and Lifetime start at release. [Pricing](/docs/pricing) has the details.
 - Save Log File on Support writes the last two days to a text file you can send us, without your logins, keys or email.
 - Taking prizes off the spin wheel while it's spinning no longer breaks it.
 - The Starter Chains buttons no longer get cut off at the bottom.

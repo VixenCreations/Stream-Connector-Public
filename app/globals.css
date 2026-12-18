@@ -828,3 +828,41 @@ a.card:hover {
   border-radius: 16px;
   box-shadow: 0 24px 70px rgb(0 0 0 / 45%), 0 0 60px rgb(168 85 247 / 18%);
 }
+
+@media (max-width: 720px) {
+  .site-header .container {
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    height: auto;
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+
+  .site-header .nav {
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    gap: 2px;
+    margin-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-header .nav a {
+    flex: none;
+    padding: 6px 10px;
+  }
+
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .prose :not(pre) > code {
+    overflow-wrap: anywhere;
+  }
+
+  .prose table code {
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+}

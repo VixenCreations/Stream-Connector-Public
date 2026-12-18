@@ -5,7 +5,7 @@ const FEATURES = [
   {
     title: 'TikTok Live',
     icon: 'tiktok',
-    text: 'Run chains on gifts and on the stream\'s diamond total, delivered through TikFinity, with filters for gift value, gifter level, and subscribers or moderators.',
+    text: 'Run chains on gifts, new subscribers and the stream\'s diamond total, delivered through TikFinity, with filters for gift value, gifter level, and subscribers or moderators.',
   },
   {
     title: 'Chains',
@@ -105,7 +105,7 @@ export default function HomePage() {
           <div className="section-head">
             <span className="eyebrow">In testing</span>
             <h2>A first look at the new app</h2>
-            <p>The Rust app is being built now, with a fresh window and the same chains. Here is how it looks so far.</p>
+            <p>The Rust app is in testing, with a fresh window, the same chains, and new things like stream overlays for OBS. Here is how it looks so far.</p>
           </div>
           <Link href="/docs/rust-app-guide" className="shot-frame" aria-label="Open the Rust App Guide">
             <span className="shot-bar"><i /><i /><i /></span>

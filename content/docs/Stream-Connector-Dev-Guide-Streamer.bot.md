@@ -3,6 +3,9 @@ Streamer.bot's WebSocket server, subscribes to custom events, and runs the chain
 gives you a single path from any Streamer.bot trigger (Twitch, YouTube, Kick, timers, and more) into
 a Stream Connector automation.
 
+> This is for the Python app's Stream Connector edition. The [Rust app](/docs/rust-rewrite) doesn't connect to
+> Streamer.bot yet.
+
 ---
 
 ## Connection overview
@@ -175,7 +178,7 @@ public class CPHInline
 1. In Streamer.bot, start the WebSocket Server (`127.0.0.1:8080`) and confirm Stream Connector
    connects and subscribes.
 2. Create an action and add a trigger (for example, a Twitch channel-point reward or chat command).
-3. Add a **Execute C# Code** sub-action and paste the code above.
+3. Add an **Execute C# Code** sub-action and paste the code above.
 4. Change `commandId` to the name of the chain you want to run.
 5. Save and compile, then use **Test Trigger**. The chain runs and appears in the Stream Connector
    live log.

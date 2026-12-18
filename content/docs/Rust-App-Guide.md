@@ -2,7 +2,7 @@ A tour of every screen in the new Rust app, with pictures, then step-by-step tut
 
 > The Rust app is still in testing, so there's nothing to download yet. The [Rust Rewrite](/docs/rust-rewrite) page shows what's done. The pictures use sample data.
 
-**Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Configuration](#configuration) · [Appearance](#appearance) · [Automations](#automations) · [Shock Controls](#shock-controls) · [OwO Controls](#owo-controls) · [Stream Toys](#stream-toys) · [License](#license) · [Support](#support) · [Tutorials](#tutorials)
+**Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Configuration](#configuration) · [Appearance](#appearance) · [Automations](#automations) · [Shock Controls](#shock-controls) · [OwO Controls](#owo-controls) · [Stream Toys](#stream-toys) · [Support](#support) · [Tutorials](#tutorials)
 
 ## Setup assistant
 
@@ -354,19 +354,6 @@ Connect your Joystick TV channel so tips, follows, subscriptions and chat comman
 
 Print a note when a chain runs, like a receipt for every tip. Tick **Let chains print**, pick a printer and whether it's a normal or a receipt printer, then press **Test Print**. Any printer Windows has will do. **Most prints per stream** and **Seconds between prints** keep a busy stream from emptying the roll. What gets printed is set in each chain, in its [Print](#print) section.
 
-## License
-
-Your plan and your key.
-
-![License](/docs-images/rust/license.png)
-
-- **Enter your key:** type the email you bought with and the license key from your Gumroad receipt, then press **Activate**. Both stay hidden while you type, so they don't show on stream. **Show** reveals them.
-- **Free tier device:** without a key, live touch drives one device. Pick which one here.
-- **Check now** asks Gumroad about your key straight away. The app does that by itself once a day. If it can't get through, your plan keeps working for 90 days.
-- **License ID** is safe to share when you ask for help. It doesn't give away your key.
-
-Saved chains and custom OSC triggers need Pro or Lifetime. See [Pricing](/docs/pricing).
-
 ## Support
 
 Help, news and updates.
@@ -416,8 +403,6 @@ Each entry shows its address, its type, and which way it goes: **From VRChat**, 
 ## Tutorials
 
 ### Make your first chain
-
-Saved chains need Pro or Lifetime. On the Free tier, start with [live touch](#react-to-touches-on-your-avatar).
 
 1. Open **Chain Controls** and press **Create Chain**.
 2. On **Settings**, give it a name and set **Trigger** to **Click to run**.

@@ -1,4 +1,4 @@
-**Last Updated:** 11-27-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
+**Last Updated:** 12-18-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
 
 This Privacy Policy explains how the **Stream Connector** and **VixForge Haptics Nexus** software
 (the "Software"), provided by **VixForge Interactive** ("we", "us", or "our"), handles information.
@@ -22,7 +22,7 @@ For usage rules see the [Terms of Service](/docs/terms-of-service); for licensin
 ## 2. Information we do NOT collect
 
 We do not operate a backend that receives your data. Specifically, we do **not** collect your name,
-email (except as described in Section 4 for paid-license validation), IP address, location, contacts,
+email, IP address, location, contacts,
 avatar data, chat content, device usage, or any analytics or behavioural profile.
 
 ## 3. Information processed locally on your device
@@ -33,7 +33,9 @@ The Software stores the following **only on your machine**, never transmitted to
 - Saved device references (for example PiShock, Intiface, GiggleTech, and DG-LAB devices) and, for a
   paid license, your license key and purchase email - kept in a **local database on your machine**
   (`saved/app.db`). It is a plain, unencrypted SQLite file, and no hardware identifier is collected.
-- Local logs (capped in size) to help you review what the app did. These stay on your device.
+- Local logs (capped in size) to help you review what the app did. These stay on your device. The
+  Rust app can save them to a text file, without your logins, keys or email, and you decide whether to
+  send it to anyone.
 
 You can delete this data at any time by removing the app's saved files or uninstalling the Software.
 
@@ -53,7 +55,7 @@ The Software makes network connections only for features you use, plus a daily u
   for that check. Your purchase email is compared on your own computer and is never sent. This is the paid tiers' single licensing call; it is not telemetry or analytics.
   Gumroad's handling of that request is governed by
   [Gumroad's Privacy Policy](https://gumroad.com/privacy). The free Python app and the Rust app's Free
-  Tier make no licensing calls.
+  Tier make no licensing calls, and the Rust app makes none at all while it is in testing.
 - **Services and devices you configure.** When you enable them, the Software connects locally or over
   the network to VRChat (OSC / OSCQuery), Intiface Central, PiShock, OpenShock, Joystick TV, the OwO app, GiggleTech units, the
   DG-LAB Coyote (over Bluetooth, or through the DG-LAB relay if you choose relay mode), Streamer.bot,
