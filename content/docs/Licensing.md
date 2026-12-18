@@ -1,4 +1,4 @@
-**Last Updated:** 11-27-2026 &nbsp;•&nbsp; **Licensor:** VixForge Interactive
+**Last Updated:** 12-18-2026 &nbsp;•&nbsp; **Licensor:** VixForge Interactive
 
 This page covers **licensing** for the two editions of the software and the End User License
 Agreement (EULA) that governs them. For pricing and tiers see the [Pricing](/docs/pricing) page; for
@@ -55,10 +55,12 @@ reserved by Licensor.
   database. That database is not encrypted, and no hardware identifier is collected or sent.
 - Your license key and purchase email are **personal to you**. Keep them private. Disclosing,
   publishing, or sharing them is a breach of this Agreement and may result in deactivation.
-- After a successful online activation, the Software may continue to operate offline for a limited
-  grace period between successful online re-checks. It will re-verify when a connection is available.
+- After a successful online activation, the Software re-checks your license about once a day. If it
+  cannot reach our store, your paid features keep working for up to **90 days** after the last
+  successful check. It will re-verify when a connection is available.
+- When a subscription ends, the Software keeps running with the Free Tier features.
 - A license that is **refunded, charged back, disputed, or otherwise invalidated** will be
-  deactivated, and the Software will cease to operate on the next verification.
+  deactivated, and the Software will return to the Free Tier on the next verification.
 
 ### 3. Strict Restrictions (Non-Shareable)
 

@@ -22,7 +22,8 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Live touch shapes | Done | |
 | Intiface Central | Done | In chains and live touch. Checked against a live Intiface Central |
 | PiShock | Done | In chains and live touch, and over USB. Checked against a stand-in PiShock server, and a real hub over USB |
-| OwO vest | Built | Try it on the OwO Controls test screen |
+| OpenShock | Built | With a token from your account, in chains and live touch. Not tried with a real shocker yet |
+| OwO vest | Built | In chains and live touch. Checked against a copy of the OwO Visualizer's rules, not a real vest yet |
 | GiggleTech | Done | In chains and live touch |
 | DG-LAB Coyote V3 | Built | Bluetooth and the DG-LAB relay, in chains and live touch. Checked against stand-ins, not a real Coyote yet |
 | Lovense | Built | Over your PC's Bluetooth or the Lovense USB dongle, in chains and live touch. Tested with a real Hush on the dongle |
@@ -31,9 +32,12 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Chatbox | Built | Messages that take turns, and messages from chains. Not tried in VRChat yet |
 | VRChat inputs, size, avatar switch and camera | Built | Chain sections. Not tried in VRChat yet |
 | Joystick TV | Built | New in the Rust app, with goals, tip for time and timers. Checked against a stand-in Joystick TV server. Streamers test it next |
+| Stream overlays | Built | 18 overlays for OBS, with your own sounds. Not tried in OBS yet |
+| Printing | Built | Notes from chains, on normal and receipt printers. Not tried with a real printer yet |
+| License | Built | A Free tier, and Pro and Lifetime keys for each app. Keys aren't on sale yet |
 | Update check | Built | On the Support screen. It shows new builds once the new app is released |
 | Automations | Built | AFK helper, face automation, reminders, outfit presets and a panic hotkey. Not tried in VRChat yet |
-| TikFinity, Streamer.bot, local API, license | Not started | |
+| TikFinity, Streamer.bot, local API | Not started | |
 
 ### Screens
 
@@ -42,14 +46,33 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | OSC Controls | Done | Your avatar's parameters, sending, the filter manager and Save Layout |
 | Chain Controls | Done | Running chains, a Now running board of what's running and what's waiting, starter chains (with sets for your avatar), the on/off switch, delete, groups, import, export, Clear Queue, and the chain editor with every device's settings and pattern tables |
 | OwO Controls | Test screen | For trying the vest and your sensation files |
-| Joystick TV | Built | Connect your channel, goals, tip for time, timers, watch events come in, and send a test chat message |
+| Stream Toys | Built | The overlays and their sounds, Joystick TV with goals, tip for time and timers, and the printer |
 | Configuration | Done | Your logins, GiggleTech units, DG-LAB pairing, Lovense toys, serial devices and the Discord presence switch |
-| PiShock Controls | Done | Emergency Stop, claiming shared devices, refreshing devices, a Test button for each device, and the USB hub card |
-| Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, PiShock troubleshooting, and What does what with the live touch shapes and the VRChat OSC list |
+| Shock Controls | Done | PiShock and OpenShock: Emergency Stop, claiming shared devices, refreshing devices, a Test button for each device, and the USB hub card |
+| License | Built | Your plan, your key, and the Free tier device |
+| Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, Save Log File, PiShock troubleshooting, and What does what with the live touch shapes and the VRChat OSC list |
 | Automations | Built | AFK helper, face automation, reminders, outfit presets and the panic hotkey |
 | Chatbox | Built | Your messages, how long each one stays up, in turn or at random, and Send Now |
 
 ## Progress log
+
+### 2026-12-18
+
+- Stream Toys is a new screen for your stream, with 18 overlays for OBS: tip jar, spin wheel, tug of war, hype meter, token rain, top tippers, chat box, interaction text, alerts, recent events, goals, time bank, toy status, touch pulse, toy reactions, now running, now playing, and stream screens. Each one has a live preview and a link to paste into OBS. Joystick TV moved here too.
+- Interaction text shows your viewers what they can do right now, built from the chains you have switched on.
+- Every overlay sound has its own volume and switch, and you can set your own MP3 for each one.
+- Chains can print. Turn on Print in a chain to get a note for every tip, on a normal printer or a receipt printer.
+- Chain messages can say who set them off: `{who}`, `{amount}`, `{item}` and `{message}` work in the chatbox, on overlays and on prints.
+- Live touch pauses while a tip, command or other trigger runs your devices, then picks up where it was. There's a switch for it on Chain Controls.
+- OpenShock: connect with a token from your account, and your own and shared shockers work like PiShock ones, in chains, live touch and the emergency stop. PiShock Controls is now called Shock Controls.
+- The OwO vest works in chains and live touch. Before, only the test screen reached it. Sensations also reach the OwO app and the Visualizer when both are open on your PC, and the app remembers your connection.
+- If you change avatars while the app is closed, it loads the one you're wearing when it starts. Before, it stayed on the last one.
+- VixForge Haptics Nexus has its own ports for VRChat, the same fix as in [v7.6.4](/docs/changelog#v7-6-4).
+- A License screen for Pro and Lifetime keys. Without a key, the app runs on the Free tier. [Pricing](/docs/pricing) has the details. Keys aren't on sale yet.
+- Save Log File on Support writes the last two days to a text file you can send us, without your logins, keys or email.
+- Taking prizes off the spin wheel while it's spinning no longer breaks it.
+- The Starter Chains buttons no longer get cut off at the bottom.
+- The overlays haven't been tried in OBS yet, and OpenShock, the OwO vest in chains, and printing haven't been tried with real hardware.
 
 ### 2026-12-12
 

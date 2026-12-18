@@ -4,6 +4,14 @@ Full version history for Stream Connector. Newest releases first.
 
 The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrite).
 
+## v7.6.4
+* **Heads up:** VixForge Haptics Nexus now uses its own ports to talk to VRChat. VRChat ignores a new app on a port it already knows, so when you'd used Stream Connector first, Haptics Nexus got nothing until you restarted OSC in VRChat. If you set your own ports in `endpoints.json`, they stay as they are.
+* **Bugfix:** When the OwO app and the Visualizer were both open on the same PC as this app, sensations only reached the one that opened first, so the other looked connected but felt nothing. Both get them now.
+* **Bugfix:** If you changed avatars in VRChat while the app was closed, it loaded the avatar you wore last time and stayed on it. It now checks which avatar you're wearing once VRChat connects, and switches to it.
+* **Bugfix:** While Intiface Central was closed, the log got a new warning about every half minute. It now says it once.
+* **Bugfix:** Clear Queue logged an error when Intiface wasn't connected. It doesn't anymore.
+* **Improvement:** The log no longer gets a line for every value sent to VRChat, so the lines that matter are easier to find.
+
 ## v7.6.3
 * **Bugfix:** Sending one of VRChat's input controls from OSC Controls, such as `/input/Jump` or `/input/Vertical`, logged a "Param not writable" error every time, and a movement value like 1 went out as a whole number instead of the decimal VRChat expects. They now send cleanly.
 * **Bugfix:** When PiShock didn't accept your username and API key, the app kept trying for about 30 seconds, then logged errors that didn't say why, and PiShock couldn't be used. It now stops at once and says that PiShock didn't accept the login, so you know to make a new API key on the PiShock website. The PiShock status at the top of the window now says Login not accepted instead of Ready.

@@ -49,13 +49,13 @@ The Software makes network connections only for features you use, plus a daily u
   [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - **License verification (paid Rust app only).** When you activate a paid license for the Rust app
   (either edition), the Software contacts the **Gumroad** license API to validate your key at
-  activation and periodically afterward. It sends **only your license key and purchase email** for
-  that check. This is the paid tiers' single licensing call; it is not telemetry or analytics.
+  activation and about once a day afterward. It sends **only your license key and the product's ID**
+  for that check. Your purchase email is compared on your own computer and is never sent. This is the paid tiers' single licensing call; it is not telemetry or analytics.
   Gumroad's handling of that request is governed by
   [Gumroad's Privacy Policy](https://gumroad.com/privacy). The free Python app and the Rust app's Free
   Tier make no licensing calls.
 - **Services and devices you configure.** When you enable them, the Software connects locally or over
-  the network to VRChat (OSC / OSCQuery), Intiface Central, PiShock, the OwO app, GiggleTech units, the
+  the network to VRChat (OSC / OSCQuery), Intiface Central, PiShock, OpenShock, Joystick TV, the OwO app, GiggleTech units, the
   DG-LAB Coyote (over Bluetooth, or through the DG-LAB relay if you choose relay mode), Streamer.bot,
   and TikFinity (for TikTok Live). These connections are made **at your direction**, and each
   service's own privacy policy governs the data exchanged with it. We do not receive that data.

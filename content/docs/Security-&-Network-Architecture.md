@@ -97,8 +97,10 @@ anything else.
 
 ## License check
 
-The free Python app makes no license calls, in either edition. The paid Rust app will check your
-license with the Gumroad license API when you activate it, then from time to time after that.
+The free Python app makes no license calls, in either edition. The paid Rust app checks
+your license with the Gumroad license API when you activate it, then about once a day. It sends the
+license key and the product's ID, nothing else. Without a key it runs on the Free Tier and makes no
+license calls.
 
 ---
 

@@ -69,9 +69,9 @@ const ICONS = {
 
 const SHOTS = [
   { src: `${BASE_PATH}/docs-images/rust/chain-controls.png`, alt: 'Chain Controls in the new Rust app' },
-  { src: `${BASE_PATH}/docs-images/rust/pishock-controls.png`, alt: 'PiShock Controls in the new Rust app' },
+  { src: `${BASE_PATH}/docs-images/rust/stream-toys.png`, alt: 'Stream Toys with the tip jar overlay in the new Rust app' },
+  { src: `${BASE_PATH}/docs-images/rust/shock-controls.png`, alt: 'Shock Controls in the new Rust app' },
   { src: `${BASE_PATH}/docs-images/rust/chatbox.png`, alt: 'The Chatbox screen in the new Rust app' },
-  { src: `${BASE_PATH}/docs-images/rust/configuration.png`, alt: 'Configuration in the new Rust app' },
 ];
 
 function Icon({ name }) {
@@ -83,6 +83,7 @@ export default function HomePage() {
     <>
       <section className="hero">
         <div className="container">
+          <img className="hero-banner" src={`${BASE_PATH}/hero-banner.jpg`} alt="Stream Connector" width="1600" height="625" />
           <span className="eyebrow">Free for Windows</span>
           <h1>{SITE.tagline}</h1>
           <p className="sub">

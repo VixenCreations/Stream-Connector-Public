@@ -1,4 +1,4 @@
-**Last Updated:** 11-27-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
+**Last Updated:** 12-18-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
 
 This is the public pricing and licensing reference for **Stream Connector** and **VixForge Haptics
 Nexus**. Both editions are built from the same code, **VixForge Sentinel-Core**, and each has its own
@@ -48,7 +48,8 @@ The Python app is free and is not part of this table.
 
 ### Free Tier
 
-- **Purpose:** try the Rust app on your own hardware before you decide.
+- **Purpose:** try the Rust app on your own hardware before you decide. No key and no sign-up: it's what
+  the app runs on until you enter a key.
 - **Includes:** one device, on one platform, with live VRChat touch and the per-device modes, motor
   selection and rate limits that go with it.
 - **Excludes:** running more than one device or platform at once, saved chains, and custom OSC
@@ -74,6 +75,11 @@ The Python app is free and is not part of this table.
 
 ## Licensing and support
 
+- **Your key.** You activate with your purchase email and the license key from your Gumroad receipt. The
+  app asks Gumroad about the key once a day. If it can't get through, your plan keeps working for 90
+  days. Reinstalling or moving to a new PC is fine.
+- **When a subscription ends.** Cancel any time. Pro keeps working until the end of the month you paid
+  for, then the app goes back to the Free Tier. Your chains stay saved.
 - **Separate licenses.** In the Rust app, Stream Connector and Haptics Nexus are licensed
   independently. Subscriptions are per-account and per-edition. Lifetime licenses are perpetual for
   the purchased major version. See the [Licensing](/docs/licensing) page for the full EULA.

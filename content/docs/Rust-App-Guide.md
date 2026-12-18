@@ -2,7 +2,7 @@ A tour of every screen in the new Rust app, with pictures, then step-by-step tut
 
 > The Rust app is still in testing, so there's nothing to download yet. The [Rust Rewrite](/docs/rust-rewrite) page shows what's done. The pictures use sample data.
 
-**Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Configuration](#configuration) · [Appearance](#appearance) · [Automations](#automations) · [PiShock Controls](#pishock-controls) · [OwO Controls](#owo-controls) · [Joystick TV](#joystick-tv) · [Support](#support) · [Tutorials](#tutorials)
+**Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Configuration](#configuration) · [Appearance](#appearance) · [Automations](#automations) · [Shock Controls](#shock-controls) · [OwO Controls](#owo-controls) · [Stream Toys](#stream-toys) · [License](#license) · [Support](#support) · [Tutorials](#tutorials)
 
 ## Setup assistant
 
@@ -50,6 +50,8 @@ Messages that take turns in your VRChat chatbox.
 
 | Insert | Adds | VRChat shows, for example |
 |---|---|---|
+| Next interaction | `{interaction}` | Tip 50: Good buzz |
+| Interactions | `{interactions}` | Everything viewers can do right now |
 | Time | `{time}` | 9:41 PM |
 | Avatar | `{avatar}` | Fox |
 | Devices | `{devices}` | Lush 3, OSR2, Collar |
@@ -60,7 +62,7 @@ Messages that take turns in your VRChat chatbox.
 | CPU | `{cpu}` | 27% |
 | RAM | `{ram}` | 48% |
 
-Devices lists what's connected right now: PiShock shockers, Intiface toys, Lovense toys and serial devices. Battery covers the toys that report one, the Lovense toys. With nothing connected, both say "none". Song is whatever is playing on your PC, in a player Windows knows about, and says "none" when nothing is playing. Uptime is how long you've been live on Joystick TV, and says "none" off stream.
+Next interaction changes each time the message shows, and both come from the chains you have switched on (see [Interaction text](#overlays)). Devices lists what's connected right now: PiShock shockers, Intiface toys, Lovense toys and serial devices. Battery covers the toys that report one, the Lovense toys. With nothing connected, both say "none". Song is whatever is playing on your PC, in a player Windows knows about, and says "none" when nothing is playing. Uptime is how long you've been live on Joystick TV, and says "none" off stream.
 
 Under each message, **VRChat shows** is exactly what the game gets, with the live details filled in. **Send Now** posts one message straight away. A chain can post its own message too (see [Chatbox](#chatbox-section) in the chain editor), and that one goes first while the cycle waits its turn.
 
@@ -75,6 +77,7 @@ Your saved chains. A chain is what happens when something triggers it: a tip, a 
 - **Create Chain** opens the [chain editor](#chain-editor). **Edit** and **Delete** sit on each card.
 - **Export Chains** and **Import Chains** move chains between PCs or share them.
 - **Clear Queue** stops the running chain and every device, drops the chains that were still waiting, and turns your avatar's fluid toggles off.
+- **Pause live touch while chains run** is on at first: when a tip, command or other trigger runs your devices, live touch waits until those chains are done, then carries on.
 - **Now running** shows what's going on right now. **Running** lists the chain the queue is working on, chains that run right away, and live touch chains driving your devices, each with how long it's been going. **Up next** numbers the waiting chains in the order they'll run. A chain stays under Running until its device buzz and timers finish.
 
 ### Starter chains
@@ -123,7 +126,7 @@ The OSC values this chain sends. Tick the ones to use, then set each **Value** a
 
 ![Chain editor: PiShock](/docs-images/rust/chain-editor-pishock.png)
 
-Tick your devices, pick a **Mode** (Vibrate, Shock, Beep, Pulse, Randomized wobble, Burst, Oscillation, Pattern or Rage), and set **Intensity** and **Duration**. **Stand-Alone** runs PiShock on its own with no OSC steps, and **Random Devices** fires a random number of the devices you ticked. For live touch, pick a **Shape** and whether a touch **Sends** a vibration or a shock.
+PiShock and OpenShock shockers, side by side. Tick your devices, pick a **Mode** (Vibrate, Shock, Beep, Pulse, Randomized wobble, Burst, Oscillation, Pattern or Rage), and set **Intensity** and **Duration**. **Stand-Alone** runs PiShock on its own with no OSC steps, and **Random Devices** fires a random number of the devices you ticked. For live touch, pick a **Shape** and whether a touch **Sends** a vibration or a shock.
 
 Read **Where to put it** before you use shock: never across the chest, the throat or the head.
 
@@ -169,7 +172,25 @@ Drives the devices on a USB cable that you added under [Configuration](#serial-d
 
 ![Chain editor: Chatbox](/docs-images/rust/chain-editor-chatbox.png)
 
-Posts a message in your chatbox when the chain runs. The same **Insert** buttons add the time, your avatar, your devices or their battery, and **VRChat shows** previews it. **Show typing first** shows your typing bubble for a few seconds before it posts. A chain can be just a message, with no steps or devices.
+Posts a message in your chatbox when the chain runs. The same **Insert** buttons add the time, your avatar, your devices or their battery, and **VRChat shows** previews it. **Who**, **Amount**, **Item** and **Message** fill in what set the chain off, so a tip can be thanked by name. **Show typing first** shows your typing bubble for a few seconds before it posts. A chain can be just a message, with no steps or devices.
+
+### Print
+
+![Chain editor: Print](/docs-images/rust/chain-editor-print.png)
+
+Prints a note when the chain runs. Type the text and use the **Insert** buttons for who set it off, the amount and the message. Printing is off until you turn it on under [Stream Toys](#printer).
+
+### Overlay
+
+![Chain editor: Overlay](/docs-images/rust/chain-editor-overlay.png)
+
+Shows a message in the Alerts overlay when the chain runs.
+
+### Spin Wheel
+
+![Chain editor: Spin Wheel](/docs-images/rust/chain-editor-spin-wheel.png)
+
+Spins the wheel when the chain runs. The prizes are under [Stream Toys](#stream-toys). The chain doesn't wait for the wheel: the prize runs its own chain when it stops.
 
 ### Inputs
 
@@ -246,16 +267,17 @@ Helpers that run on their own.
 - **Outfit presets:** type a name and press **Save Current Outfit** to keep what this avatar is wearing. **Apply** puts it back on, and **Make Chain** turns it into a chain you can give a chat command.
 - **Panic hotkey:** one key that stops every device (PiShock, USB and serial ones too), turns fluid toggles off and clears the queue, even when the app is in the background. It starts on, set to Ctrl + Shift + F12; pick another key if a program already uses that one. **Try It Now** runs it straight away.
 
-## PiShock Controls
+## Shock Controls
 
-Your PiShock devices, a quick test for each, and the emergency stop.
+Your PiShock and OpenShock shockers, a quick test for each, and the emergency stop.
 
-![PiShock Controls](/docs-images/rust/pishock-controls.png)
+![Shock Controls](/docs-images/rust/shock-controls.png)
 
-- **Connection** shows whether you're signed in. Your login lives under Configuration.
+- **PiShock** shows whether you're signed in. Your login lives under Configuration.
+- **OpenShock:** paste a token from openshock.app and press **Connect**. You don't need a PiShock account for it. If you run your own OpenShock server, its address goes under **Advanced**. **Disconnect** stops your shockers, then forgets the token.
 - **Devices** lists your own and shared shockers. **Test** sends a 3-second vibration at 50%. To add a shocker someone shared with you, paste its share code and press **Claim Shared Devices**.
 - **USB hub:** plug your hub into your PC with a USB data cable and press **Connect over USB**. While it's connected, commands for its shockers go over the cable instead of PiShock's servers, and those shockers get a USB tag in the list. The card shows the hub, its firmware, Wi-Fi network, server connection and shockers. The app remembers your choice next time.
-- **Emergency Stop** stops every PiShock device and every serial device at once, including over USB, even when PiShock's servers are down. It also turns your avatar's fluid toggles off.
+- **Emergency Stop** stops every PiShock, OpenShock and serial device at once, including over USB, even when PiShock's servers are down. It also turns your avatar's fluid toggles off.
 
 ## OwO Controls
 
@@ -263,9 +285,57 @@ Connect to the OwO app, play your sensation files and try the vest.
 
 ![OwO Controls](/docs-images/rust/owo-controls.png)
 
-Press **Start** to connect. Leave **App address** empty to find the OwO app on your network, or type its address. **Sensation files** lists the files in your `saved/controls/owo` folder, each with a **Play** button. **Test sensation** lets you pick muscles and set intensity, length and frequency, and **Pattern** runs a step list.
+Press **Start** to connect, then pick Stream Connector in the OwO app or the Visualizer. Both can be open on the same PC. Leave **App address** empty to find the OwO app on your network, or type its address. The app remembers the connection, and starts it by itself when one of your chains uses the vest. **Sensation files** lists the files in your `saved/controls/owo` folder, each with a **Play** button. **Test sensation** lets you pick muscles and set intensity, length and frequency, and **Pattern** runs a step list.
 
-## Joystick TV
+## Stream Toys
+
+Fun things for your stream, and overlays that show them in OBS. It has three tabs: Overlays, Joystick TV and Printer. VixForge Haptics Nexus has the overlays only.
+
+### Overlays
+
+![Stream Toys](/docs-images/rust/stream-toys.png)
+
+1. Tick **Turn on overlays**.
+2. Pick an overlay on the left. The preview shows it live, and the test buttons try it out.
+3. Open **Setup** and **Look and sound** to change how it works and how it looks.
+4. Press **Copy Link**, then add it in OBS as a **Browser** source with the size shown under the link.
+
+![Some of the overlays](/docs-images/rust/overlays.png)
+
+| Overlay | What it does |
+|---|---|
+| Tip jar | Every tip drops coins into a jar. When it's full it bursts, can run a chain, and starts again |
+| Spin wheel | Your prizes, each with its own chain. A tip, a chain or **Spin Now** spins it |
+| Tug of war | Two sides, and viewers pull with a chat command and tips. The winning side runs its chain |
+| Hype meter | Tips, follows and commands fill it up level by level, and it drains when things go quiet |
+| Token rain | Tokens fall across the screen for a tip |
+| Top tippers | Who tipped the most this stream |
+| Chat box | Your Joystick TV chat, with filters for bots, commands, links and words |
+| Interaction text | What viewers can do right now, built from the chains you have switched on |
+| Alerts | Tips, follows, subscriptions, commands and messages from your chains |
+| Recent events | The last few things that happened |
+| Goals | Your Joystick TV goals |
+| Time bank | The time left from tip for time |
+| Toy status | Your connected devices and their battery |
+| Touch pulse | A heart or a line that moves with live touch |
+| Toy reactions | A zap or buzz effect when a chain sets off a device |
+| Now running | The chains running now, and what's next |
+| Now playing | The song playing on your PC |
+| Stream screens | Starting soon, be right back and the end screen, with a countdown |
+
+Haptics Nexus has the ones that don't need a stream: spin wheel, interaction text, alerts, toy status, touch pulse, toy reactions, now running, now playing and stream screens.
+
+The overlays only work on your own PC. Nothing outside it can open the links.
+
+### Sounds
+
+![Sounds](/docs-images/rust/sounds.png)
+
+Every sound has its own switch and volume, and **Mute All** silences them in one click. To use your own, pick an MP3 of up to 8 MB. The app keeps a copy, so you can move the original. Overlays are silent until you turn their sound on.
+
+<a id="joystick-tv"></a>
+
+### Joystick TV
 
 Connect your Joystick TV channel so tips, follows, subscriptions and chat commands can run your chains.
 
@@ -278,13 +348,32 @@ Connect your Joystick TV channel so tips, follows, subscriptions and chat comman
 - **Timers:** post a chat message, run chains with the **Timer** event, or both, every few minutes. A timer waits for enough chat messages since its last run, so it stays quiet when nobody's there. Type `{goals}` or `{time}` in the message to show your goals or the time bank.
 - **Events:** a live list of what's coming in from your channel.
 
+### Printer
+
+![Printer](/docs-images/rust/printer.png)
+
+Print a note when a chain runs, like a receipt for every tip. Tick **Let chains print**, pick a printer and whether it's a normal or a receipt printer, then press **Test Print**. Any printer Windows has will do. **Most prints per stream** and **Seconds between prints** keep a busy stream from emptying the roll. What gets printed is set in each chain, in its [Print](#print) section.
+
+## License
+
+Your plan and your key.
+
+![License](/docs-images/rust/license.png)
+
+- **Enter your key:** type the email you bought with and the license key from your Gumroad receipt, then press **Activate**. Both stay hidden while you type, so they don't show on stream. **Show** reveals them.
+- **Free tier device:** without a key, live touch drives one device. Pick which one here.
+- **Check now** asks Gumroad about your key straight away. The app does that by itself once a day. If it can't get through, your plan keeps working for 90 days.
+- **License ID** is safe to share when you ask for help. It doesn't give away your key.
+
+Saved chains and custom OSC triggers need Pro or Lifetime. See [Pricing](/docs/pricing).
+
 ## Support
 
 Help, news and updates.
 
 ![Support](/docs-images/rust/support.png)
 
-**Support Docs**, **Changelog** and **Join Discord** open in your browser. **Setup Assistant** opens the assistant again. **Check for Updates** looks for a newer version; the app also checks once a day when it starts. It never downloads or installs anything itself: an update opens its download page.
+**Support Docs**, **Changelog** and **Join Discord** open in your browser. **Setup Assistant** opens the assistant again. **Check for Updates** looks for a newer version; the app also checks once a day when it starts. It never downloads or installs anything itself: an update opens its download page. **Save Log File** writes the last two days of the log to a text file, without your logins, keys or email, so you can send it to us when something goes wrong.
 
 ### PiShock troubleshooting
 
@@ -328,6 +417,8 @@ Each entry shows its address, its type, and which way it goes: **From VRChat**, 
 
 ### Make your first chain
 
+Saved chains need Pro or Lifetime. On the Free tier, start with [live touch](#react-to-touches-on-your-avatar).
+
 1. Open **Chain Controls** and press **Create Chain**.
 2. On **Settings**, give it a name and set **Trigger** to **Click to run**.
 3. Open a device section, for example **PiShock**, and tick **Enable**.
@@ -345,20 +436,34 @@ Want something quicker? Press **Starter Chains** and add a ready-made set instea
 
 ### Run chains from Joystick TV
 
-1. On **Joystick TV**, press **Connect** and sign in.
+1. On **Stream Toys**, open the **Joystick TV** tab, press **Connect** and sign in.
 2. Make a chain and set **Trigger** to **Joystick TV**.
 3. Pick the **Event**. For tips, set **Tip at least** and **Tip at most**, or a **Tip menu item**. For a chat command, type it (like `!buzz`), pick who can use it, and set the waits so chat can't spam it.
-4. Save, then send a test message from the Joystick TV screen to check the connection.
+4. Save, then send a test message from the Joystick TV tab to check the connection.
 
-**Goal:** add a goal on the Joystick TV screen, then make a chain with the **Goal reached** event. **Tip for time:** turn on **Tips add time**, then make a chain with the **Time bank: while time is left** event, and another with **Time bank: time's up** to stop your toys. **Timer:** add a timer, then use the **Timer** event.
+**Goal:** add a goal on the Joystick TV tab, then make a chain with the **Goal reached** event. **Tip for time:** turn on **Tips add time**, then make a chain with the **Time bank: while time is left** event, and another with **Time bank: time's up** to stop your toys. **Timer:** add a timer, then use the **Timer** event.
 
 ### Drive your PiShock over USB
 
 1. Plug your PiShock hub into your PC with a USB data cable. Close PiShock's own web console if it's open, because only one program can use the hub at a time.
-2. On **PiShock Controls**, press **Connect over USB**.
+2. On **Shock Controls**, press **Connect over USB**.
 3. When the card says **Connected**, its shockers show a USB tag. Your chains and the Test buttons now reach them over the cable.
 
 Unplug the hub and the app goes back to PiShock's servers by itself.
+
+### Connect OpenShock
+
+1. On **Shock Controls**, press **Make a token on openshock.app**. Your browser opens the page where you make one. Give it permission to use shockers.
+2. Paste the token and press **Connect**.
+3. Your own and shared shockers show up under **Devices** with an OpenShock tag. Press **Test** on one to feel a short vibration.
+4. In a chain, enable **PiShock** and tick the shocker. It works the same way there.
+
+### Put an overlay in OBS
+
+1. On **Stream Toys**, tick **Turn on overlays** and pick an overlay.
+2. Press **Copy Link**.
+3. In OBS, add a **Browser** source, paste the link, and set the width and height shown under the link.
+4. Press a test button in the app to see it in OBS.
 
 ### Add a serial device
 
@@ -379,5 +484,5 @@ The finisher starter chains are set up this way already, if your avatar has a fi
 ### Stop everything
 
 - **Clear Queue** (Chain Controls) stops the running chain and every device, drops the waiting chains, and turns fluid toggles off.
-- **Emergency Stop** (PiShock Controls) stops every PiShock and serial device right now.
+- **Emergency Stop** (Shock Controls) stops every PiShock, OpenShock and serial device right now.
 - The **panic hotkey** (Automations) does all of that in one key press, even when the app is in the background.
