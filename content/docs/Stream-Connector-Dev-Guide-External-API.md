@@ -39,7 +39,7 @@ Returns metadata about the API.
   "data": {
     "name": "Stream Connector External API",
     "author": "@Vixenlicious",
-    "version": "7.6.6"
+    "version": "7.6.7"
   }
 }
 ```
@@ -155,7 +155,7 @@ parameters directly.
 ### `GET /api/app/info`
 
 ```json
-{ "data": { "author": "@VixForge Interactive", "name": "Stream Connector", "version": "7.6.6" } }
+{ "data": { "author": "@VixForge Interactive", "name": "Stream Connector", "version": "7.6.7" } }
 ```
 
 ### `GET /api/features/categories`

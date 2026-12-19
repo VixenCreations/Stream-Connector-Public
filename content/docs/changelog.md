@@ -4,6 +4,14 @@ Full version history for Stream Connector. Newest releases first.
 
 The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrite).
 
+## v7.6.7
+* **Bugfix:** If someone else at home plays VRChat too, like on a Quest or another PC, the app could mix up their VRChat with yours and stop following your avatar. It now only follows the VRChat on your own PC.
+* **Bugfix:** If VRChat crashed and you opened it again, the app could lose it a while later, when the old session timed out. It now stays with the new one.
+* **Improvement:** Your PiShock API key now only ever goes to PiShock's own address, even if their website sends the app somewhere else.
+* **Improvement:** When Windows was slow to answer, the app opened a hidden command prompt at startup to find your Windows version. Some antivirus tools don't like that, so it's gone.
+* **Improvement:** The libraries inside the app are on their newest versions, with no known security problems. One that only our own test builds use is no longer included.
+* **Improvement:** The TikTok Username box in the Config window is gone. The app never used it, because your gifts come in through TikFinity.
+
 ## v7.6.6
 * **Heads up:** Your list of saved controls may get shorter the next time an avatar loads. The app now removes the ones that avatar no longer has, mostly leftovers from older uploads. It keeps everything that VRChat or the avatar's own file still lists, and the controls you added with "Add OSC Control" since 7.6.0.
 * **Bugfix:** When PiShock's website went down, PiShock stopped working in the app and stayed that way until you restarted it after the site was back. The app now remembers your PiShock user ID from the last login, so your shockers keep working, and it keeps trying the website on its own. If it doesn't know your ID yet, the status says Waiting for PiShock.

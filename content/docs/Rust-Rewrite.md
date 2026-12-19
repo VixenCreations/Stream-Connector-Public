@@ -78,6 +78,9 @@ All of this comes with the next tester build.
 - Connections has a New Stream button that starts the counts over, because TikTok and Streamer.bot don't say when you go live.
 - The TikTok username box on Configuration is gone. Nothing used it, because your gifts come in through TikFinity.
 - Save Log File now hides your PiShock and TikTok names too. A log you saved before this can have your PiShock name in it.
+- A security checkup: the libraries the app is built on are all up to date, and none has a known security problem.
+- If someone else at home plays VRChat too, like on a Quest or another PC, the app no longer mixes up their VRChat with yours.
+- Your PiShock key and OpenShock token only ever go to their own sites, even if a site sends the app somewhere else.
 - None of this has been tried in OBS, on a real stream or with a real Stream Deck yet.
 
 ### 2026-12-18

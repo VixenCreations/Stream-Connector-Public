@@ -48,6 +48,7 @@ Both APIs turn away requests that come from a web page on another site.
 
 VRChat and the app find each other with mDNS, the standard way programs announce themselves on a local
 network. The announcement holds the app's name and its two VRChat ports, nothing else.
+The app only follows a VRChat on the same PC and ignores one on another device.
 
 ---
 
