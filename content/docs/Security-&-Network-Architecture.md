@@ -76,17 +76,20 @@ anything else.
 ## The Rust app
 
 The Rust app is still in testing. It uses the same ports and connections as above for VRChat, Intiface
-Central, the OwO vest, GiggleTech, DG-LAB, PiShock, Discord and the update check. These are different:
+Central, TikFinity, Streamer.bot, both local APIs, the OwO vest, GiggleTech, DG-LAB, PiShock, Discord and
+the update check. These are different:
 
 | What | Address | When |
 | --- | --- | --- |
 | Stream overlays | TCP `127.0.0.1:8790`, or the next free port | Only when you turn overlays on |
+| Live reaction (your webcam) | The overlay address above | Only while you switch it on. The picture stays on your PC |
 | Joystick TV | `joystick.tv` and `api.joystick.tv` | Once you connect your channel. Signing in opens your browser, and the answer comes back to a port on your own PC |
 | OpenShock | `api.openshock.app`, or your own server | Once you connect with a token |
 | Lovense | Bluetooth, or the Lovense USB dongle | When you turn it on |
 | Serial devices and PiShock over USB | A USB cable | When you turn them on |
 
-It has no TikFinity, Streamer.bot or local API yet, so ports `8832` and `8840` stay closed.
+Switch the local API off under **Features**, and ports `8832` and `8840` stay closed. VRChat, TikFinity and
+Streamer.bot have their own switches there too.
 
 ### License check
 

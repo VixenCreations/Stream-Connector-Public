@@ -3,8 +3,8 @@ Streamer.bot's WebSocket server, subscribes to custom events, and runs the chain
 gives you a single path from any Streamer.bot trigger (Twitch, YouTube, Kick, timers, and more) into
 a Stream Connector automation.
 
-> This is for the Python app's Stream Connector edition. The [Rust app](/docs/rust-rewrite) doesn't connect to
-> Streamer.bot yet.
+> This is for the Stream Connector edition. The [Rust app](/docs/rust-rewrite), which is still in testing, takes the
+> same actions, and shows follows, subs, cheers and Super Chats on its overlays too.
 
 ---
 

@@ -2,7 +2,7 @@ A tour of every screen in the new Rust app, with pictures, then step-by-step tut
 
 > The Rust app is still in testing, so there's nothing to download yet. The [Rust Rewrite](/docs/rust-rewrite) page shows what's done. The pictures use sample data.
 
-**Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Configuration](#configuration) · [Appearance](#appearance) · [Automations](#automations) · [Shock Controls](#shock-controls) · [OwO Controls](#owo-controls) · [Stream Toys](#stream-toys) · [Support](#support) · [Tutorials](#tutorials)
+**Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Configuration](#configuration) · [Appearance](#appearance) · [Automations](#automations) · [Shock Controls](#shock-controls) · [OwO Controls](#owo-controls) · [Stream Toys](#stream-toys) · [Features](#features) · [Support](#support) · [Tutorials](#tutorials)
 
 ## Setup assistant
 
@@ -10,13 +10,14 @@ The setup assistant opens the first time you start the app. Open it again any ti
 
 ![Setup assistant](/docs-images/rust/setup-assistant.png)
 
-It walks you through five steps:
+It walks you through six steps, and skips the ones you don't need:
 
-1. **VRChat:** checks that VRChat and the app can talk over OSC.
-2. **Your avatar:** shows the avatar you're wearing, how many OSC controls it has, and its touch zones. Live touch chains react to touches on those zones.
-3. **Devices:** shows which devices are ready. **Open Configuration** takes you to the logins and device settings, and **Get Intiface Central** opens its download page.
-4. **Starter chains:** adds ready-made chains you can change later.
-5. **Test:** sends a light buzz, 10% for 1 second, to the devices you tick. PiShock only vibrates here, and DG-LAB starts unticked.
+1. **What you use:** switch off anything you don't need, like VRChat or the stream tools. You can change it later under [Features](#features).
+2. **VRChat:** checks that VRChat and the app can talk over OSC.
+3. **Your avatar:** shows the avatar you're wearing, how many OSC controls it has, and its touch zones. Live touch chains react to touches on those zones.
+4. **Devices:** shows which devices are ready. **Open Configuration** takes you to the logins and device settings, and **Get Intiface Central** opens its download page.
+5. **Starter chains:** adds ready-made chains you can change later.
+6. **Test:** sends a light buzz, 10% for 1 second, to the devices you tick. PiShock only vibrates here, and DG-LAB starts unticked.
 
 ## OSC Controls
 
@@ -86,7 +87,7 @@ Ready-made chains for your stream. **Starter Chains** opens the list.
 
 ![Starter chains](/docs-images/rust/starter-chains.png)
 
-Tick the ones you want and the devices to use, then press **Add Chains**. They land in your chain list like any other chain. PiShock starter chains only vibrate, DG-LAB starts unticked with a low strength cap, and you can add a thank-you message in your chatbox.
+Tick the ones you want and the devices to use, then press **Add Chains**. They land in your chain list like any other chain. PiShock starter chains only vibrate, DG-LAB starts unticked with a low strength cap, and you can add a thank-you message in your chatbox. There's a set for Joystick TV and one for TikTok. The TikTok ones start unticked.
 
 The list also reads the avatar you're wearing and offers chains built for it:
 
@@ -110,11 +111,12 @@ Every chain has a list of sections on the left. **Settings** and **Steps** are a
 
 ![Chain editor: Settings](/docs-images/rust/chain-editor-settings.png)
 
-Name the chain and pick its **Trigger**: Click to run, Random, Joystick TV, SPS touch or OSC parameter. Gift, New subscriber and Diamond total are TikTok triggers, which the Rust app can't receive yet.
+Name the chain and pick its **Trigger**: Click to run, Random, Joystick TV, a TikTok gift, subscriber or diamond total, SPS touch or OSC parameter.
 
 - **Queue mode** waits for the chain before it to finish. **Priority** decides which waiting chain goes first: a lower number runs first.
 - **Reset before** and **Reset after** put every OSC value back to its default around the chain.
 - With the **Joystick TV** trigger, you pick the **Event**: a tip (with an amount range or a tip menu item), a follow, a subscription, a chat command, one of your goals, the time bank, a timer, or a Joystick TV event such as a wheel spin or your stream starting. A chat command can have **Wait per viewer**, **Wait for everyone** and **Uses per stream**, and you pick who can use it. You, the streamer, are never held back.
+- With the **TikTok gift** trigger, type the gift's name, or leave it empty for any gift. You can also set how many it takes, what one gift has to be worth, and whether only subscribers or moderators count. **TikTok diamond total** runs once, when the gifts you've got since the app opened add up to your number.
 
 ### Steps
 
@@ -289,7 +291,7 @@ Press **Start** to connect, then pick Stream Connector in the OwO app or the Vis
 
 ## Stream Toys
 
-Fun things for your stream, and overlays that show them in OBS. It has three tabs: Overlays, Joystick TV and Printer. VixForge Haptics Nexus has the overlays only.
+Fun things for your stream, and overlays that show them in OBS. It has four tabs: Overlays, Joystick TV, Printer and Connections. VixForge Haptics Nexus has the overlays and the local API.
 
 ### Overlays
 
@@ -310,12 +312,13 @@ Fun things for your stream, and overlays that show them in OBS. It has three tab
 | Hype meter | Tips, follows and commands fill it up level by level, and it drains when things go quiet |
 | Token rain | Tokens fall across the screen for a tip |
 | Top tippers | Who tipped the most this stream |
-| Chat box | Your Joystick TV chat, with filters for bots, commands, links and words |
+| Chat box | Your Joystick TV and TikTok chat, with filters for bots, commands, links and words |
 | Interaction text | What viewers can do right now, built from the chains you have switched on |
 | Alerts | Tips, follows, subscriptions, commands and messages from your chains |
 | Recent events | The last few things that happened |
 | Goals | Your Joystick TV goals |
 | Time bank | The time left from tip for time |
+| Live reaction | Your webcam, way over the top, when a chain you picked goes off |
 | Toy status | Your connected devices and their battery |
 | Touch pulse | A heart or a line that moves with live touch |
 | Toy reactions | A zap or buzz effect when a chain sets off a device |
@@ -323,9 +326,39 @@ Fun things for your stream, and overlays that show them in OBS. It has three tab
 | Now playing | The song playing on your PC |
 | Stream screens | Starting soon, be right back and the end screen, with a countdown |
 
-Haptics Nexus has the ones that don't need a stream: spin wheel, interaction text, alerts, toy status, touch pulse, toy reactions, now running, now playing and stream screens.
+Haptics Nexus has the ones that don't need a stream: spin wheel, interaction text, alerts, live reaction, toy status, touch pulse, toy reactions, now running, now playing and stream screens.
 
 The overlays only work on your own PC. Nothing outside it can open the links.
+
+### Live reaction
+
+![Live reaction](/docs-images/rust/live-reaction.png)
+
+Your webcam slams onto the stream when a chain you picked goes off, with shakes, shouts and a slow motion replay at the end. Pick where it lands and how wild it gets under **Look and sound**.
+
+- **Switch It On** lets your chains show the camera. It's off again every time you open the app.
+- **Try It** shows you on the overlay for 8 seconds. **Show My Camera** is a preview only you can see.
+- **Chains that set it off** is empty at first, so nothing shows your camera until you pick some.
+- **Keep the camera ready** starts faster, but your camera light stays on.
+- **Cut the Camera** sits at the top of every screen while it's switched on. Clear Queue, the panic hotkey and the `!cutcam` command take the camera down too.
+
+Viewers see your real face and room, so check what's behind you first. There's no sound from your microphone, nothing is recorded, and the picture only goes to the overlay on your own PC.
+
+### Chat commands
+
+![Chat commands](/docs-images/rust/chat-commands.png)
+
+Let your chat work the overlays. Pick **Chat commands** on the left, and switch on the ones you want. Change the word, who can use it, how long people wait, and how often it works per stream.
+
+| For viewers | For you and your mods |
+|---|---|
+| `!spin` spins the wheel | `!starting`, `!brb`, `!ending` and `!back` put your screens up and take them down |
+| `!prizes` lists what's on the wheel | `!addtime 5` adds five minutes to the countdown |
+| `!jar`, `!top` and `!hype` say how it's going | `!tug` starts a tug of war, and `!tug stop` ends it |
+| `!menu` says what viewers can do | `!so Vixen` shouts someone out, and `!show` puts your words on Alerts |
+| `!toys` and `!song` say what's on | `!clearspins`, `!hide Vixen`, `!mute` and `!cutcam` clean things up |
+
+They work with Joystick TV and TikTok chat, and with Twitch chat that Streamer.bot sends. Answers go to your Joystick TV chat. For TikTok and Twitch they show on the Alerts overlay.
 
 ### Sounds
 
@@ -353,6 +386,25 @@ Connect your Joystick TV channel so tips, follows, subscriptions and chat comman
 ![Printer](/docs-images/rust/printer.png)
 
 Print a note when a chain runs, like a receipt for every tip. Tick **Let chains print**, pick a printer and whether it's a normal or a receipt printer, then press **Test Print**. Any printer Windows has will do. **Most prints per stream** and **Seconds between prints** keep a busy stream from emptying the roll. What gets printed is set in each chain, in its [Print](#print) section.
+
+### Connections
+
+![Connections](/docs-images/rust/connections.png)
+
+The other ways events get into the app.
+
+- **TikTok:** open the TikFinity app on this PC and connect it to your LIVE. This app finds it by itself. Gifts count as tips on your overlays, one token for each coin. **Send a Test Gift** acts like a viewer sent one, so it runs your chains for real.
+- **Streamer.bot:** start its WebSocket server, and its actions run the chain with the same name. The [Streamer.bot guide](/docs/stream-connector-dev-guide-streamer-bot) has the ready-made actions. Follows, subs, cheers and Super Chats show on your overlays too.
+- **Local API:** other programs on your PC can run your chains. The [External API guide](/docs/stream-connector-dev-guide-external-api) shows how. If the Python app is open too, it holds these addresses, so close it first.
+- **Activity** lists what came in, which chains it ran, and why something ran nothing.
+
+## Features
+
+![Features](/docs-images/rust/features.png)
+
+Switch off what you don't use. The app hides it, skips it and keeps your settings, so you can switch it back on any time. With **VRChat and OSC** off, the app opens no OSC ports at all.
+
+The buttons at the top switch several at once: **Everything**, **No VRChat**, **No stream tools** and **Shockers only**. A chain that uses something you switched off still runs the rest of its parts.
 
 ## Support
 
@@ -450,6 +502,22 @@ Unplug the hub and the app goes back to PiShock's servers by itself.
 3. In OBS, add a **Browser** source, paste the link, and set the width and height shown under the link.
 4. Press a test button in the app to see it in OBS.
 
+### Show your webcam when a chain goes off
+
+1. On **Stream Toys**, tick **Turn on overlays**, pick **Live reaction** and put its link in OBS, like [any other overlay](#put-an-overlay-in-obs). Use 1920 x 1080.
+2. Press **Show My Camera**. Allow the camera when the app asks, and check what's behind you.
+3. Open **Chains that set it off** and tick your chains. **Pick Every Shock Chain** does the fun ones in one click.
+4. Press **Switch It On**, then **Try It**.
+
+If OBS already uses your webcam, the app may say the camera is busy. Start OBS Virtual Camera and pick that one in the app instead.
+
+### Run chains from TikTok
+
+1. Open the TikFinity app on your PC and connect it to your LIVE.
+2. On **Stream Toys**, open **Connections** and check that TikTok says **Connected**.
+3. Make a chain and set **Trigger** to **TikTok gift**. Type the gift's name, or leave it empty for any gift.
+4. Save, then press **Send a Test Gift** on Connections to try it.
+
 ### Add a serial device
 
 1. On **Configuration**, tick **Use serial devices**.
@@ -468,6 +536,6 @@ The finisher starter chains are set up this way already, if your avatar has a fi
 
 ### Stop everything
 
-- **Clear Queue** (Chain Controls) stops the running chain and every device, drops the waiting chains, and turns fluid toggles off.
+- **Clear Queue** (Chain Controls) stops the running chain and every device, drops the waiting chains, turns fluid toggles off, and takes your camera off the stream.
 - **Emergency Stop** (Shock Controls) stops every PiShock, OpenShock and serial device right now.
 - The **panic hotkey** (Automations) does all of that in one key press, even when the app is in the background.

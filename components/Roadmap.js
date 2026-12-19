@@ -1,9 +1,25 @@
 import Link from 'next/link';
-import { ROADMAP_INTRO, STATUSES, ROADMAP, FOCUS, MILESTONES } from '@/lib/roadmap.mjs';
+import { ROADMAP_INTRO, STATUSES, TESTING, NEXT, FOCUS, SHIPPED } from '@/lib/roadmap.mjs';
 
 function StatusBadge({ status }) {
   const meta = STATUSES[status] || STATUSES.planned;
   return <span className={`status-badge status-${status}`}>{meta.label}</span>;
+}
+
+function Items({ items }) {
+  return (
+    <ul className="rm-list">
+      {items.map((item) => (
+        <li className="rm-row" key={item.title}>
+          <div className="rm-head">
+            <h3>{item.title}</h3>
+            <StatusBadge status={item.status} />
+          </div>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default function Roadmap() {
@@ -20,58 +36,38 @@ export default function Roadmap() {
         ))}
       </div>
 
-      <h2>Next up</h2>
-      <ol className="roadmap-timeline">
-        {ROADMAP.map((item) => (
-          <li className="roadmap-item" key={item.title}>
-            <div className="rm-head">
-              <h3>{item.title}</h3>
-              <StatusBadge status={item.status} />
-              {item.date ? <span className="rm-date">Release date: {item.date}</span> : null}
-            </div>
-            <p className="rm-summary">{item.summary}</p>
-            {item.points?.length ? (
-              <ul className="rm-points">
-                {item.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            ) : null}
-          </li>
-        ))}
-      </ol>
+      <h2>In testing now</h2>
+      <p>
+        All of this is in the new Rust app, which testers are trying now. The{' '}
+        <Link href="/docs/rust-rewrite">Rust Rewrite</Link> page has the status of every part.
+      </p>
+      <Items items={TESTING} />
 
-      <h2>Ongoing focus</h2>
-      <div className="grid">
+      <h2>Coming next</h2>
+      <Items items={NEXT} />
+
+      <h2>Always working on</h2>
+      <ul className="rm-lines">
         {FOCUS.map((f) => (
-          <div className="card" key={f.title}>
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
-          </div>
-        ))}
-      </div>
-
-      <h2>Recent milestones</h2>
-      <ol className="milestones">
-        {MILESTONES.map((m) => (
-          <li className="milestone" key={m.version}>
-            <div className="ms-head">
-              <span className="ms-version">{m.version}</span>
-              <StatusBadge status="shipped" />
-              <span className="ms-title">{m.title}</span>
-            </div>
-            <ul className="ms-points">
-              {m.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
+          <li key={f.title}>
+            <strong>{f.title}:</strong> {f.text}
           </li>
         ))}
-      </ol>
+      </ul>
+
+      <h2>Just shipped</h2>
+      <p>The latest updates to the free Python app.</p>
+      <ul className="rm-shipped">
+        {SHIPPED.map((s) => (
+          <li key={s.version}>
+            <span className="ms-version">{s.version}</span>
+            <span>{s.text}</span>
+          </li>
+        ))}
+      </ul>
 
       <p className="roadmap-foot">
-        Full detail lives in the <Link href="/docs/changelog">changelog</Link>. Dates are targets,
-        not promises - this page tracks direction while the rebuild continues.
+        The <Link href="/docs/changelog">changelog</Link> has every release in full.
       </p>
     </div>
   );

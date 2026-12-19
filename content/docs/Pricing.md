@@ -50,10 +50,16 @@ The Python app is free and is not part of this table.
 
 - **Purpose:** try the Rust app on your own hardware before you decide. No key and no sign-up: it's what
   the app runs on until you enter a key.
-- **Includes:** one device, on one platform, with live VRChat touch and the per-device modes, motor
-  selection and rate limits that go with it.
-- **Excludes:** running more than one device or platform at once, saved chains, and custom OSC
-  triggers.
+- **Includes:**
+  - one device, on one platform, with live VRChat touch and the per-device modes, motor selection and
+    rate limits that go with it
+  - 3 chains switched on at once
+  - 3 stream overlays of your choice, with up to 4 prizes on the spin wheel
+  - 1 sound of your own, plus all the built-in ones
+  - 2 chatbox messages, 1 reminder and 1 saved outfit
+  - in Stream Connector, 1 Joystick TV goal, 1 Joystick TV timer and 3 prints per stream
+- **Excludes:** running more than one device or platform at once, custom OSC triggers, tip for time, face
+  automation, and running chains from Streamer.bot or the local API.
 - **Support:** our Discord community, with no set reply time.
 
 ### Pro Monthly - $9.99 / month per edition

@@ -47,8 +47,8 @@ or [the wiki](https://github.com/VixenCreations/Stream-Connector-Public/wiki).
 - **DG-LAB Coyote V3:** over Bluetooth, both channels
 
 ### What's next
-A new app, rebuilt in Rust, is in testing. It adds Joystick TV, stream overlays for OBS, OpenShock, and Lovense
-toys without Intiface. The [progress page](https://vixencreations.github.io/Stream-Connector-Public/docs/rust-rewrite/)
+A new app, rebuilt in Rust, is in testing. It adds Joystick TV, stream overlays for OBS, OpenShock, Lovense toys
+without Intiface, and your webcam on stream when a chain goes off. The [progress page](https://vixencreations.github.io/Stream-Connector-Public/docs/rust-rewrite/)
 and the [roadmap](https://vixencreations.github.io/Stream-Connector-Public/docs/roadmap/) have the details.
 
 ---

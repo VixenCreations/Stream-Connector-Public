@@ -447,70 +447,36 @@ a.card:hover {
   border: 1px solid transparent;
   white-space: nowrap;
 }
+.status-live { color: #7ee2b0; background: rgba(53, 208, 127, 0.14); border-color: rgba(53, 208, 127, 0.4); }
+.status-waiting { color: #ffd591; background: rgba(255, 176, 32, 0.15); border-color: rgba(255, 176, 32, 0.4); }
+.status-progress { color: #9ad1ff; background: rgba(64, 156, 255, 0.15); border-color: rgba(64, 156, 255, 0.4); }
 .status-planned { color: #c9bbff; background: rgba(123, 92, 255, 0.16); border-color: rgba(123, 92, 255, 0.4); }
-.status-progress { color: #ffd591; background: rgba(255, 176, 32, 0.15); border-color: rgba(255, 176, 32, 0.4); }
-.status-shipped { color: #7ee2b0; background: rgba(53, 208, 127, 0.14); border-color: rgba(53, 208, 127, 0.4); }
 
-.roadmap-timeline {
-  list-style: none;
-  margin: 0 0 8px;
-  padding: 0 0 0 24px;
-  position: relative;
+.rm-list, .rm-shipped { list-style: none; margin: 0 0 8px; padding: 0; }
+.rm-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
 }
-.roadmap-timeline::before {
-  content: '';
-  position: absolute;
-  left: 6px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: linear-gradient(var(--accent), var(--accent-2));
-  opacity: 0.5;
-}
-.roadmap-item {
-  position: relative;
+.rm-row {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-card);
-  padding: 18px 20px;
-  margin: 0 0 16px;
+  padding: 14px 16px;
 }
-.roadmap-item::before {
-  content: '';
-  position: absolute;
-  left: -23px;
-  top: 22px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 10px var(--accent-soft);
-}
-.rm-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; }
-.rm-date {
-  margin-left: auto;
-  font-size: 0.82rem;
-  color: var(--text-faint);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 2px 10px;
-  white-space: nowrap;
-}
-.rm-summary { color: var(--text-dim); margin: 0 0 10px; }
-.rm-points, .ms-points { margin: 0; padding-left: 20px; color: var(--text-dim); }
-.rm-points li, .ms-points li { margin: 4px 0; }
-.rm-points li::marker, .ms-points li::marker { color: var(--accent); }
+.rm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 0 0 6px; }
+.roadmap .rm-head h3 { font-size: 1rem; line-height: 1.4; }
+.rm-head .status-badge { flex: none; }
+.rm-row p { margin: 0; color: var(--text-dim); font-size: 0.95rem; }
 
-.milestones { list-style: none; margin: 0 0 8px; padding: 0; }
-.milestone {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-card);
-  padding: 16px 18px;
-  margin: 0 0 12px;
-}
-.ms-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+.rm-lines { margin: 0; padding-left: 20px; color: var(--text-dim); }
+.rm-lines li { margin: 4px 0; }
+.rm-lines li::marker { color: var(--accent); }
+.rm-lines strong { color: var(--text); }
+
+.rm-shipped li { display: flex; align-items: baseline; gap: 12px; margin: 0 0 10px; color: var(--text-dim); }
 .ms-version {
+  flex: none;
   font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
   font-weight: 800;
   color: #fff;
@@ -520,7 +486,6 @@ a.card:hover {
   padding: 2px 10px;
   font-size: 0.9rem;
 }
-.ms-title { font-weight: 700; }
 .roadmap-foot {
   color: var(--text-faint);
   font-size: 0.92rem;
@@ -544,9 +509,6 @@ a.card:hover {
   .nav { gap: 2px; }
   .nav a { padding: 6px 8px; font-size: 0.85rem; }
   .hero { padding: 56px 0 36px; }
-  .roadmap-timeline { padding-left: 20px; }
-  .roadmap-item::before { left: -19px; }
-  .rm-date, .ms-title { margin-left: 0; }
   .changelog-count { margin-left: 0; width: 100%; }
   .back-to-top { right: 14px; bottom: 14px; }
 }

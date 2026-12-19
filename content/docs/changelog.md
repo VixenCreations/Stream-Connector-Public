@@ -4,6 +4,16 @@ Full version history for Stream Connector. Newest releases first.
 
 The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrite).
 
+## v7.6.5
+* **Heads up:** TikTok gift chains that stayed quiet before will run now, so check how strong they are before you go live. A gift chain with no gift name runs on every gift, as its card always said. If you only want one gift, type its name.
+* **Bugfix:** Once you'd edited a gift chain, it stopped running unless every diamond and level box was filled in, and it could stop your other gift chains too. An empty box now means no limit.
+* **Bugfix:** A gift combo didn't run its chain when TikTok ended it with the same count as the message before. It runs now.
+* **Bugfix:** Big gifts that can't be sent as a combo never ran their chain. They do now.
+* **Bugfix:** If the end of a combo got lost on the way, that viewer's next gifts didn't count until they passed the old number. A new combo now starts from zero.
+* **Bugfix:** Chains that wait for a number of the same gift shared one count, so the first one to run started the others over. Each chain now keeps its own count.
+* **Bugfix:** Clearing a diamond or level limit in the chain editor kept the old number. Now the limit is really gone.
+* **Bugfix:** While TikFinity or Streamer.bot was closed, the log got new warnings on every try. It now says it once. If TikFinity drops out mid-stream, the app also tries again within a few seconds instead of up to half a minute.
+
 ## v7.6.4
 * **Heads up:** VixForge Haptics Nexus now uses its own ports to talk to VRChat. VRChat ignores a new app on a port it already knows, so when you'd used Stream Connector first, Haptics Nexus got nothing until you restarted OSC in VRChat. If you set your own ports in `endpoints.json`, they stay as they are.
 * **Bugfix:** When the OwO app and the Visualizer were both open on the same PC as this app, sensations only reached the one that opened first, so the other looked connected but felt nothing. Both get them now.

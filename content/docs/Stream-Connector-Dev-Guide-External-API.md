@@ -2,7 +2,8 @@ Stream Connector exposes a small, local-only HTTP API so external tools, scripts
 trigger automations on the same machine. Nothing here is internet-facing; all services bind to
 `127.0.0.1`.
 
-> This is for the Python app, in both editions. The [Rust app](/docs/rust-rewrite) doesn't have these APIs yet.
+> This is for both editions. The [Rust app](/docs/rust-rewrite), which is still in testing, has the same addresses
+> and requests. When it can't run a chain, its answer also has a `reason`.
 
 There are two local servers:
 
@@ -37,7 +38,7 @@ Returns metadata about the API.
   "data": {
     "name": "Stream Connector External API",
     "author": "@Vixenlicious",
-    "version": "7.6.4"
+    "version": "7.6.5"
   }
 }
 ```
@@ -153,7 +154,7 @@ parameters directly.
 ### `GET /api/app/info`
 
 ```json
-{ "data": { "author": "@VixForge Interactive", "name": "Stream Connector", "version": "7.6.4" } }
+{ "data": { "author": "@VixForge Interactive", "name": "Stream Connector", "version": "7.6.5" } }
 ```
 
 ### `GET /api/features/categories`

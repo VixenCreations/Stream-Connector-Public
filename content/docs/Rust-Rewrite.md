@@ -21,23 +21,26 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Live touch (SPS / OGB) and Custom OSC | Done | Devices join in as each one is hooked into the app |
 | Live touch shapes | Done | |
 | Intiface Central | Done | In chains and live touch. Checked against a live Intiface Central |
-| PiShock | Done | In chains and live touch, and over USB. Checked against a stand-in PiShock server, and a real hub over USB |
+| PiShock | Done | In chains and live touch, and over USB. Used on live streams, and checked with a real hub over USB |
 | OpenShock | Built | With a token from your account, in chains and live touch. Not tried with a real shocker yet |
 | OwO vest | Built | In chains and live touch. Checked against a copy of the OwO Visualizer's rules, not a real vest yet |
 | GiggleTech | Done | In chains and live touch |
 | DG-LAB Coyote V3 | Built | Bluetooth and the DG-LAB relay, in chains and live touch. Checked against stand-ins, not a real Coyote yet |
-| Lovense | Built | Over your PC's Bluetooth or the Lovense USB dongle, in chains and live touch. Tested with a real Hush on the dongle |
+| Lovense | Built | Over your PC's Bluetooth or the Lovense USB dongle, in chains and live touch. Used on live streams over Bluetooth, and tested with a real Hush on the dongle |
 | Serial devices | Built | Your own USB builds, TCode strokers and OpenShock hubs, in chains and live touch. Not tried with real ones yet |
 | Discord presence | Done | |
-| Chatbox | Built | Messages that take turns, and messages from chains. Not tried in VRChat yet |
+| Chatbox | Built | Messages that take turns, and messages from chains. Testers are trying it in VRChat |
 | VRChat inputs, size, avatar switch and camera | Built | Chain sections. Not tried in VRChat yet |
-| Joystick TV | Built | New in the Rust app, with goals, tip for time and timers. Checked against a stand-in Joystick TV server. Streamers test it next |
-| Stream overlays | Built | 18 overlays for OBS, with your own sounds. Not tried in OBS yet |
+| Joystick TV | Built | New in the Rust app, with goals, tip for time and timers. Tips and chat commands are used on live streams. Goals, tip for time and timers still need a try |
+| Stream overlays | Built | 19 overlays for OBS, with your own sounds and chat commands. Testers are trying them now |
+| Live reaction | Built | Your webcam on stream when a chain goes off. Tried with a real webcam, not in OBS yet |
 | Printing | Built | Notes from chains, on normal and receipt printers. Not tried with a real printer yet |
 | License | Built, off for now | A Free tier, and Pro and Lifetime keys for each app. It turns on at release |
 | Update check | Built | On the Support screen. It shows new builds once the new app is released |
 | Automations | Built | AFK helper, face automation, reminders, outfit presets and a panic hotkey. Not tried in VRChat yet |
-| TikFinity, Streamer.bot, local API | Not started | |
+| TikTok, through TikFinity | Built | Gifts, subscribers, diamond totals, follows and chat. Not tried on a real LIVE yet |
+| Streamer.bot and local API | Built | The same events and addresses as the Python app. Checked against stand-ins, not the real Streamer.bot yet |
+| Features | Built | Switch off what you don't use, and the app hides it and skips it |
 
 ### Screens
 
@@ -46,7 +49,8 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | OSC Controls | Done | Your avatar's parameters, sending, the filter manager and Save Layout |
 | Chain Controls | Done | Running chains, a Now running board of what's running and what's waiting, starter chains (with sets for your avatar), the on/off switch, delete, groups, import, export, Clear Queue, and the chain editor with every device's settings and pattern tables |
 | OwO Controls | Test screen | For trying the vest and your sensation files |
-| Stream Toys | Built | The overlays and their sounds, Joystick TV with goals, tip for time and timers, and the printer |
+| Stream Toys | Built | The overlays with their sounds and chat commands, Joystick TV with goals, tip for time and timers, the printer, and Connections for TikTok, Streamer.bot and the local API |
+| Features | Built | A switch for each part of the app, and quick picks like No VRChat |
 | Configuration | Done | Your logins, GiggleTech units, DG-LAB pairing, Lovense toys, serial devices and the Discord presence switch |
 | Shock Controls | Done | PiShock and OpenShock: Emergency Stop, claiming shared devices, refreshing devices, a Test button for each device, and the USB hub card |
 | Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, Save Log File, PiShock troubleshooting, and What does what with the live touch shapes and the VRChat OSC list |
@@ -57,6 +61,11 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 
 ### 2026-12-18
 
+- Live reaction: when a chain you picked goes off, your webcam slams onto the stream with shakes, shouts and a slow motion replay, so viewers see it in VR and in real life. It's off every time the app starts, it never uses your microphone, and one button cuts it. [How to set it up](/docs/rust-app-guide#show-your-webcam-when-a-chain-goes-off)
+- Chat commands for the overlays: viewers can spin the wheel or ask for the top tippers, and your mods can put up a screen, start a tug of war or shout someone out. Each one is off until you switch it on.
+- TikTok is in: gifts, subscribers and diamond totals run your chains, and gifts, follows and chat show on your overlays. There's a set of TikTok starter chains too.
+- Streamer.bot and the local API are in, with the same addresses as the Python app, so your actions and scripts keep working.
+- Features: switch off what you don't use, like VRChat, toys or stream tools. The setup assistant asks about it first.
 - Stream Toys is a new screen for your stream, with 18 overlays for OBS: tip jar, spin wheel, tug of war, hype meter, token rain, top tippers, chat box, interaction text, alerts, recent events, goals, time bank, toy status, touch pulse, toy reactions, now running, now playing, and stream screens. Each one has a live preview and a link to paste into OBS. Joystick TV moved here too.
 - Interaction text shows your viewers what they can do right now, built from the chains you have switched on.
 - Every overlay sound has its own volume and switch, and you can set your own MP3 for each one.

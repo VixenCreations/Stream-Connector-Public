@@ -37,6 +37,11 @@ The Software stores the following **only on your machine**, never transmitted to
   Rust app can save them to a text file, without your logins, keys or email, and you decide whether to
   send it to anyone.
 
+**Your webcam (Rust app only, optional).** Live reaction can show your webcam on an overlay when a chain you
+picked goes off. It's off every time the app starts. The picture goes to the overlay on your own PC. The
+Software doesn't record it, doesn't use your microphone, and doesn't send it to us or anyone else. Your
+streaming program decides what your viewers see.
+
 You can delete this data at any time by removing the app's saved files or uninstalling the Software.
 
 ## 4. Limited outbound connections
