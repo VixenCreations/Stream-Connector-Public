@@ -318,7 +318,7 @@ a.card:hover {
 }
 .prose th, .prose td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
 .prose th { background: var(--bg-card-hover); }
-.prose img { max-width: 100%; border-radius: var(--radius-sm); }
+.prose img { max-width: 100%; height: auto; border-radius: var(--radius-sm); }
 
 .docs-pager {
   display: flex;

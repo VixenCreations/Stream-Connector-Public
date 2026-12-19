@@ -18,10 +18,11 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | VRChat OSC | Done | Receiving, sending, filters, and finding VRChat |
 | Avatar loading | Done | At startup, when you change avatars, and the avatar you're already wearing |
 | Chains | Done | Steps, the queue, and random chains. Steps can wait a set time after the chain starts |
+| Keyboard keys for chains | Built | One key for each chain, from any program. Not tried with a Stream Deck yet |
 | Live touch (SPS / OGB) and Custom OSC | Done | Devices join in as each one is hooked into the app |
 | Live touch shapes | Done | |
 | Intiface Central | Done | In chains and live touch. Checked against a live Intiface Central |
-| PiShock | Done | In chains and live touch, and over USB. Used on live streams, and checked with a real hub over USB |
+| PiShock | Done | In chains and live touch, and over USB, with a limit for the strongest shock. Used on live streams, and checked with a real hub over USB |
 | OpenShock | Built | With a token from your account, in chains and live touch. Not tried with a real shocker yet |
 | OwO vest | Built | In chains and live touch. Checked against a copy of the OwO Visualizer's rules, not a real vest yet |
 | GiggleTech | Done | In chains and live touch |
@@ -32,14 +33,15 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Chatbox | Built | Messages that take turns, and messages from chains. Testers are trying it in VRChat |
 | VRChat inputs, size, avatar switch and camera | Built | Chain sections. Not tried in VRChat yet |
 | Joystick TV | Built | New in the Rust app, with goals, tip for time and timers. Tips and chat commands are used on live streams. Goals, tip for time and timers still need a try |
-| Stream overlays | Built | 19 overlays for OBS, with your own sounds and chat commands. Testers are trying them now |
+| Stream overlays | Built | 19 overlays for OBS, with your own words, pictures, sounds and chat commands. Testers are trying them now |
 | Live reaction | Built | Your webcam on stream when a chain goes off. Tried with a real webcam, not in OBS yet |
 | Printing | Built | Notes from chains, on normal and receipt printers. Not tried with a real printer yet |
 | License | Built, off for now | A Free tier, and Pro and Lifetime keys for each app. It turns on at release |
 | Update check | Built | On the Support screen. It shows new builds once the new app is released |
 | Automations | Built | AFK helper, face automation, reminders, outfit presets and a panic hotkey. Not tried in VRChat yet |
-| TikTok, through TikFinity | Built | Gifts, subscribers, diamond totals, follows and chat. Not tried on a real LIVE yet |
-| Streamer.bot and local API | Built | The same events and addresses as the Python app. Checked against stand-ins, not the real Streamer.bot yet |
+| TikTok, through TikFinity | Built | Gifts, subscribers, diamond totals, follows and chat commands. Not tried on a real LIVE yet |
+| Streamer.bot and local API | Built | The same events and addresses as the Python app. Follows, subs, raids and cheers can also run any chain you pick. Checked against stand-ins, not the real Streamer.bot yet |
+| Backup and restore | Built | One file with your chains, settings, overlays, sounds and pictures. Not tried by testers yet |
 | Features | Built | Switch off what you don't use, and the app hides it and skips it |
 
 ### Screens
@@ -49,15 +51,34 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | OSC Controls | Done | Your avatar's parameters, sending, the filter manager and Save Layout |
 | Chain Controls | Done | Running chains, a Now running board of what's running and what's waiting, starter chains (with sets for your avatar), the on/off switch, delete, groups, import, export, Clear Queue, and the chain editor with every device's settings and pattern tables |
 | OwO Controls | Test screen | For trying the vest and your sensation files |
-| Stream Toys | Built | The overlays with their sounds and chat commands, Joystick TV with goals, tip for time and timers, the printer, and Connections for TikTok, Streamer.bot and the local API |
+| Stream Toys | Built | The overlays with their words, pictures, sounds and chat commands, goals and tip for time, Joystick TV with its timers, the printer, and Connections for TikTok, Streamer.bot and the local API |
 | Features | Built | A switch for each part of the app, and quick picks like No VRChat |
-| Configuration | Done | Your logins, GiggleTech units, DG-LAB pairing, Lovense toys, serial devices and the Discord presence switch |
-| Shock Controls | Done | PiShock and OpenShock: Emergency Stop, claiming shared devices, refreshing devices, a Test button for each device, and the USB hub card |
+| Configuration | Done | Your logins, Intiface toys, GiggleTech units, DG-LAB pairing, Lovense toys, serial devices, backups, addresses and ports, colors, and the Discord presence switch |
+| Shock Controls | Done | PiShock and OpenShock: Emergency Stop, the strongest shock limit, claiming shared devices, refreshing devices, a Test button for each device, and the USB hub card |
 | Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, Save Log File, PiShock troubleshooting, and What does what with the live touch shapes and the VRChat OSC list |
 | Automations | Built | AFK helper, face automation, reminders, outfit presets and the panic hotkey |
 | Chatbox | Built | Your messages, how long each one stays up, in turn or at random, and Send Now |
 
 ## Progress log
+
+### 2026-12-19
+
+All of this comes with the next tester build.
+
+- You can make the overlays your own. Change every text, the fonts and the colors, use your own pictures and GIFs, and make up to five copies of one overlay. You copy a link once, and later changes show up in OBS by themselves. Copied a link before this? Copy it one more time.
+- Alerts can look different for each kind, with their own words, picture, color and time on screen. Raids have an alert and a sound now, through Streamer.bot.
+- You pick which toys the Toy status overlay shows and what they're called, and Now playing can skip a player, like your browser.
+- Goals and the time bank are set up on their own overlays. They count TikTok and Streamer.bot too, and each one can run a chain.
+- Hidden names keeps a rude name or a troll off every overlay, and can stop them from setting off your chains.
+- The Joystick TV trigger is now called Stream event, and it listens to TikTok and Streamer.bot too. A follow, a raid or a chat command from there can run a chain. The chains you have keep working.
+- Every chain can have its own keyboard key. It works while you're in VRChat, and a Stream Deck can send it. [How to set it up](/docs/rust-app-guide#run-a-chain-with-a-key-or-a-stream-deck)
+- Backup puts your chains, settings, overlays, sounds and pictures in one file, so you can move to another PC.
+- Strongest shock on Shock Controls is a limit for every PiShock and OpenShock shock, whatever started it.
+- Configuration shows the toys Intiface Central found, and lets you change addresses and ports without opening a file.
+- Connections has a New Stream button that starts the counts over, because TikTok and Streamer.bot don't say when you go live.
+- The TikTok username box on Configuration is gone. Nothing used it, because your gifts come in through TikFinity.
+- Save Log File now hides your PiShock and TikTok names too. A log you saved before this can have your PiShock name in it.
+- None of this has been tried in OBS, on a real stream or with a real Stream Deck yet.
 
 ### 2026-12-18
 
@@ -79,6 +100,7 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 - Licenses are ready but switched off while the app is in testing, so everything is unlocked. The Free tier, Pro and Lifetime start at release. [Pricing](/docs/pricing) has the details.
 - Save Log File on Support writes the last two days to a text file you can send us, without your logins, keys or email.
 - Taking prizes off the spin wheel while it's spinning no longer breaks it.
+- Editing a saved chain could bring old settings back, like a chat command that stayed on Subscribers after you picked Everyone. Your changes stay now.
 - The Starter Chains buttons no longer get cut off at the bottom.
 - The overlays haven't been tried in OBS yet, and OpenShock, the OwO vest in chains, and printing haven't been tried with real hardware.
 

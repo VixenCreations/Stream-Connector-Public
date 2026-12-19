@@ -1,4 +1,4 @@
-**Last Updated:** 11-27-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
+**Last Updated:** 12-19-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
 
 These Terms of Service ("Terms") govern your use of the **Stream Connector** and **VixForge Haptics
 Nexus** software and related documentation (together, the "Software"), provided by **VixForge
@@ -14,8 +14,8 @@ handled see the [Privacy Policy](/docs/privacy-policy).
 
 The Software is a locally-run interactivity app for VRChat, streaming, and real-time device
 control. It runs on your own machine and connects only to the services and devices you configure
-(for example VRChat OSC, Intiface / Bluetooth toys, PiShock, the OwO vest, Streamer.bot, and TikTok
-Live). It is a tool you operate; it is not a hosted service, and we do not run servers that store
+(for example VRChat OSC, Intiface / Bluetooth toys, PiShock, OpenShock, the OwO vest, Streamer.bot, TikTok
+Live, and Joystick TV). It is a tool you operate; it is not a hosted service, and we do not run servers that store
 your content or control your setup.
 
 ## 2. Eligibility
@@ -58,8 +58,8 @@ You **may not**:
   operation, its physical effects, and its consequences. Always keep the stop controls within reach.
 - **Consent.** If another person is involved in any way, you are responsible for obtaining and
   respecting their consent at all times.
-- **Third-party services.** Your use of VRChat, PiShock, Intiface, OwO, Discord, Streamer.bot,
-  TikTok, and any other connected service is subject to that provider's own terms and policies.
+- **Third-party services.** Your use of VRChat, PiShock, OpenShock, Intiface, OwO, Discord, Streamer.bot,
+  TikTok, Joystick TV, and any other connected service is subject to that provider's own terms and policies.
 
 ## 6. Disclaimer of Warranty
 

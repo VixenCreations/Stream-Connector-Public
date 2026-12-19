@@ -16,7 +16,8 @@ saved/config/routing/
   └── endpoints.json        (ports, hosts, and related network settings)
 ```
 
-If you change ports, change them here; otherwise the defaults apply.
+If you change ports, change them here; otherwise the defaults apply. The Rust app has them on a screen too, under
+**Configuration > Addresses and ports**.
 
 ---
 
@@ -90,6 +91,10 @@ the update check. These are different:
 
 Switch the local API off under **Features**, and ports `8832` and `8840` stay closed. VRChat, TikFinity and
 Streamer.bot have their own switches there too.
+
+A few things stay on your PC and use no connection at all: backups, the sounds and pictures you add, and the
+keyboard keys for your chains. For the keys, the app asks Windows for the ones you picked, so it never sees
+what you type.
 
 ### License check
 

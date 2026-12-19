@@ -105,7 +105,7 @@ export default function HomePage() {
           <div className="section-head">
             <span className="eyebrow">In testing</span>
             <h2>A first look at the new app</h2>
-            <p>The Rust app is in testing, with a fresh window, the same chains, and new things like stream overlays for OBS. Here is how it looks so far.</p>
+            <p>The Rust app is in testing, with a fresh window, the same chains, and new things like stream overlays you can make your own. Here is how it looks so far.</p>
           </div>
           <Link href="/docs/rust-app-guide" className="shot-frame" aria-label="Open the Rust App Guide">
             <span className="shot-bar"><i /><i /><i /></span>

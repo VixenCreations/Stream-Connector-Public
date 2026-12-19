@@ -49,6 +49,17 @@ the name at the top of an action's code. Capitals do not matter.
   event name.
 - Use **Tools Test** to check the connection: make a chain named `Test`, then run the action.
 
+### In the Rust app, any chain can listen
+
+The same actions work there, and the name doesn't have to match. Set a chain's trigger to **Stream event**, pick
+**Streamer.bot** under **From**, then pick follows, subscriptions, raids, or cheers, Super Chats and Kicks. You can set
+the smallest amount and how long it waits. If an action already ran a chain by its name, that event doesn't run the
+chain a second time.
+
+Chat commands need your Twitch chat, which the ready-made actions don't send. Broadcast each message yourself with
+the `twitch_chat` type, any `commandId`, and these in its `context`: `user`, `message`, `isSubscriber`, `isModerator`
+and `isBroadcaster`.
+
 ---
 
 ## Subscription

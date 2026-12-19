@@ -47,7 +47,6 @@ Your Gumroad download also shows a key. The app doesn't need it. It's for the ro
 
 Optional settings include:
 
-- TikTok username (Stream Connector only)
 - PiShock username and API key
 - Discord Rich Presence, on or off
 - GiggleTech units (name, IP, and port)
@@ -56,6 +55,19 @@ Optional settings include:
 VRChat needs no setup here. Turn on OSC in VRChat (Action Menu > Options > OSC > Enabled), and the app finds it.
 
 Any integration you do not use can be left blank without affecting the others.
+
+The app doesn't need your TikTok username, because your gifts come in through TikFinity. If your version still has a
+box for it, leave it empty.
+
+---
+
+## TikTok through TikFinity (optional)
+
+1. Open the TikFinity app on the same PC and connect it to your LIVE.
+2. Open Stream Connector. It finds TikFinity by itself, so there's nothing to type in.
+3. Make a chain, set its trigger to a gift, a new subscriber or a diamond total, and save it.
+
+If your gifts run nothing, check that TikFinity is open and connected. The app keeps looking for it, so the order you open them in doesn't matter.
 
 ---
 

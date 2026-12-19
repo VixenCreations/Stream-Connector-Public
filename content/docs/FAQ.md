@@ -30,6 +30,29 @@ In the [Rust app](/docs/rust-rewrite), yes, next to PiShock. The Python app work
 
 ---
 
+## Will my chains move to the Rust app?
+
+Yes. The first time you open it, it finds your Python app's data and offers to bring it over: your chains,
+controls, devices and settings. Your Python app keeps its own copy, so you can go back to it.
+
+---
+
+## Can I change how the overlays look?
+
+Yes, in the [Rust app](/docs/rust-app-guide#make-them-yours). You can change the words, fonts and colors, add your own
+pictures and sounds, and pick which toys and goals show. The Python app has no overlays.
+
+---
+
+## Can I run a chain with a key or a Stream Deck?
+
+In the [Rust app](/docs/rust-app-guide#run-a-chain-with-a-key-or-a-stream-deck), yes: every chain can have its own
+keyboard key, and a Stream Deck button can send it. With the Python app, use the
+[local API](/docs/stream-connector-dev-guide-external-api) or a [Streamer.bot](/docs/stream-connector-dev-guide-streamer-bot)
+action.
+
+---
+
 ## Does Stream Connector run in the cloud?
 
 No. Everything runs on your PC, and nothing listens on the public internet. The app only goes
@@ -61,8 +84,9 @@ Yes. OSC works on its own, with no TikTok or bot integration required.
 
 ## Can I use only TikTok?
 
-Yes, with no VRChat required. TikTok events reach the app through **TikFinity**, so you set
-TikFinity up once and point it at Stream Connector. There is no separate TikTok login in the app.
+Yes, with no VRChat required. TikTok events reach the app through **TikFinity**. Open it
+on the same PC and connect it to your LIVE, and Stream Connector finds it by itself. There is no separate
+TikTok login in the app.
 
 ---
 

@@ -30,8 +30,10 @@ saved/
 ```
 
 **`app.db` is the important one.** It is a single SQLite database holding your settings, your OSC
-filters, your avatar control layouts, your chains, and the app's logs. Back up that one file and you
-have your setup.
+filters, your avatar control layouts, your chains, and the app's logs.
+
+**To back up your setup,** close the app and copy the whole `saved` folder. Your chains and settings are in
+`app.db`, and the folders next to it have your GiggleTech units, ports and sensation files.
 
 It is a plain, unencrypted database. Anything you put in it (a PiShock API key, a license key) is
 readable by anything that can read the file, so treat it the way you would treat any other file in
@@ -85,6 +87,20 @@ version history, which is why the old `chains/` folder is gone.
 
 - Everything persistent lives under `saved/`.
 - Logs are in `app.db`, one table per part of the app, and they survive across runs.
-- The [Rust app](/docs/rust-rewrite) uses the same layout, and adds `saved/sounds/` for the MP3s you pick for
-  your overlays and `saved/support/` for the log files you save.
 - If something fails, the logs record the cause.
+
+---
+
+## The Rust app
+
+The [Rust app](/docs/rust-rewrite) uses the same layout and adds these:
+
+| Folder | What's in it |
+| --- | --- |
+| `saved/sounds/` | The MP3s you picked for your overlays |
+| `saved/pictures/` | The pictures and clips you added for your overlays |
+| `saved/support/` | The log files you save from **Support** |
+| `backup/settings/` | The backups you make under **Configuration > Backup** |
+| `backup/` | What you had before a restore, or before you brought over your Python app's data |
+
+You don't need to edit `endpoints.json` there. **Configuration > Addresses and ports** changes it for you.

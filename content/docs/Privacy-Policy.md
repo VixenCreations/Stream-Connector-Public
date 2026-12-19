@@ -1,4 +1,4 @@
-**Last Updated:** 12-18-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
+**Last Updated:** 12-19-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
 
 This Privacy Policy explains how the **Stream Connector** and **VixForge Haptics Nexus** software
 (the "Software"), provided by **VixForge Interactive** ("we", "us", or "our"), handles information.
@@ -35,7 +35,16 @@ The Software stores the following **only on your machine**, never transmitted to
   (`saved/app.db`). It is a plain, unencrypted SQLite file, and no hardware identifier is collected.
 - Local logs (capped in size) to help you review what the app did. These stay on your device. The
   Rust app can save them to a text file, without your logins, keys or email, and you decide whether to
-  send it to anyone.
+  send it to anyone. That file can have the names of viewers in it, for example who tipped.
+- In the Rust app, the names of your stream's tippers for the overlays, the list of names you chose to hide,
+  and copies of the sounds and pictures you add.
+
+**Backups (Rust app only).** A backup is a file on your PC with your chains, settings, sounds and pictures. Your
+logins are only in it if you tick that box, and your license key never is. The Software doesn't send it
+anywhere. The file isn't encrypted, so keep one with your logins to yourself.
+
+**Keyboard keys (Rust app only).** You can give a chain a key. The Software asks Windows for the keys you picked
+and nothing else, so it doesn't see or record what you type.
 
 **Your webcam (Rust app only, optional).** Live reaction can show your webcam on an overlay when a chain you
 picked goes off. It's off every time the app starts. The picture goes to the overlay on your own PC. The

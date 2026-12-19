@@ -1,6 +1,8 @@
 A tour of every screen in the new Rust app, with pictures, then step-by-step tutorials for the things people set up first.
 
 > The Rust app is still in testing, so there's nothing to download yet. The [Rust Rewrite](/docs/rust-rewrite) page shows what's done. The pictures use sample data.
+>
+> Testing it already? A few things here come with your next build. The [progress log](/docs/rust-rewrite#2026-12-19) lists them.
 
 **Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Configuration](#configuration) · [Appearance](#appearance) · [Automations](#automations) · [Shock Controls](#shock-controls) · [OwO Controls](#owo-controls) · [Stream Toys](#stream-toys) · [Features](#features) · [Support](#support) · [Tutorials](#tutorials)
 
@@ -74,6 +76,7 @@ Your saved chains. A chain is what happens when something triggers it: a tip, a 
 ![Chain Controls](/docs-images/rust/chain-controls.png)
 
 - Press a chain to run it. The switch on each card turns it on or off.
+- A chain with a [keyboard key](#keyboard-key) shows it on its card, so you can run it from any program.
 - Chains are grouped by avatar. A chain with OSC steps only runs on the avatar it was made for.
 - **Create Chain** opens the [chain editor](#chain-editor). **Edit** and **Delete** sit on each card.
 - **Export Chains** and **Import Chains** move chains between PCs or share them.
@@ -95,7 +98,7 @@ The list also reads the avatar you're wearing and offers chains built for it:
 
 | Set | What you get | Shows up when your avatar has |
 |---|---|---|
-| Finishers | Tips 300+, a goal reached, or the time bank running out: a buzz, with the finish toggle in its last 6 seconds | A finish toggle: Rock-it Shaft's Shoot, Thicc Water's Shoot, or PCS's Force Orgasm |
+| Finishers | Tips 300+, one of your goals reached, or the time bank running out: a buzz, with the finish toggle in its last 6 seconds | A finish toggle: Rock-it Shaft's Shoot, Thicc Water's Shoot, or PCS's Force Orgasm |
 | Build-ups | Tips raise it a little, more, or all the way, then it relaxes | Rock-it Shaft's State |
 | Edge with drip | `!edge` in chat: a slow 20-second buzz with the drip on and no finish | A drip toggle |
 | Touch reactions | A tiny buzz when someone boops, pats, rubs your belly, pokes an ear or kisses you | Those touch contacts. They start unticked |
@@ -111,12 +114,43 @@ Every chain has a list of sections on the left. **Settings** and **Steps** are a
 
 ![Chain editor: Settings](/docs-images/rust/chain-editor-settings.png)
 
-Name the chain and pick its **Trigger**: Click to run, Random, Joystick TV, a TikTok gift, subscriber or diamond total, SPS touch or OSC parameter.
+Name the chain and pick its **Trigger**:
 
-- **Queue mode** waits for the chain before it to finish. **Priority** decides which waiting chain goes first: a lower number runs first.
-- **Reset before** and **Reset after** put every OSC value back to its default around the chain.
-- With the **Joystick TV** trigger, you pick the **Event**: a tip (with an amount range or a tip menu item), a follow, a subscription, a chat command, one of your goals, the time bank, a timer, or a Joystick TV event such as a wheel spin or your stream starting. A chat command can have **Wait per viewer**, **Wait for everyone** and **Uses per stream**, and you pick who can use it. You, the streamer, are never held back.
-- With the **TikTok gift** trigger, type the gift's name, or leave it empty for any gift. You can also set how many it takes, what one gift has to be worth, and whether only subscribers or moderators count. **TikTok diamond total** runs once, when the gifts you've got since the app opened add up to your number.
+| Trigger | The chain runs when |
+|---|---|
+| Click to run | You press it |
+| Stream event | Something happens on your stream, like a tip, a follow, a raid or a chat command |
+| TikTok gift | Someone sends the gift you named, or any gift if you leave it empty. You can also set how many it takes, what one has to be worth, and whether only subscribers or moderators count |
+| TikTok subscriber | Someone new subscribes on TikTok |
+| TikTok diamond total | The gifts you've got since the app opened add up to your number. It runs once |
+| SPS touch | Someone touches your avatar in VRChat |
+| OSC parameter | A value from your avatar or world changes |
+| Random | You press it. It then plays its steps in a shuffled order with random waits, once or over and over |
+
+**Queue mode** waits for the chain before it to finish. **Priority** decides which waiting chain goes first: a lower number runs first. **Reset before** and **Reset after** put every OSC value back to its default around the chain.
+
+#### Stream event
+
+Pick where it comes **From**, then the **Event**:
+
+| From | Events |
+|---|---|
+| Joystick TV | Tips, follows, subscriptions, chat commands, [your goals](#goals-and-time-bank), the time bank, timers, and Joystick TV's own tip goals, milestones, wheel spins, subathons, stream start and stream end |
+| TikTok | Gifts, follows, subscriptions and chat commands |
+| Streamer.bot | Cheers, Super Chats and Kicks, follows, subscriptions, raids and chat commands |
+| Anywhere | Any of your connections, plus your goals and the time bank |
+
+- For a tip or a gift, set the smallest and largest amount, or name one tip menu item or gift. For a raid, set the smallest number of viewers.
+- **Wait per viewer**, **Wait for everyone** and **Uses per stream** hold it back when it gets busy. They work for tips, follows, subscriptions and raids too.
+- For a chat command, you also pick who can use it. You, the streamer, are never held back.
+
+#### Keyboard key
+
+Press the box next to **Keyboard key**, then the key you want. It runs the chain from any program, also while you're in VRChat, and a Stream Deck button can send it too.
+
+- F13 to F24 work alone. Your keyboard doesn't have them, so they're great for a Stream Deck.
+- F1 to F12 and the number pad need Ctrl or Alt. Letters and numbers need two of Ctrl, Alt and Shift. That way, normal typing never sets anything off.
+- The app asks Windows for the keys you picked and nothing else, so it doesn't see what you type.
 
 ### Steps
 
@@ -224,7 +258,8 @@ Your logins and your device settings.
 
 ![Configuration](/docs-images/rust/configuration.png)
 
-- **Accounts:** your TikTok username, your PiShock username and API key (you'll find the key in your PiShock account settings), and the Discord Rich Presence switch.
+- **Accounts:** your PiShock username and API key (you'll find the key in your PiShock account settings), and the Discord Rich Presence switch.
+- **Intiface:** shows whether the app reaches Intiface Central and which toys it found. **Rescan** looks for toys you just switched on.
 - **GiggleTech:** add each unit with its IP address. **Power** is a ceiling on the motor, and **Start** is the smallest value that gets it moving. **Test** runs the selected unit at 60% for one second.
 - **DG-LAB:** pair your Coyote V3 here.
 - **Lovense:** tick **Use Lovense over Bluetooth**, switch your toy on, press **Scan** and add it. A toy talks to one app at a time, so disconnect it in Intiface Central or the Lovense app first.
@@ -243,6 +278,20 @@ Devices on a USB cable, no Intiface Central needed. Tick **Use serial devices**,
 | Lovense USB dongle | Nothing. Plug in the dongle and switch your toy on, and it pairs with the first toy it finds. Both dongle models work |
 
 **Show Ports** lists the USB serial ports on your PC, with a guess at what each one is and whether something is already using it. **Test** runs a device at 50% for a second and a half. An OpenShock shocker always vibrates on Test, whatever its mode.
+
+### Backup
+
+![Backup](/docs-images/rust/backup.png)
+
+**Save a Backup** puts your chains on every avatar, your settings, overlays, sounds and pictures in one file. Use it to move to another PC, or before you change a lot.
+
+- Your logins stay out unless you tick **Put my logins in it too**. Leave that off if you share the file with anyone. Your license key is never in it.
+- **Restore** is next to each backup, and **Open a Backup File** picks one from somewhere else. You see what's in it first. It happens the next time you open the app, and what you had before moves to the app's backup folder.
+- Backups are normal `.tar` files in `backup/settings`, in the app's folder. Windows can open them, so you can look inside.
+
+### Addresses and ports
+
+For when something runs on another PC or uses another port, like Intiface Central, TikFinity, Streamer.bot or VRChat's OSC. Most people never need it. A change counts the next time you open the app.
 
 ## Appearance
 
@@ -277,6 +326,7 @@ Your PiShock and OpenShock shockers, a quick test for each, and the emergency st
 
 - **PiShock** shows whether you're signed in. Your login lives under Configuration.
 - **OpenShock:** paste a token from openshock.app and press **Connect**. You don't need a PiShock account for it. If you run your own OpenShock server, its address goes under **Advanced**. **Disconnect** stops your shockers, then forgets the token.
+- **Strongest shock** is a limit for every PiShock and OpenShock shock, whatever started it: a chain, live touch, a wheel prize, a viewer or a test. At 0 there are no shocks at all. Vibrations and beeps stay as they are. Boards under [Serial devices](#serial-devices) have their own limit.
 - **Devices** lists your own and shared shockers. **Test** sends a 3-second vibration at 50%. To add a shocker someone shared with you, paste its share code and press **Claim Shared Devices**.
 - **USB hub:** plug your hub into your PC with a USB data cable and press **Connect over USB**. While it's connected, commands for its shockers go over the cable instead of PiShock's servers, and those shockers get a USB tag in the list. The card shows the hub, its firmware, Wi-Fi network, server connection and shockers. The app remembers your choice next time.
 - **Emergency Stop** stops every PiShock, OpenShock and serial device at once, including over USB, even when PiShock's servers are down. It also turns your avatar's fluid toggles off.
@@ -299,8 +349,8 @@ Fun things for your stream, and overlays that show them in OBS. It has four tabs
 
 1. Tick **Turn on overlays**.
 2. Pick an overlay on the left. The preview shows it live, and the test buttons try it out.
-3. Open **Setup** and **Look and sound** to change how it works and how it looks.
-4. Press **Copy Link**, then add it in OBS as a **Browser** source with the size shown under the link.
+3. Press **Copy Link**, then add it in OBS as a **Browser** source with the size shown under the link.
+4. Open the sections under it to [make it yours](#make-them-yours). You copy the link once: everything you change after that shows up in OBS by itself.
 
 ![Some of the overlays](/docs-images/rust/overlays.png)
 
@@ -310,13 +360,13 @@ Fun things for your stream, and overlays that show them in OBS. It has four tabs
 | Spin wheel | Your prizes, each with its own chain. A tip, a chain or **Spin Now** spins it |
 | Tug of war | Two sides, and viewers pull with a chat command and tips. The winning side runs its chain |
 | Hype meter | Tips, follows and commands fill it up level by level, and it drains when things go quiet |
-| Token rain | Tokens fall across the screen for a tip |
+| Token rain | Tokens fall across the screen for a tip, hearts for a follow, stars for a sub, and both for a raid |
 | Top tippers | Who tipped the most this stream |
 | Chat box | Your Joystick TV and TikTok chat, with filters for bots, commands, links and words |
 | Interaction text | What viewers can do right now, built from the chains you have switched on |
-| Alerts | Tips, follows, subscriptions, commands and messages from your chains |
+| Alerts | Tips, follows, subscriptions, raids, commands and messages from your chains |
 | Recent events | The last few things that happened |
-| Goals | Your Joystick TV goals |
+| Goals | Progress bars for your goals |
 | Time bank | The time left from tip for time |
 | Live reaction | Your webcam, way over the top, when a chain you picked goes off |
 | Toy status | Your connected devices and their battery |
@@ -324,11 +374,52 @@ Fun things for your stream, and overlays that show them in OBS. It has four tabs
 | Toy reactions | A zap or buzz effect when a chain sets off a device |
 | Now running | The chains running now, and what's next |
 | Now playing | The song playing on your PC |
-| Stream screens | Starting soon, be right back and the end screen, with a countdown |
+| Stream screens | Starting soon, be right back and the end screen, with a countdown, plus up to six of your own |
 
 Haptics Nexus has the ones that don't need a stream: spin wheel, interaction text, alerts, live reaction, toy status, touch pulse, toy reactions, now running, now playing and stream screens.
 
 The overlays only work on your own PC. Nothing outside it can open the links.
+
+### Make them yours
+
+![Options of an overlay](/docs-images/rust/overlay-options.png)
+
+Each overlay has its own sections. Open the ones you need:
+
+| Section | What you change |
+|---|---|
+| Setup | How it works, like the prizes on the wheel, the points for the hype meter or the sides in a tug of war |
+| Words | Every line your viewers read. Parts like `{who}` and `{amount}` fill themselves in, and a `-` hides a line |
+| Look | Size, place, and what shows |
+| Font and colors | The font, the colors, and the box behind the text: dark, light or none |
+| Chat commands | The [commands](#chat-commands) that work this overlay |
+
+**Alerts** has **Each alert** instead of Words. Every kind, from follows to big tips, gets its own words, picture, color and time on screen, with a **Test It** button.
+
+**Add a Copy** makes a second one with its own look and link, for another scene. One overlay can have up to five copies, and they all show the same events.
+
+The last group on the left, **For all of them**, works on every overlay at once:
+
+- **Style for all:** your fonts and colors, set once. A change on one overlay wins over these. You also pick the word for what viewers tip, like tokens, coins or treats.
+- **Pictures:** your own pictures, GIFs and short WebM clips, up to 10 MB each. Use them on Alerts, the tip jar's coins, the wheel, Tug of war and Stream screens. Only show pictures you made or have permission to use.
+- **Hidden names:** keeps a rude name or a troll off your stream. Type words or viewers, and they show as Someone. **Hidden viewers can't set off chains** stops their tips and commands from running anything too.
+- **Sounds** and **Chat commands** have their own parts below.
+
+### Pick what shows
+
+![Toy status](/docs-images/rust/toy-status.png)
+
+- **Toy status** lists your toys. Untick one to hide it, or type another name for viewers to see. With **Show new toys by themselves** off, a new toy stays hidden until you tick it.
+- **Now playing** lists your players. Untick your browser to keep videos off your stream. This also counts for `{song}` in the VRChat chatbox.
+
+### Goals and Time bank
+
+![Goals](/docs-images/rust/goals.png)
+
+Set these up on the overlays themselves. They count tips, follows and subscriptions from Joystick TV, TikTok and Streamer.bot.
+
+- **Goals:** each one has a name, what it counts and a target, and it can run a chain when it's reached. Viewers can type the chat command (like `!goal`) to see how far along you are.
+- **Time bank:** tips add time, and a chain runs over and over until it's used up. Set the seconds per token, the smallest tip, the most time the bank can hold, and how often the chain runs.
 
 ### Live reaction
 
@@ -364,7 +455,7 @@ They work with Joystick TV and TikTok chat, and with Twitch chat that Streamer.b
 
 ![Sounds](/docs-images/rust/sounds.png)
 
-Every sound has its own switch and volume, and **Mute All** silences them in one click. To use your own, pick an MP3 of up to 8 MB. The app keeps a copy, so you can move the original. Overlays are silent until you turn their sound on.
+There are 20 sounds, like a tip, a raid or the wheel. Each has its own switch and volume, and **Mute All** silences them in one click. To use your own, pick an MP3 of up to 8 MB. The app keeps a copy, so you can move the original. Overlays are silent until you turn their sound on.
 
 <a id="joystick-tv"></a>
 
@@ -376,8 +467,7 @@ Connect your Joystick TV channel so tips, follows, subscriptions and chat comman
 
 - **Connection:** press **Connect** and sign in. The Client ID is already filled in and stays hidden, so it doesn't show on stream.
 - **Chat:** send a message to your channel to check it works.
-- **Goals:** tips, follows or subscriptions count toward each goal. When one is reached, chains with the **Goal reached** event run. Viewers can type the chat command (like `!goal`) to see how far along you are.
-- **Tip for time:** tips add time to a bank. Chains with the **Time bank: while time is left** event run until it's used up. Set the seconds per token, the smallest tip, a tip menu item, the most time the bank can hold, and how often the chain runs.
+- **Goals** and **Tip for time** are the same ones as on the [Goals and Time bank](#goals-and-time-bank) overlays. Change them in either place.
 - **Timers:** post a chat message, run chains with the **Timer** event, or both, every few minutes. A timer waits for enough chat messages since its last run, so it stays quiet when nobody's there. Type `{goals}` or `{time}` in the message to show your goals or the time bank.
 - **Events:** a live list of what's coming in from your channel.
 
@@ -394,9 +484,10 @@ Print a note when a chain runs, like a receipt for every tip. Tick **Let chains 
 The other ways events get into the app.
 
 - **TikTok:** open the TikFinity app on this PC and connect it to your LIVE. This app finds it by itself. Gifts count as tips on your overlays, one token for each coin. **Send a Test Gift** acts like a viewer sent one, so it runs your chains for real.
-- **Streamer.bot:** start its WebSocket server, and its actions run the chain with the same name. The [Streamer.bot guide](/docs/stream-connector-dev-guide-streamer-bot) has the ready-made actions. Follows, subs, cheers and Super Chats show on your overlays too.
+- **Streamer.bot:** start its WebSocket server, and its actions run the chain with the same name. The [Streamer.bot guide](/docs/stream-connector-dev-guide-streamer-bot) has the ready-made actions. Follows, subs, raids, cheers and Super Chats show on your overlays too, and can start a chain with the [Stream event](#stream-event) trigger.
 - **Local API:** other programs on your PC can run your chains. The [External API guide](/docs/stream-connector-dev-guide-external-api) shows how. If the Python app is open too, it holds these addresses, so close it first.
 - **Activity** lists what came in, which chains it ran, and why something ran nothing.
+- **New Stream** starts the totals and the uses per stream over. TikTok and Streamer.bot don't say when you go live, so press it then. Joystick TV does it by itself.
 
 ## Features
 
@@ -474,11 +565,33 @@ Want something quicker? Press **Starter Chains** and add a ready-made set instea
 ### Run chains from Joystick TV
 
 1. On **Stream Toys**, open the **Joystick TV** tab, press **Connect** and sign in.
-2. Make a chain and set **Trigger** to **Joystick TV**.
-3. Pick the **Event**. For tips, set **Tip at least** and **Tip at most**, or a **Tip menu item**. For a chat command, type it (like `!buzz`), pick who can use it, and set the waits so chat can't spam it.
+2. Make a chain, set **Trigger** to **Stream event**, and leave **From** on Joystick TV.
+3. Pick the **Event**. For tips, set **At least** and **At most**, or a **Tip menu item**. For a chat command, type it (like `!buzz`), pick who can use it, and set the waits so chat can't spam it.
 4. Save, then send a test message from the Joystick TV tab to check the connection.
 
-**Goal:** add a goal on the Joystick TV tab, then make a chain with the **Goal reached** event. **Tip for time:** turn on **Tips add time**, then make a chain with the **Time bank: while time is left** event, and another with **Time bank: time's up** to stop your toys. **Timer:** add a timer, then use the **Timer** event.
+**Timer:** add a timer on the Joystick TV tab, then make a chain with the **Timer** event.
+
+### Set a goal for your viewers
+
+1. On **Stream Toys**, pick the **Goals** overlay and press **Add Goal**.
+2. Give it a name, pick what it counts (tips, follows or subscriptions) and set the **Target**.
+3. Under **Runs when reached**, pick a chain, then press **Save Goals**.
+4. Put the overlay's link in OBS, like [any other overlay](#put-an-overlay-in-obs).
+
+### Let tips buy time
+
+1. On **Stream Toys**, pick the **Time bank** overlay and tick **Tips add time**.
+2. Set the **Seconds per token**, and the **Most time** it can hold.
+3. Under **Runs while time is left**, pick a chain, set how often it runs, then press **Save**.
+4. To stop your toys at the end, make a chain with the **Stream event** trigger and the event **Time bank: time's up**.
+
+### Run a chain with a key or a Stream Deck
+
+1. Open the chain with **Edit**. On **Settings**, press the box next to **Keyboard key**.
+2. Press the key, for example Ctrl + Alt + F5, then press **Save Chain**.
+3. For a Stream Deck, add a button that sends the same key. F13 to F24 work best there, because nothing else uses them.
+
+The key only runs the chain while it's switched on and fits the avatar you're wearing.
 
 ### Drive your PiShock over USB
 
@@ -501,6 +614,7 @@ Unplug the hub and the app goes back to PiShock's servers by itself.
 2. Press **Copy Link**.
 3. In OBS, add a **Browser** source, paste the link, and set the width and height shown under the link.
 4. Press a test button in the app to see it in OBS.
+5. Change its words, colors and pictures whenever you like. OBS follows along, so you never copy that link again.
 
 ### Show your webcam when a chain goes off
 
@@ -533,6 +647,13 @@ If OBS already uses your webcam, the app may say the camera is busy. Start OBS V
 3. Save and run it. The buzz runs for 20 seconds, and the toggle turns on for its last 6.
 
 The finisher starter chains are set up this way already, if your avatar has a finish toggle.
+
+### Move to another PC
+
+1. On **Configuration**, open **Backup** and press **Save a Backup**. Tick **Put my logins in it too** if you want to bring them.
+2. Press **Copy Path** to find the file, and copy it to the other PC.
+3. There, press **Open a Backup File**, pick it, and press **Restore This**.
+4. Close the app and open it again. With a paid plan, enter your license key on the new PC.
 
 ### Stop everything
 

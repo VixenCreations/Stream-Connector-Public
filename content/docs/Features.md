@@ -1,12 +1,15 @@
-This page sums up what Stream Connector does. Use any part on its own, or tie them together with
+This page sums up what the free Python app does. Use any part on its own, or tie them together with
 chains.
+
+The new Rust app, which is in testing, does all of this and adds things like overlays for OBS, Joystick TV
+and OpenShock. The [Rust App Guide](/docs/rust-app-guide) shows every screen.
 
 ---
 
 ## TikTok
 
 TikTok events reach Stream Connector through **TikFinity**, which handles the connection to your
-live stream. Set TikFinity up once and point it at the app.
+live stream. Open it on the same PC, and the app finds it by itself.
 
 - Run a chain when someone sends a gift, with an optional gift count
 - Run a chain when someone subscribes

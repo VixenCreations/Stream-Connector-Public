@@ -12,7 +12,8 @@ There are two local servers:
 | External API | `http://127.0.0.1:8840` | Trigger registered hooks (such as chains) from external tools |
 | Internal / Features API | `http://127.0.0.1:8832` | List and run the app's actions and avatar parameters |
 
-Ports are configurable in `saved/config/routing/endpoints.json`. The values above are the defaults.
+Ports are configurable in `saved/config/routing/endpoints.json`. The values above are the defaults. In the Rust
+app, you can also change them under **Configuration > Addresses and ports**.
 
 ---
 
@@ -206,6 +207,8 @@ run your chains. To allow one more address, add it to `allowed_origins` under `w
 ```json
 "allowed_origins": ["https://example.com"]
 ```
+
+The Rust app has a box for it too: **Configuration > Addresses and ports > Web pages that may use it**.
 
 Scripts and tools that aren't web pages don't send an origin, so this doesn't affect them.
 
