@@ -4,6 +4,14 @@ Full version history for Stream Connector. Newest releases first.
 
 The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrite).
 
+## v7.6.6
+* **Heads up:** Your list of saved controls may get shorter the next time an avatar loads. The app now removes the ones that avatar no longer has, mostly leftovers from older uploads. It keeps everything that VRChat or the avatar's own file still lists, and the controls you added with "Add OSC Control" since 7.6.0.
+* **Bugfix:** When PiShock's website went down, PiShock stopped working in the app and stayed that way until you restarted it after the site was back. The app now remembers your PiShock user ID from the last login, so your shockers keep working, and it keeps trying the website on its own. If it doesn't know your ID yet, the status says Waiting for PiShock.
+* **Bugfix:** The cleanup of saved controls from 7.6.0 never ran, so old controls piled up with every new upload of an avatar. It runs now.
+* **Bugfix:** While PiShock couldn't be reached, live touch wrote two new log lines for every command. The log now says it once.
+* **Bugfix:** Opening the app before VRChat logged two errors. It doesn't anymore.
+* **Improvement:** Live touch no longer fills the log with a line for every PiShock command, so the lines that matter are easier to find.
+
 ## v7.6.5
 * **Heads up:** TikTok gift chains that stayed quiet before will run now, so check how strong they are before you go live. A gift chain with no gift name runs on every gift, as its card always said. If you only want one gift, type its name.
 * **Bugfix:** Once you'd edited a gift chain, it stopped running unless every diamond and level box was filled in, and it could stop your other gift chains too. An empty box now means no limit.
