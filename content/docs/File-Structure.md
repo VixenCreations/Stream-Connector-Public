@@ -9,6 +9,7 @@ single `saved/` folder next to the app, so it is easy to back up and easy to res
 Stream Connector/
 ├── Stream Connector.exe
 ├── uninstall.exe
+├── Open-Source Licenses.txt
 ├── Streamer Kit/             (Stream Connector only)
 └── saved/
 ```

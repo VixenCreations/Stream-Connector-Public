@@ -19,7 +19,7 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Avatar loading | Done | At startup, when you change avatars, and the avatar you're already wearing |
 | Chains | Done | Steps, the queue, and random chains. Steps can wait a set time after the chain starts |
 | Keyboard keys for chains | Built | One key for each chain, from any program. Not tried with a Stream Deck yet |
-| Live touch (SPS / OGB) and Custom OSC | Done | Devices join in as each one is hooked into the app |
+| Live touch and avatar parameters | Done | Every version of SPS, TPS and PCS, plus any contact or PhysBone of your avatar. Reacting to speed isn't tried in VRChat yet |
 | Live touch shapes | Done | |
 | Intiface Central | Done | In chains and live touch. Checked against a live Intiface Central |
 | PiShock | Done | In chains and live touch, and over USB, with a limit for the strongest shock. Used on live streams, and checked with a real hub over USB |
@@ -87,6 +87,14 @@ All of this is in the test app now. None of it has been tried in OBS, on a real 
 - Support lists every open-source library in the app, with its license.
 - There are a few easter eggs for anyone who tries to break the app on purpose. They only ever show a message.
 - In Haptics Nexus, a reminder could wait for a Joystick TV stream, which that app doesn't have, so it never ran. That box is gone.
+- A device could keep running after a quick touch, or when you held still with the Real drive. It now stops when it should.
+- Any contact or PhysBone of your avatar can drive your devices, like a boop, a headpat or a pulled leash. You pick them from a list of what your avatar has. [How to set it up](/docs/rust-app-guide#react-to-a-boop-or-a-pulled-leash)
+- Chains can react to how fast something moves, not only to how deep it is. It takes an avatar uploaded with VRCFury from November 2026 or newer.
+- Distances, speeds and other numbers from your avatar work as a trigger too. You say which value counts as 0% and which as 100%.
+- The touch zones of your avatar are buttons in the chain editor now, so there are no names to type.
+- Live touch works on avatars with Poiyomi's TPS without extra settings, and on ones with VRCFury's new names.
+- On older SPS avatars, a hand that only passed by could start a touch. It now has to be really close, every time.
+- There are more touch starter chains: leash, tail, ears, hair and ShockOSC zones.
 
 ### 2026-12-18
 

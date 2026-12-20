@@ -4,6 +4,17 @@ Full version history for Stream Connector. Newest releases first.
 
 The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrite).
 
+## v7.6.8
+* **Heads up:** Chains that follow an avatar parameter, like a boop or a headpat, can feel a lot stronger now. They did little or nothing before, so check their power.
+* **Bugfix:** After a quick touch, a device could keep running until the next touch. It now always stops when the touch ends.
+* **Bugfix:** Chains that follow an avatar parameter now really follow its value. An on/off contact gave no power at all, and a held value kept its last speed.
+* **Bugfix:** VRCFury changed how it names things on your avatar in November, so a saved trigger could stop working after your next upload. Old and new names both work now.
+* **Bugfix:** Live touch now works on avatars with Poiyomi's TPS without changing any settings.
+* **Bugfix:** On older SPS avatars, a hand that only passed by could start a touch. It now has to be really close, every time.
+* **Improvement:** The control list no longer fills up with helper values from your avatar's contacts. On some avatars they were more than half of it.
+* **Improvement:** Support has an Open-Source Licenses button, with the license of every library in the app.
+* **Improvement:** There are a few easter eggs for anyone who likes to poke at things. They only ever show a message.
+
 ## v7.6.7
 * **Bugfix:** If someone else at home plays VRChat too, like on a Quest or another PC, the app could mix up their VRChat with yours and stop following your avatar. It now only follows the VRChat on your own PC.
 * **Bugfix:** If VRChat crashed and you opened it again, the app could lose it a while later, when the old session timed out. It now stays with the new one.

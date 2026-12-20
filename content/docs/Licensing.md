@@ -105,7 +105,7 @@ copyright, or any title of the Digital Product to you.
 under their own licenses, and nothing in this Agreement takes away the rights those licenses give you.
 Where a library's license asks for it, like the LGPL does, you may change the Software for your own use and
 reverse-engineer it to debug those changes. Each app lists its libraries and their licenses under
-**Support** (the Python app does from the version after 7.6.7 on).
+**Support**.
 
 ### 6. Termination
 

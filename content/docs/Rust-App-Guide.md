@@ -101,7 +101,7 @@ The list also reads the avatar you're wearing and offers chains built for it:
 | Finishers | Tips 300+, one of your goals reached, or the time bank running out: a buzz, with the finish toggle in its last 6 seconds | A finish toggle: Rock-it Shaft's Shoot, Thicc Water's Shoot, or PCS's Force Orgasm |
 | Build-ups | Tips raise it a little, more, or all the way, then it relaxes | Rock-it Shaft's State |
 | Edge with drip | `!edge` in chat: a slow 20-second buzz with the drip on and no finish | A drip toggle |
-| Touch reactions | A tiny buzz when someone boops, pats, rubs your belly, pokes an ear or kisses you | Those touch contacts. They start unticked |
+| Touch reactions | A tiny buzz when someone boops, pats or kisses you, rubs your belly, pokes an ear, or pulls your leash, tail or hair | Those touch contacts. They start unticked |
 | Follow your lust | Your toys follow PCS's lust: gentle at first, full at the climax, then off | PCS |
 | Positions | Viewers type `!mouth`, `!pussy`, `!ass` and the rest to move your active SPS spot | RimoShop's Quick settings SPS. They start unticked |
 | Stream routines | Stream started: resets your avatar and says hello. Stream ending: fluids off, avatar reset, and a thank-you | Always offered. They start unticked |
@@ -123,8 +123,8 @@ Name the chain and pick its **Trigger**:
 | TikTok gift | Someone sends the gift you named, or any gift if you leave it empty. You can also set how many it takes, what one has to be worth, and whether only subscribers or moderators count |
 | TikTok subscriber | Someone new subscribes on TikTok |
 | TikTok diamond total | The gifts you've got since the app opened add up to your number. It runs once |
-| SPS touch | Someone touches your avatar in VRChat |
-| OSC parameter or toy sensor | A value from your avatar or world changes, or you squeeze, press or move a [toy that can feel it](#toy-sensors) |
+| SPS touch | Someone touches a [zone of your avatar](#sps-touch) in VRChat |
+| OSC parameter or toy sensor | A [contact, PhysBone or other value](#osc-parameter-or-toy-sensor) of your avatar changes, or you squeeze, press or move a [toy that can feel it](#toy-sensors) |
 | Random | You press it. It then plays its steps in a shuffled order with random waits, once or over and over |
 
 **Queue mode** waits for the chain before it to finish. **Priority** decides which waiting chain goes first: a lower number runs first. **Reset before** and **Reset after** put every OSC value back to its default around the chain.
@@ -143,6 +143,27 @@ Pick where it comes **From**, then the **Event**:
 - For a tip or a gift, set the smallest and largest amount, or name one tip menu item or gift. For a raid, set the smallest number of viewers.
 - **Wait per viewer**, **Wait for everyone** and **Uses per stream** hold it back when it gets busy. They work for tips, follows, subscriptions and raids too.
 - For a chat command, you also pick who can use it. You, the streamer, are never held back.
+
+#### SPS touch
+
+![Chain editor: SPS touch](/docs-images/rust/chain-editor-touch.png)
+
+Your devices react to touches on your avatar's SPS zones. Every version of SPS works, and so do Poiyomi's TPS and PCS.
+
+- **Mode:** Continuous follows the touch. Threshold runs the whole chain once for each touch.
+- **Watch contacts** is who and what counts. Hover over a name to see what it means. The ones ticked at first are right for most people: other people's hands and parts.
+- **Watch how fast it moves** reacts to speed instead of depth. It takes an avatar uploaded with VRCFury from November 2026 or newer.
+- **Zones on this avatar:** press one or more to only react to those. With none pressed, all of them count.
+- **Drive:** Real follows your thrusting and stops when you hold still. Depth follows how deep it is.
+
+#### OSC parameter or toy sensor
+
+![Chain editor: OSC parameter](/docs-images/rust/chain-editor-parameter.png)
+
+Your devices react to any contact, PhysBone or other value of your avatar, or to a [toy sensor](#toy-sensors). Click a **Parameter** box to pick one: what your avatar has comes first, each with a short label.
+
+- **Continuous** follows the value for as long as it lasts. **Threshold** runs the whole chain once when it gets to **Fire at**.
+- **Zero at** and **Full at** are the values that count as 0% and 100%. Leave them at 0 and 1 for a normal contact. For something in metres, like a distance, you can swap them, so closer means stronger.
 
 #### Keyboard key
 
@@ -574,6 +595,15 @@ Want something quicker? Press **Starter Chains** and add a ready-made set instea
 2. Enable a device section, tick your devices, and set **Live cap** to how strong a touch may get.
 3. Pick a **Shape** under Live touch. Steady follows the touch directly; [Live touch shapes](#live-touch-shapes) on Support explains the rest.
 4. Save. The devices now follow touches on your avatar while they happen.
+
+### React to a boop or a pulled leash
+
+1. Make a chain, set **Trigger** to **OSC parameter or toy sensor** and press **Add parameter**.
+2. Click the **Parameter** box and pick what you want, for example a nose contact or a leash that's grabbed.
+3. Leave the type on **Continuous** to run for as long as it lasts, or pick **Threshold** to run the chain once.
+4. Enable a device section, tick your devices and save.
+
+**Starter Chains** has ready-made ones for boops, headpats, leashes and more, if your avatar has them.
 
 ### Run chains from Joystick TV
 

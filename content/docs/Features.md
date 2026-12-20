@@ -114,6 +114,7 @@ Support for the DG-LAB Coyote V3, on both channels.
 VRChat reports where and how much an avatar is being touched through SPS / OGB contact parameters.
 Stream Connector turns that into live device output, in real time and scaled to the touch level.
 
+- Works with every version of SPS, with Poiyomi's TPS, and with PCS
 - Output ramps with the touch and stops when the touch ends
 - Drives all enabled outputs at once: Intiface, OSC parameters, PiShock, GiggleTech, DG-LAB, and the OwO vest
 - Continuous mode scales each output to the live touch level
@@ -146,7 +147,7 @@ guidance is shown right in the editor.
 
 ## Custom OSC trigger
 
-Beyond the built-in SPS / OGB contacts, a chain can listen to **any** incoming OSC parameter and use
+This is the one for boops, headpats and every other contact or PhysBone on your avatar. Beyond the built-in SPS / OGB contacts, a chain can listen to **any** incoming OSC parameter and use
 it as a live input - point it at your own avatar or world parameters and drive every enabled output
 from them.
 

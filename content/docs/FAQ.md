@@ -105,6 +105,16 @@ stops when the touch ends.
 
 ---
 
+## Which avatars work with live touch?
+
+Any avatar with SPS touch zones, old or new. That includes avatars set up with Wholesome's SPS Configurator, because it
+makes normal SPS zones. Poiyomi's TPS and PCS work too. Raliv's DPS doesn't send touches by itself, but VRCFury turns it into
+SPS when you upload the avatar.
+
+If nothing reacts, check in Unity that **Tools > VRCFury > Settings > Enable SPS Haptics** is ticked, then upload the avatar again.
+
+---
+
 ## Is it safe to run?
 
 Yes, and it's predictable:
