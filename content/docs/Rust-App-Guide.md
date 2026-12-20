@@ -2,7 +2,7 @@ A tour of every screen in the new Rust app, with pictures, then step-by-step tut
 
 > The Rust app is still in testing, so there's nothing to download yet. The [Rust Rewrite](/docs/rust-rewrite) page shows what's done. The pictures use sample data.
 >
-> Testing it already? A few things here come with your next build. The [progress log](/docs/rust-rewrite#2026-12-19) lists them.
+> Testing it already? Get the newest build first. The [progress log](/docs/rust-rewrite#2026-12-19) lists what's new in it.
 
 **Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Configuration](#configuration) · [Appearance](#appearance) · [Automations](#automations) · [Shock Controls](#shock-controls) · [OwO Controls](#owo-controls) · [Stream Toys](#stream-toys) · [Features](#features) · [Support](#support) · [Tutorials](#tutorials)
 
@@ -124,7 +124,7 @@ Name the chain and pick its **Trigger**:
 | TikTok subscriber | Someone new subscribes on TikTok |
 | TikTok diamond total | The gifts you've got since the app opened add up to your number. It runs once |
 | SPS touch | Someone touches your avatar in VRChat |
-| OSC parameter | A value from your avatar or world changes |
+| OSC parameter or toy sensor | A value from your avatar or world changes, or you squeeze, press or move a [toy that can feel it](#toy-sensors) |
 | Random | You press it. It then plays its steps in a shuffled order with random waits, once or over and over |
 
 **Queue mode** waits for the chain before it to finish. **Priority** decides which waiting chain goes first: a lower number runs first. **Reset before** and **Reset after** put every OSC value back to its default around the chain.
@@ -263,6 +263,17 @@ Your logins and your device settings.
 - **GiggleTech:** add each unit with its IP address. **Power** is a ceiling on the motor, and **Start** is the smallest value that gets it moving. **Test** runs the selected unit at 60% for one second.
 - **DG-LAB:** pair your Coyote V3 here.
 - **Lovense:** tick **Use Lovense over Bluetooth**, switch your toy on, press **Scan** and add it. A toy talks to one app at a time, so disconnect it in Intiface Central or the Lovense app first.
+
+### Toy sensors
+
+![Toy sensors](/docs-images/rust/toy-sensors.png)
+
+Some toys can feel things. Tick **Read toy sensors**, and a squeeze, a press or a movement can start a chain, drive your other devices, or move something on your avatar.
+
+- **Through Intiface Central:** toys with a pressure or button sensor, like the kGoal Boost.
+- **Over Bluetooth:** Lovense Max and Nora feel when you move them. While the toy's own motor runs, its movement counts as zero, so it can't set itself off.
+- The bar shows what the toy feels right now. **Copy Address** is for using it in a chain: [here's how](#start-a-chain-by-squeezing-a-toy).
+- **Avatar parameter** sends the sensor to your avatar too, from 0 to 1. Type the parameter's name, or leave it empty.
 
 ### Serial devices
 
@@ -505,6 +516,8 @@ Help, news and updates.
 
 **Support Docs**, **Changelog** and **Join Discord** open in your browser. **Setup Assistant** opens the assistant again. **Check for Updates** looks for a newer version; the app also checks once a day when it starts. It never downloads or installs anything itself: an update opens its download page. **Save Log File** writes the last two days of the log to a text file, without your logins, keys or email, so you can send it to us when something goes wrong.
 
+**Open-source software**, at the bottom, lists every library the app is built with, and its license.
+
 ### PiShock troubleshooting
 
 Quick fixes for the PiShock problems people hit most:
@@ -631,6 +644,16 @@ If OBS already uses your webcam, the app may say the camera is busy. Start OBS V
 2. On **Stream Toys**, open **Connections** and check that TikTok says **Connected**.
 3. Make a chain and set **Trigger** to **TikTok gift**. Type the gift's name, or leave it empty for any gift.
 4. Save, then press **Send a Test Gift** on Connections to try it.
+
+### Start a chain by squeezing a toy
+
+1. Connect your toy through Intiface Central. For a Lovense Max or Nora, add it under **Lovense** on **Configuration** instead.
+2. Under **Toy sensors**, tick **Read toy sensors**. Squeeze or move the toy and watch its bar, then press **Copy Address**.
+3. Make a chain, set **Trigger** to **OSC parameter or toy sensor**, press **Add parameter** and paste the address.
+4. Set the type to **Threshold**, and **Fire at** to how hard it takes, for example 0.6.
+5. Enable a device section, tick your devices and save. The chain runs once for each squeeze, so let go before the next one.
+
+Want your devices to follow the squeeze instead? Set the type to **Continuous**. **Live cap** in each device section is the most it can reach.
 
 ### Add a serial device
 

@@ -1,4 +1,4 @@
-**Last Updated:** 12-18-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
+**Last Updated:** 12-19-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
 
 This page says what support you can expect for the paid Rust app, in both editions, **Stream Connector**
 and **VixForge Haptics Nexus**. For plans see [Pricing](/docs/pricing), and for the license itself see
@@ -33,7 +33,7 @@ It helps to include:
 | --- | --- |
 | **Pro and Lifetime**, something critical | Within 2 days |
 | **Pro and Lifetime**, anything else | Within 5 days |
-| **Free Tier and the Python app** | No set time. Ask on Discord, where other users can help too |
+| **Free Tier, the trial and the Python app** | No set time. Ask on Discord, where other users can help too |
 
 **Critical** means the app won't start, your key doesn't work, or a device doesn't stop when it should.
 If a device won't stop, don't wait for a reply: switch it off or unplug it first.
@@ -62,7 +62,7 @@ The app runs on your PC and doesn't need a server of ours, so there's no uptime 
 are online: the license check, which runs through Gumroad, and the update check on this website.
 
 If either one is down, the app keeps working. Your plan stays active for up to 90 days after the last
-successful license check.
+successful license check, and a trial for up to 3 days.
 
 ---
 

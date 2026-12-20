@@ -48,8 +48,8 @@ The Python app is free and is not part of this table.
 
 ### Free Tier
 
-- **Purpose:** try the Rust app on your own hardware before you decide. No key and no sign-up: it's what
-  the app runs on until you enter a key.
+- **Purpose:** try the Rust app on your own hardware before you decide. It needs no key: it's what
+  the app runs on until you enter one.
 - **Includes:**
   - one device, on one platform, with live VRChat touch and the per-device modes, motor selection and
     rate limits that go with it
@@ -59,9 +59,20 @@ The Python app is free and is not part of this table.
   - 1 picture of your own for the overlays
   - 2 chatbox messages, 1 reminder and 1 saved outfit
   - in Stream Connector, 1 goal, 1 Joystick TV timer and 3 prints per stream
-- **Excludes:** running more than one device or platform at once, custom OSC triggers, extra copies of an
-  overlay, tip for time, face automation, and running chains from Streamer.bot or the local API.
+- **Excludes:** running more than one device or platform at once, custom OSC triggers, using a toy's
+  sensor in a chain or on your avatar, extra copies of an overlay, tip for time, face automation, and running chains from Streamer.bot or the local API.
 - **Support:** our Discord community, with no set reply time.
+
+### Full Trial - free for 7 days
+
+- **Purpose:** try every feature before you pay anything.
+- **How it works:** the free download on Gumroad comes with a key. Enter it in the app and everything is
+  unlocked for 7 days, counted from when you got the key. After that the app goes back to the Free Tier,
+  and everything you made stays saved.
+- **Good to know:** there's nothing to cancel, and it's one trial per person for each edition. The app checks
+  the key with Gumroad once a day. After 3 days without internet it waits on the Free Tier until it gets
+  through again.
+- **Support:** the same as the Free Tier.
 
 ### Pro Monthly - $9.99 / month per edition
 
@@ -97,7 +108,7 @@ The Python app is free and is not part of this table.
   instantly, purchases are non-refundable once delivered, and cancelling a subscription stops future
   charges but does not refund payments already made. Full terms are on the store listing and in the
   [Licensing](/docs/licensing) EULA. License transfers, where offered, are handled via sales contact.
-- **Trial status.** A trial version is planned and will be announced when implemented.
+- **Trial.** The 7 days start when you get the key, so get it when you have time to try things.
 
 ---
 
@@ -115,9 +126,8 @@ Perpetual use of the purchased major version, minor updates and security patches
 specified in the Lifetime terms. Support is the same as Pro.
 
 **Is there a trial?**
-The Rust app's Free Tier is the way to try it: one device on one platform, for as long as you like, with no time
-limit. A separate time-limited trial of the full feature set is planned and will be announced when it
-is available.
+Yes, once the Rust app is on sale. The free download comes with a key that unlocks every feature for 7 days.
+After that you keep the Free Tier: one device on one platform, for as long as you like.
 
 **When can I buy the Rust app?**
 Not yet. Its store listings and activation are still being finalized, and availability will be

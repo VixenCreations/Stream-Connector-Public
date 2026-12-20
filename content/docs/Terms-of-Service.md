@@ -29,7 +29,7 @@ using it is lawful where you are.
 Your right to use the Software is granted under the [Licensing](/docs/licensing) page - a single-user
 End User License Agreement that governs both editions, Stream Connector and VixForge Haptics Nexus, in
 the free Python app and the paid Rust app. The Python app is free and fully unlocked; the Rust app has
-a feature-limited free tier and paid tiers (see [Pricing](/docs/pricing)). These Terms apply in
+a feature-limited free tier, a 7-day trial and paid tiers (see [Pricing](/docs/pricing)). These Terms apply in
 addition to that license.
 
 ## 4. Acceptable Use

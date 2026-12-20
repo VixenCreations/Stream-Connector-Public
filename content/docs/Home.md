@@ -53,8 +53,8 @@ Stream Connector ships in two editions built from the same code:
 
 Both editions share the same chains, device support, and live touch; the Haptics Nexus simply
 leaves out the streaming parts. In the Python app, both editions are free and fully unlocked. The
-upcoming Rust app has a free tier plus paid Pro and Lifetime tiers for each edition, licensed and
-billed separately - see the [Pricing](/docs/pricing) page.
+upcoming Rust app has a free tier, a 7-day trial of everything, and paid Pro and Lifetime tiers for each
+edition, licensed and billed separately - see the [Pricing](/docs/pricing) page.
 
 ---
 

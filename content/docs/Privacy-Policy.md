@@ -31,7 +31,7 @@ The Software stores the following **only on your machine**, never transmitted to
 
 - Your chains, patterns, triggers, OSC controls, and application settings.
 - Saved device references (for example PiShock, Intiface, GiggleTech, and DG-LAB devices) and, for a
-  paid license, your license key and purchase email - kept in a **local database on your machine**
+  paid license or a trial, your license key and purchase email - kept in a **local database on your machine**
   (`saved/app.db`). It is a plain, unencrypted SQLite file, and no hardware identifier is collected.
 - Local logs (capped in size) to help you review what the app did. These stay on your device. The
   Rust app can save them to a text file, without your logins, keys or email, and you decide whether to
@@ -45,6 +45,10 @@ anywhere. The file isn't encrypted, so keep one with your logins to yourself.
 
 **Keyboard keys (Rust app only).** You can give a chain a key. The Software asks Windows for the keys you picked
 and nothing else, so it doesn't see or record what you type.
+
+**Toy sensors (Rust app only, optional).** Some toys can feel a squeeze, a press or a movement. The Software reads
+them only after you switch that on, and uses the readings on your PC. It sends them nowhere, except to your own
+VRChat if you pick an avatar parameter for one. The log on your PC can hold a few of them.
 
 **Your webcam (Rust app only, optional).** Live reaction can show your webcam on an overlay when a chain you
 picked goes off. It's off every time the app starts. The picture goes to the overlay on your own PC. The
@@ -63,10 +67,10 @@ The Software makes network connections only for features you use, plus a daily u
   Software never downloads or installs anything else on its own. The website is hosted on GitHub
   Pages, so GitHub handles that request under the
   [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-- **License verification (paid Rust app only).** When you activate a paid license for the Rust app
+- **License verification (paid Rust app only).** When you activate a paid license or a trial for the Rust app
   (either edition), the Software contacts the **Gumroad** license API to validate your key at
   activation and about once a day afterward. It sends **only your license key and the product's ID**
-  for that check. Your purchase email is compared on your own computer and is never sent. This is the paid tiers' single licensing call; it is not telemetry or analytics.
+  for that check. Your purchase email is compared on your own computer and is never sent. This is the Software's single licensing call; it is not telemetry or analytics.
   Gumroad's handling of that request is governed by
   [Gumroad's Privacy Policy](https://gumroad.com/privacy). The free Python app and the Rust app's Free
   Tier make no licensing calls, and the Rust app makes none at all while it is in testing.

@@ -1,4 +1,4 @@
-**Last Updated:** 12-18-2026 &nbsp;•&nbsp; **Licensor:** VixForge Interactive
+**Last Updated:** 12-19-2026 &nbsp;•&nbsp; **Licensor:** VixForge Interactive
 
 This page covers **licensing** for the two editions of the software and the End User License
 Agreement (EULA) that governs them. For pricing and tiers see the [Pricing](/docs/pricing) page; for
@@ -18,8 +18,9 @@ toolkit) and **VixForge Haptics Nexus** (the haptics-focused edition) - and come
 
 - **The Python app** (the current one) is **free of charge and fully unlocked** in both editions. It
   needs no purchase, no license key, and no activation.
-- **The Rust app** (upcoming) is the paid one. Each edition has a feature-limited **Free Tier** plus
-  paid **Pro** and **Lifetime** tiers (see [Pricing](/docs/pricing)). A paid license needs a one-time
+- **The Rust app** (upcoming) is the paid one. Each edition has a feature-limited **Free Tier**, a
+  **7-day trial** of the full feature set, and paid **Pro** and **Lifetime** tiers (see
+  [Pricing](/docs/pricing)). The trial and the paid tiers need a one-time
   activation (a purchase email + license key), after which the app runs locally like everything else.
   The two editions are **licensed and billed separately**; a license for one does not cover the other.
 
@@ -58,7 +59,9 @@ reserved by Licensor.
 - After a successful online activation, the Software re-checks your license about once a day. If it
   cannot reach our store, your paid features keep working for up to **90 days** after the last
   successful check. It will re-verify when a connection is available.
-- When a subscription ends, the Software keeps running with the Free Tier features.
+- A **trial key** unlocks the full feature set for **7 days from the moment you get the key**, once per
+  person and edition. It works without a connection for up to 3 days after the last successful check.
+- When a subscription or a trial ends, the Software keeps running with the Free Tier features.
 - A license that is **refunded, charged back, disputed, or otherwise invalidated** will be
   deactivated, and the Software will return to the Free Tier on the next verification.
 
@@ -73,7 +76,8 @@ The Digital Product is licensed to **one individual user**. You expressly agree 
 - Allow multiple users to access or use the Digital Product via a shared installation or account
   unless a multi-user license is explicitly purchased from Licensor.
 - **Reverse-engineer, decompile, disassemble,** or otherwise attempt to derive the source code of the
-  Software, except to the limited extent this right cannot be waived under applicable law.
+  Software, except to the limited extent this right cannot be waived under applicable law, or where an
+  open-source license gives you that right (see section 5).
 - **Circumvent, disable, crack, patch, or tamper with** the license activation, the local license
   store, or any other technical protection measure.
 
@@ -96,6 +100,12 @@ You acknowledge that the Digital Product - including but not limited to its desi
 documentation, text, and structure - is the exclusive intellectual property of Licensor. This
 Agreement grants you a license to *use* the Digital Product; it does not transfer ownership,
 copyright, or any title of the Digital Product to you.
+
+**Open-source parts.** The Software includes open-source libraries. They belong to their authors and come
+under their own licenses, and nothing in this Agreement takes away the rights those licenses give you.
+Where a library's license asks for it, like the LGPL does, you may change the Software for your own use and
+reverse-engineer it to debug those changes. Each app lists its libraries and their licenses under
+**Support** (the Python app does from the version after 7.6.7 on).
 
 ### 6. Termination
 

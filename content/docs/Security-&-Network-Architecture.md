@@ -95,12 +95,13 @@ Streamer.bot have their own switches there too.
 
 A few things stay on your PC and use no connection at all: backups, the sounds and pictures you add, and the
 keyboard keys for your chains. For the keys, the app asks Windows for the ones you picked, so it never sees
-what you type.
+what you type. A toy's sensor only leaves the app if you pick an avatar parameter for it, and then it goes to
+VRChat on your PC.
 
 ### License check
 
 The free Python app makes no license calls, in either edition. The Rust app makes none while it's in
-testing. Once it's released, it checks your license with Gumroad when you activate it, then about once a
+testing. Once it's released, it checks your license or trial key with Gumroad when you activate it, then about once a
 day. It sends the license key and the product's ID, nothing else. Without a key it runs on the Free Tier
 and makes no license calls.
 

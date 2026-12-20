@@ -53,6 +53,13 @@ action.
 
 ---
 
+## Can I squeeze a toy to start a chain?
+
+In the [Rust app](/docs/rust-app-guide#toy-sensors), yes, if your toy has a pressure or button sensor, or is a Lovense Max
+or Nora. It can drive your other devices and move something on your avatar too. The Python app doesn't read sensors.
+
+---
+
 ## Does Stream Connector run in the cloud?
 
 No. Everything runs on your PC, and nothing listens on the public internet. The app only goes

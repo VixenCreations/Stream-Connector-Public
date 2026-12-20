@@ -28,6 +28,7 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | GiggleTech | Done | In chains and live touch |
 | DG-LAB Coyote V3 | Built | Bluetooth and the DG-LAB relay, in chains and live touch. Checked against stand-ins, not a real Coyote yet |
 | Lovense | Built | Over your PC's Bluetooth or the Lovense USB dongle, in chains and live touch. Used on live streams over Bluetooth, and tested with a real Hush on the dongle |
+| Toy sensors | Built | Squeeze, press or move a toy to start a chain or move something on your avatar. Checked against stand-ins, not a real toy yet |
 | Serial devices | Built | Your own USB builds, TCode strokers and OpenShock hubs, in chains and live touch. Not tried with real ones yet |
 | Discord presence | Done | |
 | Chatbox | Built | Messages that take turns, and messages from chains. Testers are trying it in VRChat |
@@ -36,9 +37,9 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Stream overlays | Built | 19 overlays for OBS, with your own words, pictures, sounds and chat commands. Testers are trying them now |
 | Live reaction | Built | Your webcam on stream when a chain goes off. Tried with a real webcam, not in OBS yet |
 | Printing | Built | Notes from chains, on normal and receipt printers. Not tried with a real printer yet |
-| License | Built, off for now | A Free tier, and Pro and Lifetime keys for each app. It turns on at release |
+| License | Built, off for now | A Free tier, a 7-day trial of everything, and Pro and Lifetime keys for each app. It turns on at release |
 | Update check | Built | On the Support screen. It shows new builds once the new app is released |
-| Automations | Built | AFK helper, face automation, reminders, outfit presets and a panic hotkey. Not tried in VRChat yet |
+| Automations | Built | AFK helper, face automation, reminders, outfit presets and a panic hotkey. A tester has used the hotkey. The rest isn't tried in VRChat yet |
 | TikTok, through TikFinity | Built | Gifts, subscribers, diamond totals, follows and chat commands. Not tried on a real LIVE yet |
 | Streamer.bot and local API | Built | The same events and addresses as the Python app. Follows, subs, raids and cheers can also run any chain you pick. Checked against stand-ins, not the real Streamer.bot yet |
 | Backup and restore | Built | One file with your chains, settings, overlays, sounds and pictures. Not tried by testers yet |
@@ -53,9 +54,9 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | OwO Controls | Test screen | For trying the vest and your sensation files |
 | Stream Toys | Built | The overlays with their words, pictures, sounds and chat commands, goals and tip for time, Joystick TV with its timers, the printer, and Connections for TikTok, Streamer.bot and the local API |
 | Features | Built | A switch for each part of the app, and quick picks like No VRChat |
-| Configuration | Done | Your logins, Intiface toys, GiggleTech units, DG-LAB pairing, Lovense toys, serial devices, backups, addresses and ports, colors, and the Discord presence switch |
+| Configuration | Done | Your logins, Intiface toys, GiggleTech units, DG-LAB pairing, Lovense toys, toy sensors, serial devices, backups, addresses and ports, colors, and the Discord presence switch |
 | Shock Controls | Done | PiShock and OpenShock: Emergency Stop, the strongest shock limit, claiming shared devices, refreshing devices, a Test button for each device, and the USB hub card |
-| Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, Save Log File, PiShock troubleshooting, and What does what with the live touch shapes and the VRChat OSC list |
+| Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, Save Log File, PiShock troubleshooting, What does what with the live touch shapes and the VRChat OSC list, and the licenses of the open-source parts |
 | Automations | Built | AFK helper, face automation, reminders, outfit presets and the panic hotkey |
 | Chatbox | Built | Your messages, how long each one stays up, in turn or at random, and Send Now |
 
@@ -63,7 +64,7 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 
 ### 2026-12-19
 
-All of this comes with the next tester build.
+All of this is in the test app now. None of it has been tried in OBS, on a real stream, with a real Stream Deck or with a real toy sensor yet.
 
 - You can make the overlays your own. Change every text, the fonts and the colors, use your own pictures and GIFs, and make up to five copies of one overlay. You copy a link once, and later changes show up in OBS by themselves. Copied a link before this? Copy it one more time.
 - Alerts can look different for each kind, with their own words, picture, color and time on screen. Raids have an alert and a sound now, through Streamer.bot.
@@ -81,7 +82,11 @@ All of this comes with the next tester build.
 - A security checkup: the libraries the app is built on are all up to date, and none has a known security problem.
 - If someone else at home plays VRChat too, like on a Quest or another PC, the app no longer mixes up their VRChat with yours.
 - Your PiShock key and OpenShock token only ever go to their own sites, even if a site sends the app somewhere else.
-- None of this has been tried in OBS, on a real stream or with a real Stream Deck yet.
+- Toys that can feel things can start your chains. Squeeze, press or move one, and it can drive your other devices or move something on your avatar too. It works with pressure and button sensors through Intiface Central, and with Lovense Max and Nora over Bluetooth. [How to set it up](/docs/rust-app-guide#start-a-chain-by-squeezing-a-toy)
+- The 7-day trial is ready for release day. Every feature is unlocked, and after that the app goes back to the Free tier with everything you made still saved.
+- Support lists every open-source library in the app, with its license.
+- There are a few easter eggs for anyone who tries to break the app on purpose. They only ever show a message.
+- In Haptics Nexus, a reminder could wait for a Joystick TV stream, which that app doesn't have, so it never ran. That box is gone.
 
 ### 2026-12-18
 
