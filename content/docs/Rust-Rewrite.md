@@ -1,6 +1,6 @@
 Stream Connector and VixForge Haptics Nexus are being rebuilt in Rust, with a new window. The aim is the same features and the same saved data on a faster, steadier base. This page shows where it's at.
 
-> There's nothing to download yet: testers are trying it first. The current app keeps getting updates until the new one can do everything it does.
+> The first release, version 1.0.0, is planned for January 2, 2027. It isn't out yet, so there's nothing to download: testers are trying it first. The current app stays free and keeps getting fixes.
 
 The [Rust App Guide](/docs/rust-app-guide) has a picture of every screen and step-by-step tutorials.
 
@@ -37,13 +37,18 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Stream overlays | Built | 19 overlays for OBS, with your own words, pictures, sounds and chat commands. Testers are trying them now |
 | Live reaction | Built | Your webcam on stream when a chain goes off. Tried with a real webcam, not in OBS yet |
 | Printing | Built | Notes from chains, on normal and receipt printers. Not tried with a real printer yet |
-| License | Built, off for now | A Free tier, a 7-day trial of everything, and Pro and Lifetime keys for each app. It turns on at release |
+| License | Built, off for now | A Free tier, a 7-day trial of everything, and Pro and Lifetime keys for each app. It turns on in 1.0.0 |
 | Update check | Built | On the Support screen. It shows new builds once the new app is released |
 | Automations | Built | AFK helper, face automation, reminders, outfit presets and a panic hotkey. A tester has used the hotkey. The rest isn't tried in VRChat yet |
 | TikTok, through TikFinity | Built | Gifts, subscribers, diamond totals, follows and chat commands. Not tried on a real LIVE yet |
 | Streamer.bot and local API | Built | The same events and addresses as the Python app. Follows, subs, raids and cheers can also run any chain you pick. Checked against stand-ins, not the real Streamer.bot yet |
 | Backup and restore | Built | One file with your chains, settings, overlays, sounds and pictures. Not tried by testers yet |
-| Features | Built | Switch off what you don't use, and the app hides it and skips it |
+| Features | Built | Switch off what you don't use, and the app hides it and skips it. On a new install, everything that uses a network starts off |
+| VRChat account | Built, coming next | Sign in on VRChat's own page for your world in the chatbox and on stream, boops and world invites. Not tried in VRChat yet |
+| Extras in chains | Built, coming next | Dolly shots, eyes, faces, poses, media keys, boops and world invites. Not tried in VRChat yet |
+| Hand gestures and the safeword | Built, coming next | A gesture can start a chain or stop everything. Not tried in VRChat yet |
+| VR body tracking and sleep mode | Built, coming next | Virtual tracker poses, couple poses, sleep mode and saved camera paths. Not tried in VRChat yet |
+| Heart rate | Built, coming next | A Bluetooth band or Pulsoid, with a stop line for your devices. Not tried with a real band yet |
 
 ### Screens
 
@@ -52,15 +57,40 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | OSC Controls | Done | Your avatar's parameters, sending, the filter manager and Save Layout |
 | Chain Controls | Done | Running chains, a Now running board of what's running and what's waiting, starter chains (with sets for your avatar), the on/off switch, delete, groups, import, export, Clear Queue, and the chain editor with every device's settings and pattern tables |
 | OwO Controls | Test screen | For trying the vest and your sensation files |
-| Stream Toys | Built | The overlays with their words, pictures, sounds and chat commands, goals and tip for time, Joystick TV with its timers, the printer, and Connections for TikTok, Streamer.bot and the local API |
-| Features | Built | A switch for each part of the app, and quick picks like No VRChat |
-| Configuration | Done | Your logins, Intiface toys, GiggleTech units, DG-LAB pairing, Lovense toys, toy sensors, serial devices, backups, addresses and ports, colors, and the Discord presence switch |
+| Stream Toys | Built | The overlays with their words, pictures, sounds and chat commands, goals and tip for time, Joystick TV with its timers, and the printer. Stream Connector only |
+| Features | Built | A switch for each part of the app, with a Network tag on the ones that connect to something, and quick picks like No VRChat |
+| Configuration | Done | Your logins, Intiface toys, GiggleTech units, DG-LAB pairing, Lovense toys, toy sensors, serial devices, backups, addresses and ports, colors, and the Discord presence switch. Coming next: heart rate, and a Connections tab with your VRChat account, TikTok, Streamer.bot, the local API and Joystick TV |
+| Command Log Center | Built, coming next | Every log in one place, each with its own debug switch |
 | Shock Controls | Done | PiShock and OpenShock: Emergency Stop, the strongest shock limit, claiming shared devices, refreshing devices, a Test button for each device, and the USB hub card |
-| Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, Save Log File, PiShock troubleshooting, What does what with the live touch shapes and the VRChat OSC list, and the licenses of the open-source parts |
-| Automations | Built | AFK helper, face automation, reminders, outfit presets and the panic hotkey |
+| Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, Save Log File, PiShock troubleshooting, What does what with the live touch shapes and the VRChat OSC list, and the licenses of the open-source parts. Coming next: quick fixes for when VRChat doesn't do what you expect |
+| Automations | Built | AFK helper, face automation, reminders, outfit presets and the panic hotkey. Coming next: the gesture safeword, VR body and sleep mode, Send to your avatar, and camera paths |
 | Chatbox | Built | Your messages, how long each one stays up, in turn or at random, and Send Now |
 
 ## Progress log
+
+### 2026-12-24
+
+A big VRChat update. It's built and comes in the next test app. None of it has been tried in VRChat, with a real heart-rate band or on a real stream yet.
+
+- Every switch on Features that connects to something has a Network tag, and on a new install they all start off, so the app connects to nothing you didn't pick. If you had the app before, your switches stay as they were.
+- Sign in with your VRChat account on VRChat's own page, so your password never goes into the app. The sign-in stays on your PC, locked to your Windows account, and never goes into a backup. [How to set it up](/docs/rust-app-guide#vrchat-account)
+- With the account signed in, the chatbox can show your world, who made it, the kind of instance and how many people are in VRChat: `{world}`, `{world_author}`, `{instance}` and `{vrchat_online}`.
+- A new VRChat event trigger runs a chain when you join a world or a friend boops you.
+- The Now visiting overlay shows the world you're in on stream, with its picture. Stream Connector only.
+- A new Extras section in the chain editor: dolly shots for your VRChat camera (with a Shot of the day and of the week), saved camera paths, your eyes (even looking at your camera), reaction faces, poses with virtual trackers (couple poses too), media keys, boops for friends, and invites to a random world or the world of the day or week. [What each row does](/docs/rust-app-guide#extras)
+- Viewers can ask for a dolly shot with a chat command, like `!shot`. [How to set it up](/docs/rust-app-guide#let-viewers-ask-for-a-camera-shot)
+- A Hand gesture trigger runs a chain when you hold a gesture, and the gesture safeword stops everything, hands-free in VR.
+- Quick picks for the OSC trigger: sit, get up, leave the ground, fall, lie down, spin, go AFK, mute, and your voice driving your toys.
+- VR body tracking reads your headset from VRChat, for the poses, eye contact and sleep mode. Sleep mode notices when you fall asleep, holds a pose and can run a chain when you fall asleep and when you wake.
+- Heart rate from a Bluetooth band or Pulsoid: in the chatbox with `{heart}`, on your avatar, as a chain trigger, and with a stop line that stops every device when it gets too high. [How to set it up](/docs/rust-app-guide#heart-rate)
+- Send to your avatar puts the time, your CPU and RAM, and your heart rate on avatar watches and displays.
+- A VRChat extras set of starter chains.
+- Configuration has two tabs now. Connections holds your VRChat account, TikTok, Streamer.bot, the local API, the Joystick TV connection, Going live, and addresses and ports. Stream Toys has no Connections tab anymore.
+- The new Command Log Center shows every log in one place, each with its own debug switch.
+- Support has quick fixes for when VRChat doesn't do what you expect, like touches that do nothing or a friend who can't see your avatar's toggles.
+- Avatar names now come from VRChat too, so an avatar with no name in its file shows its real one, and so does `{avatar}`.
+- VixForge Haptics Nexus no longer shows any stream tools: no Stream Toys, overlays or local API.
+- The app is version 1.0.0 now, ready for its first release, planned for January 2, 2027. It isn't out yet.
 
 ### 2026-12-19
 

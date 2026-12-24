@@ -60,10 +60,35 @@ or Nora. It can drive your other devices and move something on your avatar too. 
 
 ---
 
+## My toy won't connect. What do I check?
+
+The Python app reaches your toys through Intiface Central:
+
+- Open Intiface Central, press **Start Server** and connect your toy there first.
+- Check that the **Intiface** switch is on under **Configuration > Network**. On a new install it starts off.
+- The app connects to Intiface Central when a chain or the chain editor needs it. **Rescan** in a chain's Intiface
+  section picks up toys you switched on later.
+- Intiface Central takes one app at a time, so don't run the Python app and the Rust app together.
+- A toy talks to one app at a time too, so disconnect it in the Lovense app on your phone or PC.
+
+For the Rust app, see [Toys not connecting](/docs/rust-app-guide#toys-not-connecting-lovense-intiface-and-bluetooth).
+It covers Lovense over Bluetooth, the Lovense USB dongle, and what to do when your PC's Bluetooth stops working.
+
+---
+
+## Can it show my VRChat world or read my heart rate?
+
+In the [Rust app](/docs/rust-app-guide#vrchat-account), yes. Sign in with your VRChat account on VRChat's own page,
+and your world can show in the chatbox and on stream. A Bluetooth heart-rate band or Pulsoid adds your
+[heart rate](/docs/rust-app-guide#heart-rate). VRChat doesn't make or support Stream Connector.
+
+---
+
 ## Does Stream Connector run in the cloud?
 
 No. Everything runs on your PC, and nothing listens on the public internet. The app only goes
 online for the services you set up (like PiShock), plus a small check once a day for a new version.
+On a new install every connection starts off, even that check, until you switch it on.
 
 ---
 

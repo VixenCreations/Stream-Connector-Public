@@ -43,7 +43,10 @@ Your Gumroad download also shows a key. The app doesn't need it. It's for the ro
 ## Initial configuration
 
 1. Click **Configuration** in the sidebar.
-2. Set only the integrations you intend to use.
+2. Press **Network** and switch on the connections you use, like VRChat and OSC or PiShock. On a new install
+   they all start off, so the app connects to nothing you didn't pick. VRChat and OSC, TikTok, Streamer.bot
+   and the local API start working the next time you open the app.
+3. Set only the integrations you intend to use.
 
 Optional settings include:
 
@@ -52,7 +55,7 @@ Optional settings include:
 - GiggleTech units (name, IP, and port)
 - DG-LAB pairing
 
-VRChat needs no setup here. Turn on OSC in VRChat (Action Menu > Options > OSC > Enabled), and the app finds it.
+VRChat needs nothing else here. Switch on **VRChat and OSC** under **Network**, turn on OSC in VRChat (Action Menu > Options > OSC > Enabled), and the app finds it.
 
 Any integration you do not use can be left blank without affecting the others.
 

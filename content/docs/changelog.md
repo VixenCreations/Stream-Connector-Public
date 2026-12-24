@@ -2,7 +2,13 @@ Full version history for Stream Connector. Newest releases first.
 
 > Offline-safe, no telemetry, no cloud. The app's Changelog button opens this page.
 
-The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrite).
+The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrite). Its first release, 1.0.0, is planned for January 2, 2027, and isn't out yet.
+
+## v7.7.0
+* **Heads up:** A new install now connects to nothing until you say so. Open **Configuration > Network** and switch on what you use, like VRChat and OSC or PiShock. If you already have the app, everything stays on.
+* **Feature:** Configuration has a Network window, with a switch for each connection the app makes: VRChat and OSC, PiShock, Intiface, the OwO vest, DG-LAB, TikTok, Streamer.bot, the local API, your Discord status and the update check. VRChat and OSC, TikTok, Streamer.bot and the local API change the next time you open the app.
+* **Bugfix:** When a shocker was no longer shared with you on PiShock, every chain that still had it filled the log with errors, many times a minute. The app now skips it and tells you once which one it is. The chain editor shows it as "not on your PiShock account now", so you can untick it.
+* **Improvement:** The app now connects to the OwO vest, Intiface Central and TikFinity only once one of your chains uses them. Before, it looked for an OwO vest on your network twice a second, even if you didn't have one.
 
 ## v7.6.8
 * **Heads up:** Chains that follow an avatar parameter, like a boop or a headpat, can feel a lot stronger now. They did little or nothing before, so check their power.

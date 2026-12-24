@@ -1,4 +1,4 @@
-**Last Updated:** 12-19-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
+**Last Updated:** 12-24-2026 &nbsp;•&nbsp; **Provider:** VixForge Interactive
 
 This Privacy Policy explains how the **Stream Connector** and **VixForge Haptics Nexus** software
 (the "Software"), provided by **VixForge Interactive** ("we", "us", or "our"), handles information.
@@ -55,13 +55,30 @@ picked goes off. It's off every time the app starts. The picture goes to the ove
 Software doesn't record it, doesn't use your microphone, and doesn't send it to us or anyone else. Your
 streaming program decides what your viewers see.
 
+**Your VRChat sign-in (Rust app only, optional).** You can sign in to VRChat in the Software. You approve it on
+VRChat's own page, so the Software never sees your password. VRChat then gives the Software a sign-in session,
+which it keeps on your PC, sealed so that only your Windows account can open it. It never goes into a backup,
+and **Sign Out** deletes it. With it, the Software gets the world you're in and its picture, your online
+friends when you ask for them, and how many people are in VRChat, and it sends the boops and invites you set
+up. All of this goes between your PC and VRChat only.
+
+**Heart rate (Rust app only, optional).** If you connect a Bluetooth heart-rate band or Pulsoid, the Software
+reads your heart rate and uses it on your PC: in your chatbox, on your avatar, in your chains and for the stop
+line. It reaches VRChat only where you put it there. A Pulsoid token you paste is kept on your PC, goes only to
+Pulsoid, and is in a backup only if you tick the box for your logins. The log on your PC can hold some readings.
+
+**VR body tracking (Rust app only, optional).** If you switch it on, VRChat sends the Software your headset's
+position on your PC, for poses, eye contact and sleep mode. The Software uses it on your PC and sends only its
+virtual trackers back to your VRChat.
+
 You can delete this data at any time by removing the app's saved files or uninstalling the Software.
 
 ## 4. Limited outbound connections
 
-The Software makes network connections only for features you use, plus a daily update check:
+The Software makes network connections only for features you use, plus a daily update check that you can
+switch off. Each connection has its own switch, and on a new install every one of them starts off:
 
-- **Update check.** Once a day, and whenever you ask it to check, the Software downloads a small
+- **Update check.** Once a day if its switch is on, and whenever you ask it to check, the Software downloads a small
   `version.json` file from the Stream Connector website to see whether a new version is out. The
   request carries no personal data, license details, or information about your setup, and the
   Software never downloads or installs anything else on its own. The website is hosted on GitHub
@@ -72,12 +89,13 @@ The Software makes network connections only for features you use, plus a daily u
   activation and about once a day afterward. It sends **only your license key and the product's ID**
   for that check. Your purchase email is compared on your own computer and is never sent. This is the Software's single licensing call; it is not telemetry or analytics.
   Gumroad's handling of that request is governed by
-  [Gumroad's Privacy Policy](https://gumroad.com/privacy). The free Python app and the Rust app's Free
-  Tier make no licensing calls, and the Rust app makes none at all while it is in testing.
+  [Gumroad's Privacy Policy](https://gumroad.com/privacy). The free Python app, the Rust app's Free
+  Tier and its tester builds make no licensing calls.
 - **Services and devices you configure.** When you enable them, the Software connects locally or over
-  the network to VRChat (OSC / OSCQuery), Intiface Central, PiShock, OpenShock, Joystick TV, the OwO app, GiggleTech units, the
+  the network to VRChat (OSC / OSCQuery), VRChat's web services (once you sign in, Rust app only), Intiface
+  Central, PiShock, OpenShock, Joystick TV, the OwO app, GiggleTech units, the
   DG-LAB Coyote (over Bluetooth, or through the DG-LAB relay if you choose relay mode), Streamer.bot,
-  and TikFinity (for TikTok Live). These connections are made **at your direction**, and each
+  TikFinity (for TikTok Live), and Pulsoid or your heart-rate band (Rust app only). These connections are made **at your direction**, and each
   service's own privacy policy governs the data exchanged with it. We do not receive that data.
 
 ## 5. Discord Rich Presence
@@ -93,7 +111,7 @@ elapsed timer).
   through Rich Presence is handled by Discord under
   [Discord's Privacy Policy](https://discord.com/privacy).
 - Rich Presence is optional. It only appears when Discord is running, and you can turn it off in
-  Discord ("Activity Privacy") or disable it in the Software.
+  Discord ("Activity Privacy") or switch it off in the Software. On a new install it starts off.
 
 ## 6. No sale or sharing of personal data
 

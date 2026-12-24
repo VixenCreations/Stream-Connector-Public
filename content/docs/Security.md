@@ -142,6 +142,7 @@ applications routinely receive; they are false positives in this context.
 - **No encryption of your data.** The app stores its data as plain SQLite. An unsigned program that derives a key from your machine and writes ciphertext over its own files reads to a scanner exactly like a ransomware encryptor, and the encryption protected little anyway, since the key came from the same machine that held the file.
 - **No expiry check against your clock.** Nothing in the app compares the build date to the current date and disables itself. That pattern is a time bomb, and scanners name it as one.
 - **No automatic browser or program launch.** The app opens a link only when you click something that says it will.
+- **Every connection off until you pick it.** **Configuration > Network** has a switch for each connection, and on a new install they all start off, so a fresh copy of the app connects to nothing until you switch something on.
 - **No searching your folders.** File access outside `saved/` is limited to VRChat's own OSC folder, at exact paths, with no wildcard walks and no reading file contents to look for a string.
 - **One database file.** Settings, filters, controls, chains, and logs share `saved/app.db`, so the app is not constantly rewriting a spread of files, which is the churn pattern ransomware heuristics look for.
 - **Signed, honestly described.** Every release carries a signature and a stable publisher identity. See section 5.2 for exactly what that is worth.

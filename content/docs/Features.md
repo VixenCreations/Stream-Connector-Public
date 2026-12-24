@@ -1,8 +1,8 @@
 This page sums up what the free Python app does. Use any part on its own, or tie them together with
 chains.
 
-The new Rust app, which is in testing, does all of this and adds things like overlays for OBS, Joystick TV
-and OpenShock. The [Rust App Guide](/docs/rust-app-guide) shows every screen.
+The new Rust app, which is in testing, does all of this and adds things like overlays for OBS, Joystick TV,
+OpenShock, a VRChat account sign-in and heart rate. The [Rust App Guide](/docs/rust-app-guide) shows every screen.
 
 ---
 
@@ -170,6 +170,19 @@ Stream Connector is often used for private, high-control experiences, and it's b
 - Nothing happens that you didn't set up
 
 Output stops as soon as you stop it or the triggering condition ends.
+
+---
+
+## Network switches
+
+**Configuration > Network** has a switch for each connection the app makes: VRChat and OSC, PiShock,
+Intiface, the OwO vest, DG-LAB, TikTok (TikFinity), Streamer.bot, the local API, your Discord status
+and the update check.
+
+- On a new install every switch starts off, so the app connects to nothing you didn't pick
+- If you had the app before, everything stays on, the way it was
+- VRChat and OSC, TikTok, Streamer.bot and the local API change the next time you open the app
+- Intiface and the OwO vest only connect when one of your chains uses them
 
 ---
 
