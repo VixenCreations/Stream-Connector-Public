@@ -6,7 +6,7 @@ A tour of every screen in the new Rust app, with pictures, then step-by-step tut
 >
 > Parts marked **New** are built, but they aren't in the test app yet and nobody has tried them in VRChat so far.
 
-**Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Configuration](#configuration) · [Appearance](#appearance) · [Automations](#automations) · [Shock Controls](#shock-controls) · [OwO Controls](#owo-controls) · [Stream Toys](#stream-toys) · [Features](#features) · [Command Log Center](#command-log-center) · [Support](#support) · [Tutorials](#tutorials)
+**Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Configuration](#configuration) · [Appearance](#appearance) · [Accessibility](#accessibility) · [Automations](#automations) · [Shock Controls](#shock-controls) · [OwO Controls](#owo-controls) · [Stream Toys](#stream-toys) · [Features](#features) · [Command Log Center](#command-log-center) · [Support](#support) · [Tutorials](#tutorials)
 
 ## Setup assistant
 
@@ -14,14 +14,15 @@ The setup assistant opens the first time you start the app. Open it again any ti
 
 ![Setup assistant](/docs-images/rust/setup-assistant.png)
 
-It walks you through six steps, and skips the ones you don't need:
+It walks you through seven steps, and skips the ones you don't need:
 
-1. **What you use:** switch on what you need, like VRChat, your toys or the stream tools. Anything marked **Network** starts off on a new install, so the app connects to nothing you didn't pick. You can change it later under [Features](#features).
-2. **VRChat:** checks that VRChat and the app can talk over OSC.
-3. **Your avatar:** shows the avatar you're wearing, how many OSC controls it has, and its touch zones. Live touch chains react to touches on those zones.
-4. **Devices:** shows which devices are ready. **Open Configuration** takes you to the logins and device settings, and **Get Intiface Central** opens its download page.
-5. **Starter chains:** adds ready-made chains you can change later.
-6. **Test:** sends a light buzz, 10% for 1 second, to the devices you tick. PiShock only vibrates here, and DG-LAB starts unticked.
+1. **Easy to read:** read aloud, Dyslexia Friendly, a font and a bigger text size, before anything else. More in [Accessibility](#accessibility).
+2. **What you use:** switch on what you need, like VRChat, your toys or the stream tools. Anything marked **Network** starts off on a new install, so the app connects to nothing you didn't pick. You can change it later under [Features](#features).
+3. **VRChat:** checks that VRChat and the app can talk over OSC.
+4. **Your avatar:** shows the avatar you're wearing, how many OSC controls it has, and its touch zones. Live touch chains react to touches on those zones.
+5. **Devices:** shows which devices are ready. **Open Configuration** takes you to the logins and device settings, and **Get Intiface Central** opens its download page.
+6. **Starter chains:** adds ready-made chains you can change later.
+7. **Test:** sends a light buzz, 10% for 1 second, to the devices you tick. PiShock only vibrates here, and DG-LAB starts unticked.
 
 ## OSC Controls
 
@@ -428,6 +429,21 @@ Pick how the app looks, under **Configuration > Appearance**.
 
 ![Chatbox in light mode](/docs-images/rust/chatbox-light.png)
 
+## Accessibility
+
+**New.** Have the app read to you, and make the text easier to read. Open **Accessibility** at the bottom of the menu, or go to **Configuration > Accessibility**. The setup assistant asks about it first too.
+
+![Accessibility](/docs-images/rust/accessibility.png)
+
+- **Read aloud:** tick **Read out what the mouse points at**, then point at a button, a box or some text. After a moment the app reads it, with its tip. It can also read where the keyboard is and the messages that pop up. Pick the voice, speed and volume, and press **Esc** to stop. It uses the voices on your PC, so nothing goes online. Windows Settings, Time and language, Speech adds more voices.
+- **Dyslexia Friendly** sets Verdana, more space between letters, words and lines, text lined up on the left, a cream tint and a clear outline. Change any of it afterwards.
+- **Font:** OpenDyslexic comes with the app. Verdana and Tahoma are on every Windows PC, and **Another font on this PC** takes any font you've installed, like Lexend.
+- **Text size** makes the whole app bigger, buttons too.
+- **Reading tint** puts a soft color over the app. The **Reading ruler** dims everything above and below your mouse, so you keep your place.
+- **Less movement** stops the app's animations, and **Clear focus outline** shows where the keyboard is. The overlays have their own **Less movement** switch.
+
+![Dyslexia Friendly with OpenDyslexic](/docs-images/rust/dyslexia-friendly.png)
+
 ## Automations
 
 Helpers that run on their own.
@@ -526,6 +542,25 @@ Fun things for your stream, and overlays that show them in OBS. It has three tab
 **Now visiting** is new. You can hide each new world after a few seconds, and leave out the picture, the maker or the instance.
 
 The overlays only work on your own PC. Nothing outside it can open the links.
+
+### Holiday overlays
+
+**New.** Four overlays for the holidays, in the **Holidays** group on the left. They work for any holiday, not only Christmas.
+
+![The holiday overlays](/docs-images/rust/holiday-overlays.png)
+
+| Overlay | What it does |
+|---|---|
+| Holiday sky | Snow, hearts, leaves, candy, confetti or stars drift across your screen. Each tip blows in a gust, and bigger tips blow more. Snow piles up at the bottom |
+| Holiday tree | Each tip hangs an ornament, and bigger tips hang bigger ones. At your goal the star lights up and can run a chain |
+| Gift box | A wrapped present that shakes more as tips fill it. At your goal it bursts open, can run a chain, and wraps itself again in a new color |
+| Countdown fireworks | Counts down to New Year at midnight on your PC, or to a date you pick. The last seconds count in big numbers, and at zero the fireworks start and a chain can run, even with OBS closed. Tips launch fireworks any time |
+
+- **Switch them on:** the tree, the gift box and the countdown start off, so they change nothing on your stream until you want them. Open **Setup** under the overlay and tick **Tips decorate the tree**, **Tips fill the box** or **Count down**.
+- **A new stream:** the tree and the box empty when the tip jar does, with its **Empty it when a new stream starts**.
+- **Closed at zero:** if the app isn't running when the countdown reaches zero, its chain doesn't run later.
+- **Chat commands:** **!tree**, **!gift** and **!countdown** answer in chat, and **!snow** blows a gust, with a 30-second wait between gusts. Switch them on under [Chat commands](#chat-commands).
+- **Alerts** and **Recent events** show the star, the opened box and zero.
 
 ### Make them yours
 
