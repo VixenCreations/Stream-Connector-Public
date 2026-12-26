@@ -6,7 +6,11 @@ A tour of every screen in the new Rust app, with pictures, then step-by-step tut
 >
 > Parts marked **New** are built, but they aren't in the test app yet and nobody has tried them in VRChat so far.
 
-**Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Configuration](#configuration) · [Appearance](#appearance) · [Accessibility](#accessibility) · [Automations](#automations) · [Shock Controls](#shock-controls) · [OwO Controls](#owo-controls) · [Stream Toys](#stream-toys) · [Features](#features) · [Command Log Center](#command-log-center) · [Support](#support) · [Tutorials](#tutorials)
+The menu has five groups. **Panels:** OSC Controls, Chatbox, Chain Controls, Overlays, Joystick Tools and Extras. **VRChat:** Worlds, Instance, Friends, Groups, My Stuff and Safety. **Tools:** Automations, Shock Controls, OwO Controls, Features and Command Log Center. **Configuration:** Devices, App Connections, Streamer Connections, Networking and Storage. **Help:** Support and Accessibility.
+
+**New: right-click anything** for what you can do with it. A text box gives you Undo, Cut, Copy, Paste, Select All and Clear. A row, a card or a list item gives you its own buttons, like Edit, Test or Remove, and Copy Row. Any text, a log line or a whole log can be copied. Right-clicking a table row picks it first. Hold Shift while you right-click for the browser's own menu.
+
+**Jump to:** [Setup assistant](#setup-assistant) · [OSC Controls](#osc-controls) · [Chatbox](#chatbox) · [Chain Controls](#chain-controls) · [Chain editor](#chain-editor) · [Devices](#devices) · [App Connections](#app-connections) · [Streamer Connections](#streamer-connections) · [Networking](#networking) · [Storage](#storage) · [Accessibility](#accessibility) · [Automations](#automations) · [Shock Controls](#shock-controls) · [OwO Controls](#owo-controls) · [VRChat pages](#vrchat-pages) · [Overlays](#overlays) · [Joystick Tools](#joystick-tools) · [Extras](#extras) · [Features](#features) · [Command Log Center](#command-log-center) · [Support](#support) · [Tutorials](#tutorials)
 
 ## Setup assistant
 
@@ -20,7 +24,7 @@ It walks you through seven steps, and skips the ones you don't need:
 2. **What you use:** switch on what you need, like VRChat, your toys or the stream tools. Anything marked **Network** starts off on a new install, so the app connects to nothing you didn't pick. You can change it later under [Features](#features).
 3. **VRChat:** checks that VRChat and the app can talk over OSC.
 4. **Your avatar:** shows the avatar you're wearing, how many OSC controls it has, and its touch zones. Live touch chains react to touches on those zones.
-5. **Devices:** shows which devices are ready. **Open Configuration** takes you to the logins and device settings, and **Get Intiface Central** opens its download page.
+5. **Devices:** shows which devices are ready. **Open Devices** takes you to your device settings and your PiShock login, and **Get Intiface Central** opens its download page.
 6. **Starter chains:** adds ready-made chains you can change later.
 7. **Test:** sends a light buzz, 10% for 1 second, to the devices you tick. PiShock only vibrates here, and DG-LAB starts unticked.
 
@@ -70,9 +74,11 @@ Messages that take turns in your VRChat chatbox.
 
 Next interaction changes each time the message shows, and both come from the chains you have switched on (see [Interaction text](#overlays)). Devices lists what's connected right now: PiShock shockers, Intiface toys, Lovense toys and serial devices. Battery covers the toys that report one, the Lovense toys. With nothing connected, both say "none". Song is whatever is playing on your PC, in a player Windows knows about, and says "none" when nothing is playing. Uptime is how long you've been live on Joystick TV, and says "none" off stream.
 
-**New:** with the [VRChat account](#vrchat-account) signed in, four more codes work. `{world}` is the world you're in, `{world_author}` is who made it, `{instance}` is the kind of instance (Public, Friends+, Friends, Invite+, Invite or Group), and `{vrchat_online}` is how many people are in VRChat right now. `{heart}` is your [heart rate](#heart-rate).
+**New:** with the [VRChat account](#vrchat-account) signed in, four more codes work. `{world}` is the world you're in, `{world_author}` is who made it, `{instance}` is the kind of instance (Public, Friends+, Friends, Invite+, Invite or Group), and `{vrchat_online}` is how many people are in VRChat right now. `{heart}` is your [heart rate](#heart-rate). **New:** with the [VRChat log](#vrchat-log) switched on, `{people}` is how many are in your instance and `{region}` is its region, like US West or Europe.
 
 Under each message, **VRChat shows** is exactly what the game gets, with the live details filled in. **Send Now** posts one message straight away. A chain can post its own message too (see [Chatbox](#chatbox-section) in the chain editor), and that one goes first while the cycle waits its turn.
+
+**New: Format my messages for me.** Tick it above your messages, and the app lays them out for you. A part is one line, or the text between dividers like `|` or `┆`. A part whose details are all empty right now is left out, so you never see "Song: none". Extra spaces go, a divider left on its own goes, and a message that's too long is shortened at the end of a word, so VRChat never cuts it off in the middle. **Layout** keeps your own lines, puts every part on one line, or gives each part its own line. **Divider** picks the mark between parts that share a line. It counts for the messages your chains post too. It's on for a new setup. If you already had messages, tick it yourself.
 
 ## Chain Controls
 
@@ -84,6 +90,7 @@ Your saved chains. A chain is what happens when something triggers it: a tip, a 
 - A chain with a [keyboard key](#keyboard-key) shows it on its card, so you can run it from any program.
 - Chains are grouped by avatar. A chain with OSC steps only runs on the avatar it was made for.
 - **Create Chain** opens the [chain editor](#chain-editor). **Edit** and **Delete** sit on each card.
+- **New:** **Copy** on a card, then **Paste** next to an avatar's name, adds a copy of that chain there. Paste as often as you like to build a long run of chains, then change each one. Copies are named "(copy)", "(copy 2)" and so on. A copy arrives switched off and without its [keyboard key](#keyboard-key), so it never runs together with the first one. Switch it on when it's ready. The avatar you're wearing gets a **Paste** too, even with no chains yet.
 - **New:** **Select Chains** changes many chains at once. More in [Change many chains](#change-many-chains).
 - **Export Chains** and **Import Chains** move chains between PCs or share them.
 - **Clear Queue** stops the running chain and every device, drops the chains that were still waiting, and turns your avatar's fluid toggles off.
@@ -180,7 +187,7 @@ Name the chain and pick its **Trigger**:
 | OSC parameter or toy sensor | A [contact, PhysBone or other value](#osc-parameter-or-toy-sensor) of your avatar changes, or you squeeze, press or move a [toy that can feel it](#toy-sensors) |
 | Random | You press it. It then plays its steps in a shuffled order with random waits, once or over and over |
 | Hand gesture | You make a [hand gesture](#hand-gesture) in VRChat and hold it |
-| VRChat event | You join a world, or a friend boops you. See [VRChat event](#vrchat-event) |
+| VRChat event | You join a world, someone joins or leaves your instance, a friend boops you, and more. See [VRChat event](#vrchat-event) |
 
 **Hand gesture** and **VRChat event** are new.
 
@@ -193,11 +200,12 @@ Pick where it comes **From**, then the **Event**:
 | From | Events |
 |---|---|
 | Joystick TV | Tips, follows, subscriptions, chat commands, [your goals](#goals-and-time-bank), the time bank, timers, and Joystick TV's own tip goals, milestones, wheel spins, subathons, stream start and stream end |
-| TikTok | Gifts, follows, subscriptions and chat commands |
+| TikTok | Gifts, follows, subscriptions and chat commands. **New:** likes, shares, viewers joining, a viewer's first message or gift, emotes, treasure chests, questions, battles, super fans, a number of viewers, and your stream ending |
 | Streamer.bot | Cheers, Super Chats and Kicks, follows, subscriptions, raids and chat commands |
 | Anywhere | Any of your connections, plus your goals and the time bank |
 
 - For a tip or a gift, set the smallest and largest amount, or name one tip menu item or gift. For a raid, set the smallest number of viewers.
+- **New:** **Likes** counts the taps from all your viewers together and runs each time it reaches **Taps**, 100 if you leave it empty. **Viewers reach a number** runs once a stream. **A viewer's first message or gift** runs once for each viewer in a stream.
 - **Wait per viewer**, **Wait for everyone** and **Uses per stream** hold it back when it gets busy. They work for tips, follows, subscriptions and raids too.
 - For a chat command, you also pick who can use it. You, the streamer, are never held back.
 
@@ -231,7 +239,12 @@ Your devices react to any contact, PhysBone or other value of your avatar, or to
 
 #### VRChat event
 
-**New.** Pick the **Event**: **You join a world** or **A friend boops you**. It needs the [VRChat account](#vrchat-account) switched on and signed in. A boop chain can use `{who}` for the friend's name.
+**New.** Pick the **Event**.
+
+- With the [VRChat log](#vrchat-log) switched on: **You join a world**, **Someone joins your instance**, **Someone leaves your instance**, **Someone drops a sticker**, **You take a VRChat photo**, **A portal opens**, **A vote kick starts** and **Your instance is about to reset**. Your own join never starts a chain.
+- With the [VRChat account](#vrchat-account) signed in: **A friend boops you**, **A friend comes online**, **Someone invites you**, **Someone asks you for an invite** and **Someone sends you a friend request**. **You join a world** works here too.
+
+`{who}` is the person's name. For joins and leaves, `{amount}` is how many are in your instance, and for a reset it's the minutes left.
 
 #### Keyboard key
 
@@ -320,7 +333,7 @@ Shows a message in the Alerts overlay when the chain runs.
 
 ![Chain editor: Spin Wheel](/docs-images/rust/chain-editor-spin-wheel.png)
 
-Spins the wheel when the chain runs. The prizes are under [Stream Toys](#stream-toys). The chain doesn't wait for the wheel: the prize runs its own chain when it stops.
+Spins the wheel when the chain runs. The prizes are on [Overlays](#overlays), under Spin wheel. The chain doesn't wait for the wheel: the prize runs its own chain when it stops.
 
 ### Inputs
 
@@ -361,22 +374,37 @@ Takes photos and changes camera settings in VRChat. Rows run at their start time
 | Media key | Play, pause, next or previous track, in the player on your PC |
 | Boop a friend | Sends a friend a boop with the emoji you pick. **Load Friends** lists your friends who are online. Needs the [VRChat account](#vrchat-account) |
 | Invite me to a world | VRChat sends you an invite to a random world, the World of the day, the World of the week, or a world you pick by its ID. Needs the VRChat account |
+| Set my VRChat status | Join me, Online, Ask me or Do not disturb, for example Do not disturb when a chain starts your stream. At most once a minute. Needs the [VRChat account](#vrchat-account) |
 
 Clear Queue opens your eyes, puts your face back and stops the pose.
 
 **Viewers can ask for a shot.** Give a chain a chat command with the [Stream event](#stream-event) trigger and add a Dolly shot row. The **Viewer camera shot** [starter chain](#starter-chains) is one, with `!shot`.
 
-## Configuration
+## Devices
 
-Your logins, devices and connections, on two tabs: **Devices and app**, and [Connections](#connections).
+Your devices and toys, all on one page under **Configuration** in the menu. Each one shows up once its switch in [Features](#features) is on.
 
-![Configuration](/docs-images/rust/configuration.png)
+![Devices](/docs-images/rust/configuration.png)
 
-- **Accounts:** your PiShock username and API key (you'll find the key in your PiShock account settings), and the Discord Rich Presence switch.
-- **Intiface:** shows whether the app reaches Intiface Central and which toys it found. **Rescan** looks for toys you just switched on.
-- **GiggleTech:** add each unit with its IP address. **Power** is a ceiling on the motor, and **Start** is the smallest value that gets it moving. **Test** runs the selected unit at 60% for one second.
+- **PiShock:** your username and API key (you'll find the key in your PiShock account settings), and the shockers on your account. Test them and set the strongest shock under [Shock Controls](#shock-controls).
 - **DG-LAB:** pair your Coyote V3 here.
+- **GiggleTech:** add each unit with its IP address. **Power** is a ceiling on the motor, and **Start** is the smallest value that gets it moving. **Test** runs the selected unit at 60% for one second.
 - **Lovense:** tick **Use Lovense over Bluetooth**, switch your toy on, press **Scan** and add it. A toy talks to one app at a time, so disconnect it in Intiface Central or the Lovense app first. If it still won't connect, see [Toys not connecting](#toys-not-connecting-lovense-intiface-and-bluetooth).
+
+### Serial devices
+
+Devices on a USB cable, no Intiface Central needed. Tick **Use serial devices**, pick a kind and press **Add**, then fill in its settings and press **Save**.
+
+![Serial device editor](/docs-images/rust/serial-device-editor.png)
+
+| Kind | What you set |
+|---|---|
+| Custom serial device | Port, speed, an **On line** like `V{percent}` and an **Off line**. Placeholders: `{percent}` (0 to 100), `{level}` (0.000 to 1.000), `{byte}` (0 to 255) and `{duration_ms}` |
+| TCode stroker | Port, speed (most use 115200), the **Axis** (L0 is the main stroke, V0 and V1 vibrate) and the stroke's low and high ends |
+| OpenShock hub | Port, the shocker's **model** and **ID** as set in OpenShock, the **Mode** (vibrate, shock or sound) and **Max %**. Add one entry per shocker; they can share a hub |
+| Lovense USB dongle | Nothing. Plug in the dongle and switch your toy on, and it pairs with the first toy it finds. Both dongle models work |
+
+**Show Ports** lists the USB serial ports on your PC, with a guess at what each one is and whether something is already using it. **Test** runs a device at 50% for a second and a half. An OpenShock shocker always vibrates on Test, whatever its mode.
 
 ### Toy sensors
 
@@ -401,72 +429,76 @@ Some toys can feel things. Tick **Read toy sensors**, and a squeeze, a press or 
 
 Use `{heart}` in the [chatbox](#chatbox), send it to your avatar with **Send to your avatar** on [Automations](#automations), or start a chain from it: pick the **OSC parameter or toy sensor** trigger and use `/toys/heart/bpm`. It reads 0 to 1, where 1 is 200 beats a minute.
 
-### Serial devices
+## App Connections
 
-Devices on a USB cable, no Intiface Central needed. Tick **Use serial devices**, pick a kind and press **Add**, then fill in its settings and press **Save**.
+VRChat, Discord and Intiface. Each one starts only when its switch in [Features](#features) is on.
 
-![Serial device editor](/docs-images/rust/serial-device-editor.png)
-
-| Kind | What you set |
-|---|---|
-| Custom serial device | Port, speed, an **On line** like `V{percent}` and an **Off line**. Placeholders: `{percent}` (0 to 100), `{level}` (0.000 to 1.000), `{byte}` (0 to 255) and `{duration_ms}` |
-| TCode stroker | Port, speed (most use 115200), the **Axis** (L0 is the main stroke, V0 and V1 vibrate) and the stroke's low and high ends |
-| OpenShock hub | Port, the shocker's **model** and **ID** as set in OpenShock, the **Mode** (vibrate, shock or sound) and **Max %**. Add one entry per shocker; they can share a hub |
-| Lovense USB dongle | Nothing. Plug in the dongle and switch your toy on, and it pairs with the first toy it finds. Both dongle models work |
-
-**Show Ports** lists the USB serial ports on your PC, with a guess at what each one is and whether something is already using it. **Test** runs a device at 50% for a second and a half. An OpenShock shocker always vibrates on Test, whatever its mode.
-
-### Backup
-
-![Backup](/docs-images/rust/backup.png)
-
-**Save a Backup** puts your chains on every avatar, your settings, overlays, sounds and pictures in one file. Use it to move to another PC, or before you change a lot.
-
-- Your logins stay out unless you tick **Put my logins in it too**. Leave that off if you share the file with anyone. Your license key is never in it.
-- **Restore** is next to each backup, and **Open a Backup File** picks one from somewhere else. You see what's in it first. It happens the next time you open the app, and what you had before moves to the app's backup folder.
-- Backups are normal `.tar` files in `backup/settings`, in the app's folder. Windows can open them, so you can look inside.
-
-### Connections
-
-![Connections](/docs-images/rust/connections.png)
-
-The services this app connects to. Each one starts only when its switch in [Features](#features) is on. What comes in, and which chains it ran, shows in the [Command Log Center](#command-log-center).
+![App Connections](/docs-images/rust/connections.png)
 
 - **VRChat account:** **New.** [See below](#vrchat-account).
-- **TikTok:** open the TikFinity app on this PC and connect it to your LIVE. This app finds it by itself. Gifts count as tips on your overlays, one token for each coin. **Send a Test Gift** acts like a viewer sent one, so it runs your chains for real.
-- **Streamer.bot:** start its WebSocket server, and its actions run the chain with the same name. The [Streamer.bot guide](/docs/stream-connector-dev-guide-streamer-bot) has the ready-made actions. Follows, subs, raids, cheers and Super Chats show on your overlays too, and can start a chain with the [Stream event](#stream-event) trigger.
-- **Local API:** other programs on your PC can run your chains. The [External API guide](/docs/stream-connector-dev-guide-external-api) shows how. If the Python app is open too, it holds these addresses, so close it first.
-- **Joystick TV:** press **Connect** and sign in. The Client ID is already filled in for the Stream Connector bot and stays hidden, so it doesn't show on stream.
-- **Going live:** **New Stream** starts the totals and the uses per stream over. TikTok and Streamer.bot don't say when you go live, so press it then. Joystick TV does it by itself.
+- **Discord Rich Presence:** shows what you're running on your Discord profile. It needs the Discord desktop app.
+- **Intiface:** shows whether the app reaches Intiface Central and which toys it found. **Rescan** looks for toys you just switched on.
 
-TikTok, Streamer.bot, the local API, Joystick TV and Going live are in Stream Connector only.
-
-#### VRChat account
+### VRChat account
 
 **New.** Sign in to VRChat to show your world in the chatbox and on stream, run chains when you join a world or a friend boops you, boop friends, and get invites to random worlds.
 
-1. Switch on **VRChat account** under [Features](#features).
-2. On **Configuration > Connections**, press **Sign In in Browser**. The app shows a code.
-3. Press **Open the VRChat Page**, or **Copy Link** and open it yourself, and approve the sign-in on VRChat's own page. If the page asks for a code, it's the one the app shows.
-4. If VRChat then asks for a two-factor code, the panel shows a **Code** box. Type the code from your authenticator app or your email, or a recovery code, and press **Verify**. The code goes to VRChat and is never saved.
-5. Once you're in, the panel shows the world you're in, its picture, who made it and the kind of instance.
-
-This way you never type your password into the app. The saved sign-in stays on this PC, encrypted so only your Windows user can read it, and never goes into a backup. There's no Windows sign-in. **Sign Out** ends it. VRChat doesn't make or support this app.
-
-**New: sign in with your password instead.** Open **Sign in with your email and password instead** under the panel, and read the warning first, because VRChat's rules don't allow apps to ask for your password:
+**Read this first: VRChat's rules don't allow this.** This app is not made, approved or supported by VRChat, and VRChat has no other way for it to sign in, so signing in means typing your VRChat login into the app:
 
 - [VRChat Creator Guidelines, section "API Usage / Bots"](https://hello.vrchat.com/creator-guidelines#api-usage): apps must not ask you for your VRChat login, and must never ask for or keep your username, password or session. VRChat says it will moderate the app's maker and everyone who uses an app that breaks these rules.
 - [VRChat Terms of Service](https://hello.vrchat.com/legal), section 13.2 "Prohibited Conduct", items i and j: no getting around VRChat's security features, and no reaching VRChat through tools it doesn't provide.
 
-**Signing in with your password can get your VRChat account moderated, up to a ban, and that risk is yours.** **Sign In in Browser** does the same thing without your password. If you still want it, tick **I've read this and accept the risk to my VRChat account**, type your email or username and your password, and press **Sign In With Password**. The password goes straight to VRChat once, and the app never saves it or writes it to the log. If VRChat asks for a two-factor code, the **Code** box follows.
+**Signing in can get your VRChat account moderated, up to a ban, and that risk is yours.** The sign-in boxes stay locked until you tick that you accept it.
+
+1. Switch on **VRChat account** under [Features](#features).
+2. On **App Connections**, read the warning and tick **I've read this and accept the risk to my VRChat account**. It's unticked again every time the app starts.
+3. Type your VRChat email or username and your password, and press **Sign In**. The password goes straight to VRChat once, and the app never saves it or writes it to the log.
+4. If VRChat asks for a two-factor code, the panel shows a **Code** box. Type the code from your authenticator app or your email, or a recovery code, and press **Verify**. The code goes to VRChat and is never saved.
+5. Once you're in, the panel shows the world you're in, its picture, who made it and the kind of instance.
+
+The saved sign-in stays on this PC, encrypted so only your Windows user can read it, and never goes into a backup. There's no Windows sign-in. **Sign Out** ends it.
+
+## Streamer Connections
+
+TikTok, Streamer.bot and Joystick TV, in Stream Connector only. Each one starts only when its switch in [Features](#features) is on. What comes in, and which chains it ran, shows in the [Command Log Center](#command-log-center).
+
+![Streamer Connections](/docs-images/rust/streamer-connections.png)
+
+- **TikTok:** open the TikFinity app on this PC and connect it to your LIVE. This app finds it by itself. Gifts count as tips on your overlays, one token for each coin. **Send a Test Gift** acts like a viewer sent one, so it runs your chains for real.
+- **Streamer.bot:** start its WebSocket server, and its actions run the chain with the same name. The [Streamer.bot guide](/docs/stream-connector-dev-guide-streamer-bot) has the ready-made actions. Follows, subs, raids, cheers and Super Chats show on your overlays too, and can start a chain with the [Stream event](#stream-event) trigger.
+- **Joystick TV:** press **Connect** and sign in. The Client ID is already filled in for the Stream Connector bot and stays hidden, so it doesn't show on stream.
+- **Going live:** **New Stream** starts the totals and the uses per stream over. TikTok and Streamer.bot don't say when you go live, so press it then. Joystick TV does it by itself.
+
+## Networking
+
+The local API, and the addresses and ports the app uses.
+
+![Networking](/docs-images/rust/networking.png)
+
+- **Local API:** other programs on your PC can run your chains. The [External API guide](/docs/stream-connector-dev-guide-external-api) shows how. If the Python app is open too, it holds these addresses, so close it first.
 
 ### Addresses and ports
 
-At the bottom of the Connections tab. For when something runs on another PC or uses another port, like Intiface Central, TikFinity, Streamer.bot or VRChat's OSC. Most people never need it. A change counts the next time you open the app.
+At the bottom of the Networking page. For when something runs on another PC or uses another port, like Intiface Central, TikFinity, Streamer.bot or VRChat's OSC. Most people never need it. A change counts the next time you open the app.
 
-## Appearance
+## Storage
 
-Pick how the app looks, under **Configuration > Appearance**.
+**New.** Where the app keeps its picture cache, backups and log files, and where it saves pictures from VRChat.
+
+![Storage](/docs-images/rust/storage.png)
+
+- **VRChat picture cache:** each picture a VRChat page shows is kept on your PC, so the page opens fast next time. Pick how much space it may use, or press **Clear Cache** to start over.
+- **Choose Folder** keeps the picture cache, your backups or your log files somewhere else, like another drive. **Use the Usual Place** puts it back. Your settings and chains always stay in the app's own folder.
+- **Save pictures from VRChat** saves stickers, prints, emoji and photos from your instance by themselves, in a folder for each month. Pick a folder for each kind, then switch it on. It needs VRChat started with the launch option `--enable-sdk-log-levels` (in Steam: right-click VRChat, Properties, Launch Options) and the [VRChat log](#vrchat-log) switched on. Stickers, prints and emoji also need your [VRChat account](#vrchat-account) signed in.
+- What you save is for you. Stickers, prints and emoji belong to the people who made them.
+
+## Accessibility
+
+How the app looks, and options that make it easier to read and use. Open **Accessibility** at the bottom of the menu, under **Help**. The setup assistant asks about it first too.
+
+### Appearance
+
+Pick how the app looks. It's at the top of the Accessibility page.
 
 ![Appearance](/docs-images/rust/appearance.png)
 
@@ -477,9 +509,9 @@ Pick how the app looks, under **Configuration > Appearance**.
 
 ![Chatbox in light mode](/docs-images/rust/chatbox-light.png)
 
-## Accessibility
+### Reading, colors and movement
 
-Have the app read to you, and make the text easier to read and see. Open **Accessibility** at the bottom of the menu, or go to **Configuration > Accessibility**. The setup assistant asks about it first too.
+Have the app read to you, and make the text easier to read and see.
 
 ![Accessibility](/docs-images/rust/accessibility.png)
 
@@ -539,10 +571,10 @@ Your PiShock and OpenShock shockers, a quick test for each, and the emergency st
 
 ![Shock Controls](/docs-images/rust/shock-controls.png)
 
-- **PiShock** shows whether you're signed in. Your login lives under Configuration.
+- **PiShock** shows whether you're signed in. Your login lives under [Devices](#devices).
 - **OpenShock:** paste a token from openshock.app and press **Connect**. You don't need a PiShock account for it. If you run your own OpenShock server, its address goes under **Advanced**. **Disconnect** stops your shockers, then forgets the token.
 - **Strongest shock** is a limit for every PiShock and OpenShock shock, whatever started it: a chain, live touch, a wheel prize, a viewer or a test. At 0 there are no shocks at all. Vibrations and beeps stay as they are. Boards under [Serial devices](#serial-devices) have their own limit.
-- **Devices** lists your own and shared shockers. **Test** sends a 3-second vibration at 50%. To add a shocker someone shared with you, paste its share code and press **Claim Shared Devices**.
+- **Shockers** lists your own and shared shockers. **Test** sends a 3-second vibration at 50%. To add a shocker someone shared with you, paste its share code and press **Claim Shared Devices**.
 - **USB hub:** plug your hub into your PC with a USB data cable and press **Connect over USB**. While it's connected, commands for its shockers go over the cable instead of PiShock's servers, and those shockers get a USB tag in the list. The card shows the hub, its firmware, Wi-Fi network, server connection and shockers. The app remembers your choice next time.
 - **Emergency Stop** stops every PiShock, OpenShock and serial device at once, including over USB, even when PiShock's servers are down. It also turns your avatar's fluid toggles off.
 
@@ -554,11 +586,100 @@ Connect to the OwO app, play your sensation files and try the vest.
 
 Press **Start** to connect, then pick Stream Connector in the OwO app or the Visualizer. Both can be open on the same PC. Leave **App address** empty to find the OwO app on your network, or type its address. The app remembers the connection, and starts it by itself when one of your chains uses the vest. **Sensation files** lists the files in your `saved/controls/owo` folder, each with a **Play** button. **Test sensation** lets you pick muscles and set intensity, length and frequency, and **Pattern** runs a step list.
 
-## Stream Toys
+## VRChat pages
 
-Fun things for your stream, and overlays that show them in OBS. It has three tabs: Overlays, Joystick TV and Printer. Its old Connections tab is now under [Configuration](#connections). Stream Toys is in Stream Connector only: VixForge Haptics Nexus has no stream tools.
+**New.** Six pages under **VRChat** in the menu, in both apps. They use your [VRChat account](#vrchat-account), and Instance also uses the [VRChat log](#vrchat-log). Right-click a world, a person or a row for more. The app asks VRChat at most once every second and a half, waits longer when VRChat asks it to slow down, and a page that refreshes by itself does it once a minute at most. Long lists come one page at a time, so they can take a moment.
 
-### Overlays
+### Worlds
+
+![Worlds](/docs-images/rust/vrchat-worlds.png)
+
+Search every world by name, or look at **VRChat's own lists**, **Popular right now**, **Featured**, your recent worlds, your favorites, **Worlds I made**, **Worlds I liked**, **Worlds I disliked**, or **My list**, your own list kept in this app.
+
+**VRChat's own lists** are the rows of VRChat's world menu, like Spotlight and Trending, as VRChat sends them. Pick one from the list next to it. Your AI, tag and platform filters still apply.
+
+- **Filters:** sort (18 ways, like Popular, Trending, Hottest, Newest public and Shuffle, and Exact name or Name contains when you search), order, the platform a world must work on (PC, Quest and Android, or iPhone and iPad), a platform to leave out, and featured only.
+- **Leave out Community Labs** shows only worlds VRChat has approved, **Close matches too** finds names spelled a little differently from what you typed, and **Hide worlds I disliked** leaves out the worlds you rated Dislike.
+- **AI:** what the world's author says about AI: **No AI**, **AI assets**, **AI code**, **AI other**, **Uses AI** (any kind), or **AI not declared**. Worlds uploaded with the current VRChat SDK always say. The app shows the author's words as they are.
+- **Content warnings** and **world features:** click a chip once for must have, again for leave out, and a third time for any.
+- **Author tags** a world must have, and any tags to leave out, separated by commas.
+
+Click a world for its details: its picture, description, how AI was used, its tags, how many are there, capacity, favorites, visits, platforms and dates. **Invite Me There** makes a new instance and sends you an invite. **Favorite**, **Save to My List** and **Copy Link** are there too, and on right-click. **Find Instances** (**Find Open Instances** on right-click) shows the open instances of the world on Instance.
+
+![World details](/docs-images/rust/vrchat-world-details.png)
+
+#### Like and dislike
+
+Rate a world the way VRChat does: right-click it and pick **Like** or **Dislike**, or use **Your rating** in its details, or on Instance for the world you're in. Click your rating again to take it back. A world you rated shows **Liked** or **Disliked** on its card.
+
+VRChat has no list of the worlds you rated, so **Worlds I liked** and **Worlds I disliked** show the worlds you rated in this app. When you open a world here, the app asks VRChat for your rating, so a rating you gave in VRChat shows up too. Only you can rate: no chain, chat command or viewer rates a world for you.
+
+### Instance
+
+![Instance](/docs-images/rust/vrchat-instance.png)
+
+- **Here now:** your world, its type, its region and how long you've been there. Signed in, it adds how many are there out of the most it holds, the queue, your friends there, and **Your rating** with **Like** and **Dislike** for the world.
+- **People here:** everyone in your instance, from the VRChat log. Click a person for their profile, or right-click for a note, **Block**, **Mute**, **Mute chat**, **Hide avatar** and more. Names stay in the app's memory and never go into its log.
+- **Stickers:** who dropped a sticker, and when.
+- **Find an instance:** open instances you can join, from VRChat. **VRChat's picks** takes a world (its ID or link, or **Use This World**), a category, vibes, a region, a platform, an order (Most people, Most active, Best match or Random), how many people, and **Group instances only** or **Trending worlds only**. VRChat picks them in a new order each time. **Busiest right now** is VRChat's list of the fullest instances, with no filters. Click an instance to get an invite to it, or right-click it for the world, more instances of that world, and its link. Each search asks VRChat once.
+- **Host an event:** pick a world, who can join (Public, Friends+, Friends, Invite+ or Invite) and the region, then press **Create and Invite Me**.
+
+### Friends
+
+![Friends](/docs-images/rust/vrchat-friends.png)
+
+Your whole friends list, online and offline. **New:** click a list's name to open or close it. The lists start closed, only the ones you open load from VRChat, and the app remembers which ones you left open. Type in **Find a friend** to find someone in the open lists, and sort them by **Name**, **Status** or **Last seen**.
+
+- **In a world** and **On the website or the app:** your friends who are on now, their status and where they are. Click one for their profile. Right-click to **Join** when their instance lets you, **Request Invite**, **Invite to Where I Am**, **Boop**, add a note, block or mute.
+- **Invites and requests:** **Join** an invite, **Invite** someone who asked, **Accept** a friend request, or **Hide** it.
+- **Offline:** everyone else, with the day they were last on. The app loads this list again every 10 minutes at most, or when you press **Refresh**.
+- **New:** a profile shows their banner and icon, status, trust rank, platform, languages, badges, bio and links, where they are with **Join** and **World Details**, their groups, and for a friend, the friends you share. A link is copied when you click it; the app never opens it.
+
+### Groups
+
+![Groups](/docs-images/rust/vrchat-groups.png)
+
+Your groups. Click one for its announcement, its posts, its next event and the group instances you can join. **Events** lists the events you follow and VRChat's featured ones.
+
+### My Stuff
+
+![My Stuff](/docs-images/rust/vrchat-my-stuff.png)
+
+- **My avatars:** private and public. Click one to wear it. The app sends it over OSC, so VRChat needs OSC on.
+- **Favorites:** your VRChat favorite groups for worlds, avatars and friends, with the names you gave them, how full each one is and who can see it. Right-click one to remove it from your favorites.
+- **Prints:** newest first, a section for each month.
+- **Stickers and items:** a section for each kind, like stickers, emoji, props and accessories. Right-click to equip or unequip one. **Spawn Here** needs its opt-in switch on Safety.
+- **Gallery:** the pictures you uploaded for your VRChat gallery, and your profile icons.
+
+Type in **Find by name** to narrow any tab, and pick how it's sorted: by name, newest or oldest, recently updated for avatars, or recently equipped for items. The app keeps each tab for 10 minutes, so switching back is quick. **Refresh** loads it again.
+
+#### Upload to VRChat
+
+**Upload a Print** on Prints, **Upload a Sticker** and **Upload an Emoji** on Stickers and items, and **Upload a Picture** and **Upload an Icon** on Gallery send a picture from your PC to your VRChat account. Pick a PNG, JPEG, WebP or GIF, and the app makes it the shape VRChat takes. You see it before you press **Upload**.
+
+- **Print:** framed like a VRChat print. Add a caption, and the world you're in if you like.
+- **Sticker**, **Emoji** and **Profile icon:** made square. An emoji can have an effect, like snow or confetti.
+- **Animated emoji:** from a GIF or another animated picture, up to 64 frames, at the speed it plays. You can change the speed, or have it play forward, then back.
+- **Gallery picture:** made smaller if it's over VRChat's 10 MB limit.
+
+Uploading is an opt-in switch on Safety. The first time, the app shows the risk and asks you to accept it. VRChat's Community Guidelines apply to everything you upload, and some uploads need VRChat+. The app waits 20 seconds between uploads.
+
+### Safety
+
+![Safety](/docs-images/rust/vrchat-safety.png)
+
+- **VRChat log:** the switch for the log reader.
+- **Your account:** whether it's in good standing, and your status, status text and bio, saved straight to VRChat.
+- **Blocks, mutes and hides:** split by kind: blocked, muted, chat muted, avatar hidden, avatar always shown, interactions off and on, and **Hidden avatars**, the avatars you hid for everyone wearing them. Type in the search box to find a person or an avatar by name or ID, or pick a kind to see only that one. Each row says since when, and has **Undo**. Right-click a person for their profile, a note or another moderation.
+- **Opt-in switches:** things that carry a risk to your account, like spawning items in your instance, uploading pictures or clearing every block at once. Each one stays off until you switch it on. It shows its risk, with VRChat's Creator Guidelines and Terms of Service a click away, and you tick that you accept it.
+
+### VRChat log
+
+Switch on **VRChat log** under [Features](#features). The app then reads VRChat's own log on this PC, the newest one in VRChat's folder, for who's in your instance, and for joins, leaves, stickers, photos, portals, vote kicks and instance resets. It only reads the file, and nothing it reads leaves your PC. When the app starts while VRChat is already running, it reads the log once to catch up, without starting any chains.
+
+## Overlays
+
+Overlays for OBS: alerts, goals, a spin wheel and more for your viewers to play with. The old Stream Toys page is now three pages: Overlays, [Joystick Tools](#joystick-tools) and [Extras](#extras). They're in Stream Connector only: VixForge Haptics Nexus has no stream tools.
 
 ![Stream Toys](/docs-images/rust/stream-toys.png)
 
@@ -589,7 +710,7 @@ Fun things for your stream, and overlays that show them in OBS. It has three tab
 | Toy reactions | A zap or buzz effect when a chain sets off a device |
 | Now running | The chains running now, and what's next |
 | Now playing | The song playing on your PC |
-| Now visiting | The VRChat world you're in, with its picture, who made it and the kind of instance. Needs the [VRChat account](#vrchat-account) signed in |
+| Now visiting | The VRChat world you're in, with its picture, who made it, the kind of instance and how many are there. The picture and maker need the [VRChat account](#vrchat-account) signed in. With only the [VRChat log](#vrchat-log) on, it shows the world's name and how many are there |
 | Stream screens | Starting soon, be right back and the end screen, with a countdown, plus up to six of your own |
 
 **Now visiting** is new. You can hide each new world after a few seconds, and leave out the picture, the maker or the instance.
@@ -682,7 +803,7 @@ Let your chat work the overlays. Pick **Chat commands** on the left, and switch 
 | `!prizes` lists what's on the wheel | `!addtime 5` adds five minutes to the countdown |
 | `!jar`, `!top` and `!hype` say how it's going | `!tug` starts a tug of war, and `!tug stop` ends it |
 | `!menu` says what viewers can do | `!so Vixen` shouts someone out, and `!show` puts your words on Alerts |
-| `!toys` and `!song` say what's on | `!clearspins`, `!hide Vixen`, `!mute` and `!cutcam` clean things up |
+| `!toys` and `!song` say what's on, and `!where` says your VRChat world and how many are there | `!clearspins`, `!hide Vixen`, `!mute` and `!cutcam` clean things up |
 
 They work with Joystick TV and TikTok chat, and with Twitch chat that Streamer.bot sends. Answers go to your Joystick TV chat. For TikTok and Twitch they show on the Alerts overlay.
 
@@ -694,16 +815,20 @@ There are 20 sounds, like a tip, a raid or the wheel. Each has its own switch an
 
 <a id="joystick-tv"></a>
 
-### Joystick TV
+## Joystick Tools
 
-Chat, goals, tip for time and timers for your Joystick TV channel. Connect the channel first, under [Configuration > Connections](#connections), and its tips, follows, subscriptions and chat commands can run your chains.
+Goals, the time bank and timers for your Joystick TV stream. Connect your channel first, under [Streamer Connections](#streamer-connections), and its tips, follows, subscriptions and chat commands can run your chains. The top of the page shows whether you're connected, with **Connect Joystick TV** when you're not.
 
 ![Joystick TV](/docs-images/rust/joystick-tv.png)
 
-- **Chat:** send a message to your channel to check it works.
+- **Chat:** send a message to your channel to check it works. **Use it in a chain**, beside it, says how to start a chain from your channel.
 - **Goals** and **Tip for time** are the same ones as on the [Goals and Time bank](#goals-and-time-bank) overlays. Change them in either place.
 - **Timers:** post a chat message, run chains with the **Timer** event, or both, every few minutes. A timer waits for enough chat messages since its last run, so it stays quiet when nobody's there. Type `{goals}` or `{time}` in the message to show your goals or the time bank.
 - **Events** from your channel show live in the [Command Log Center](#command-log-center).
+
+## Extras
+
+Odds and ends for your stream. New ones land here as we make them.
 
 ### Printer
 
@@ -721,13 +846,15 @@ Switches marked **Network** talk to something outside the app, like VRChat, a we
 
 The buttons at the top switch several at once: **Everything**, **No VRChat**, **No stream tools** and **Shockers only**. A chain that uses something you switched off still runs the rest of its parts.
 
+
+**New: VRChat log** reads VRChat's own log on this PC, for the [Instance](#instance) page and for the [VRChat event](#vrchat-event) chains. It starts off. See [VRChat log](#vrchat-log).
 ## Command Log Center
 
 ![Command Log Center](/docs-images/rust/command-log-center.png)
 
-**New.** Every log the app keeps, live, in one place: App and OSC, PiShock and OpenShock, OwO, VRChat account, and in Stream Connector also Joystick TV events and TikTok, Streamer.bot and the local API. You only see the logs for the parts you have switched on.
+**New.** Every log the app keeps, live, in one place, each part in its own log: App, OSC and live touch, Chains, PiShock and OpenShock, Intiface, Lovense, GiggleTech, DG-LAB and serial devices, OwO, VRChat account, and in Stream Connector also Joystick TV events, TikTok, Streamer.bot and the local API, and Overlays and printer. You only see the logs for the parts you have switched on.
 
-- Each log has its own **Show debug lines** switch for the detail.
+- The PiShock, OwO, Joystick TV and stream logs show two feeds: what came in or went out first, then the **App log** for that part.
 - **Clear** empties the screen only. The saved log keeps every line, and **Save Log File** on Support writes it to a file.
 
 ## Support
@@ -739,6 +866,16 @@ Help, news and updates.
 **Support Docs**, **Changelog** and **Join Discord** open in your browser. **Setup Assistant** opens the assistant again. **Check for Updates** looks for a newer version; with the **Update check** switch on under [Features](#features), the app also checks once a day when it starts. It never downloads or installs anything itself: an update opens its download page. **Save Log File** writes the last two days of the log to a text file, without your logins, keys or email, so you can send it to us when something goes wrong.
 
 **Open-source software**, at the bottom, lists every library the app is built with, and its license.
+
+### Backup
+
+![Backup](/docs-images/rust/backup.png)
+
+On **Support**. **Save a Backup** puts your chains on every avatar, your settings, overlays, sounds and pictures in one file. Use it to move to another PC, or before you change a lot.
+
+- Your logins stay out unless you tick **Put my logins in it too**. Leave that off if you share the file with anyone. Your license key is never in it.
+- **Restore** is next to each backup, and **Open a Backup File** picks one from somewhere else. You see what's in it first. It happens the next time you open the app, and what you had before moves to the app's backup folder.
+- Backups are normal `.tar` files in `backup/settings`, in the app's folder. Windows can open them, so you can look inside.
 
 ### PiShock troubleshooting
 

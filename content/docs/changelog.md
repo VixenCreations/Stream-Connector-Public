@@ -10,6 +10,8 @@ The new Rust version has its own progress page: [Rust Rewrite](/docs/rust-rewrit
 * **Feature:** Configuration has an Accessibility window. The app can read out what the mouse points at, with the voices on your PC, and it has an easy-to-read font (OpenDyslexic comes with the app), bigger and bolder text, colorblind colors, high contrast, less movement, and Dyslexia Friendly and Low Vision presets. The font, text size, colors and movement change the next time you open the app.
 * **Bugfix:** When a shocker was no longer shared with you on PiShock, every chain that still had it filled the log with errors, many times a minute. The app now skips it and tells you once which one it is. The chain editor shows it as "not on your PiShock account now", so you can untick it.
 * **Improvement:** The app now connects to the OwO vest, Intiface Central and TikFinity only once one of your chains uses them. Before, it looked for an OwO vest on your network twice a second, even if you didn't have one.
+* **Bugfix:** TikFinity couldn't see the app's chains, because TikFinity now asks from its own website and the app turned it away. It's let in now.
+* **Improvement:** When there's no exported chain file yet, Import Chains now says where the file goes, instead of "Export file not found."
 
 ## v7.6.8
 * **Heads up:** Chains that follow an avatar parameter, like a boop or a headpat, can feel a lot stronger now. They did little or nothing before, so check their power.

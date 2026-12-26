@@ -31,10 +31,10 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Toy sensors | Built | Squeeze, press or move a toy to start a chain or move something on your avatar. Checked against stand-ins, not a real toy yet |
 | Serial devices | Built | Your own USB builds, TCode strokers and OpenShock hubs, in chains and live touch. Not tried with real ones yet |
 | Discord presence | Done | |
-| Chatbox | Built | Messages that take turns, and messages from chains. Testers are trying it in VRChat |
+| Chatbox | Built | Messages that take turns, and messages from chains. Testers are trying it in VRChat. New in the 1.1.0 test app: Format my messages for me, and the `{people}` and `{region}` codes |
 | VRChat inputs, size, avatar switch and camera | Built | Chain sections. Not tried in VRChat yet |
 | Joystick TV | Built | New in the Rust app, with goals, tip for time and timers. Tips and chat commands are used on live streams. Goals, tip for time and timers still need a try |
-| Stream overlays | Built | 19 overlays for OBS, with your own words, pictures, sounds and chat commands. Testers are trying them now |
+| Stream overlays | Built | 19 overlays for OBS, with your own words, pictures, sounds and chat commands. Testers are trying them now. New in the 1.1.0 test app: Now visiting shows how many are there, and `!where` |
 | Live reaction | Built | Your webcam on stream when a chain goes off. Tried with a real webcam, not in OBS yet |
 | Printing | Built | Notes from chains, on normal and receipt printers. Not tried with a real printer yet |
 | License | Built, off for now | A Free tier, a 7-day trial of everything, and Pro and Lifetime keys for each app. It turns on for the first release |
@@ -44,11 +44,14 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Streamer.bot and local API | Built | The same events and addresses as the Python app. Follows, subs, raids and cheers can also run any chain you pick. Checked against stand-ins, not the real Streamer.bot yet |
 | Backup and restore | Built | One file with your chains, settings, overlays, sounds and pictures. Not tried by testers yet |
 | Features | Built | Switch off what you don't use, and the app hides it and skips it. On a new install, everything that uses a network starts off |
-| VRChat account | Built, coming next | Sign in on VRChat's own page for your world in the chatbox and on stream, boops and world invites. Not tried in VRChat yet |
-| Extras in chains | Built, coming next | Dolly shots, eyes, faces, poses, media keys, boops and world invites. Not tried in VRChat yet |
-| Hand gestures and the safeword | Built, coming next | A gesture can start a chain or stop everything. Not tried in VRChat yet |
-| VR body tracking and sleep mode | Built, coming next | Virtual tracker poses, couple poses, sleep mode and saved camera paths. Not tried in VRChat yet |
-| Heart rate | Built, coming next | A Bluetooth band or Pulsoid, with a stop line for your devices. Not tried with a real band yet |
+| VRChat account | Built | Sign in with your email or username, password and two-factor code, behind a clear warning, for your world in the chatbox and on stream, boops and world invites. Signed in on a tester's PC; the rest isn't tried in VRChat yet |
+| Extras in chains | Built | Dolly shots, eyes, faces, poses, media keys, boops and world invites. Not tried in VRChat yet. New in the 1.1.0 test app: set your VRChat status from a chain |
+| Hand gestures and the safeword | Built | A gesture can start a chain or stop everything. Not tried in VRChat yet |
+| VR body tracking and sleep mode | Built | Virtual tracker poses, couple poses, sleep mode and saved camera paths. Not tried in VRChat yet |
+| Heart rate | Built | A Bluetooth band or Pulsoid, with a stop line for your devices. Not tried with a real band yet |
+| VRChat log | Built | Who's in your instance, read from VRChat's own log, with chains for joins, leaves, stickers, photos, portals, vote kicks and resets. Tried on a real log. New in the 1.1.0 test app |
+| VRChat pages | Built, coming next | Worlds with every tag and AI filter, Instance, Friends, Groups, My Stuff and Safety, with right-click menus. Used with a real VRChat account in the 1.1.0 test app. Coming in 1.2.0: the whole friends list, favorite groups, uploads, sections and sorting in My Stuff, VRChat's own world lists, liking or disliking worlds, and instance search |
+| Right-click menus | Built | Copy, paste and each row's own buttons, everywhere in the app. New in the 1.1.0 test app |
 
 ### Screens
 
@@ -57,16 +60,54 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | OSC Controls | Done | Your avatar's parameters, sending, the filter manager and Save Layout |
 | Chain Controls | Done | Running chains, a Now running board of what's running and what's waiting, starter chains (with sets for your avatar), the on/off switch, delete, groups, import, export, Clear Queue, and the chain editor with every device's settings and pattern tables |
 | OwO Controls | Test screen | For trying the vest and your sensation files |
-| Stream Toys | Built | The overlays with their words, pictures, sounds and chat commands, goals and tip for time, Joystick TV with its timers, and the printer. Stream Connector only |
+| Overlays, Joystick Tools and Extras | Built | What was Stream Toys, now three screens: the overlays with their words, pictures, sounds and chat commands, Joystick TV's goals, time bank and timers, and the printer. Stream Connector only |
 | Features | Built | A switch for each part of the app, with a Network tag on the ones that connect to something, and quick picks like No VRChat |
-| Configuration | Done | Your logins, Intiface toys, GiggleTech units, DG-LAB pairing, Lovense toys, toy sensors, serial devices, backups, addresses and ports, colors, and the Discord presence switch. Coming next: heart rate, and a Connections tab with your VRChat account, TikTok, Streamer.bot, the local API and Joystick TV |
-| Command Log Center | Built, coming next | Every log in one place, each with its own debug switch |
+| Devices, App Connections, Streamer Connections and Networking | Built | What was Configuration, now four screens: your devices and PiShock login, VRChat, Discord and Intiface, your stream services, and the addresses and ports. Backup moves to Support, and Appearance joins Accessibility |
+| Command Log Center | Built | Every log in one place, a log for each part of the app, each with its own debug switch |
 | Shock Controls | Done | PiShock and OpenShock: Emergency Stop, the strongest shock limit, claiming shared devices, refreshing devices, a Test button for each device, and the USB hub card |
-| Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, Save Log File, PiShock troubleshooting, What does what with the live touch shapes and the VRChat OSC list, and the licenses of the open-source parts. Coming next: quick fixes for when VRChat doesn't do what you expect |
-| Automations | Built | AFK helper, face automation, reminders, outfit presets and the panic hotkey. Coming next: the gesture safeword, VR body and sleep mode, Send to your avatar, and camera paths |
-| Chatbox | Built | Your messages, how long each one stays up, in turn or at random, and Send Now |
+| Support | Built | Links to the guides, this page and our Discord, Check for Updates, the setup assistant, Save Log File, PiShock troubleshooting, What does what with the live touch shapes and the VRChat OSC list, quick fixes for when VRChat doesn't do what you expect, and the licenses of the open-source parts |
+| Automations | Built | AFK helper, face automation, reminders, outfit presets, the panic hotkey, the gesture safeword, VR body and sleep mode, Send to your avatar, and camera paths |
+| Chatbox | Built | Your messages, how long each one stays up, in turn or at random, Send Now, and Format my messages for me |
+| VRChat: Worlds, Instance, Friends, Groups, My Stuff and Safety | Built, coming next | New screens for your VRChat account and the VRChat log, in the 1.1.0 test app. More comes in 1.2.0. Both apps |
 
 ## Progress log
+
+### 2026-12-26
+
+The test app is version 1.2.0, again with every feature unlocked for our beta testers. The new lists and uploads haven't been tried with a real VRChat account yet.
+
+- Friends lists your whole friends list, offline too, with a search box and the day each offline friend was last on. [What it shows](/docs/rust-app-guide#friends)
+- My Stuff follows your VRChat favorite groups, splits avatars, prints and items into sections, has a search box, and adds a Gallery tab for your pictures and profile icons. [What it shows](/docs/rust-app-guide#my-stuff)
+- Upload prints, stickers, emoji, animated emoji, gallery pictures and profile icons, behind their own opt-in switch. The app shapes each picture the way VRChat takes it and shows it to you first. [How it works](/docs/rust-app-guide#upload-to-vrchat)
+- Calls to VRChat wait their turn, 1.5 seconds apart, and when VRChat asks the app to slow down, it waits at least as long as VRChat asks.
+- Like or dislike a world, the way VRChat does, from its right-click menu, its details or Instance. Your rating shows on the world's card, and **Worlds I liked** and **Worlds I disliked** list the worlds you rated. [How it works](/docs/rust-app-guide#like-and-dislike)
+- Worlds has VRChat's own lists, like Spotlight and Trending, the worlds you made, the Trending and Hottest sorts, iPhone and iPad, and filters that leave out Community Labs, a platform or the worlds you disliked.
+- Friends sorts by name, status or last seen, and each My Stuff tab by name or date.
+- Instance has **Find an instance**: open instances from VRChat by world, category, vibe, region, platform, people and order, or VRChat's busiest list. A world's right-click menu finds its open instances too. [How it works](/docs/rust-app-guide#instance)
+- Pictures load at the sizes vrchat.com uses, and world lists ask only for worlds the current VRChat client can open, as vrchat.com does.
+- Fixed: prints and some item pictures didn't show, and calls made at the same moment could reach VRChat together instead of 1.5 seconds apart.
+- Fixed: the Friends page stayed on Loading while another window was open.
+
+Built after 1.2.0, so not in the test app yet:
+
+- Copy and Paste for chains: copy a chain, then paste it onto any avatar as many times as you like. A copy arrives switched off. [How it works](/docs/rust-app-guide#chain-controls)
+- A new Storage page under Configuration: where the picture cache, backups and log files live, and saving stickers, prints, emoji and photos from VRChat by themselves. [How it works](/docs/rust-app-guide#storage)
+- VRChat pages open faster. Pictures no longer wait behind other calls to VRChat, each one is kept on your PC once it's shown, and lists are kept for a short while. The Friends lists open and close, and only the open ones load.
+- Profiles show much more: banner, trust rank, languages, badges, links, where they are, their groups and the friends you share. [What it shows](/docs/rust-app-guide#friends)
+- TikTok can start chains on likes, shares, joins, a viewer's first message or gift, emotes, treasure chests, questions, battles, super fans, a number of viewers and your stream ending. [How it works](/docs/rust-app-guide#stream-event)
+- The Command Log Center shows the lines that matter, so the Show debug lines switches are gone.
+- Fixed: TikFinity couldn't see the app, because TikFinity now asks from its own website and the app turned it away.
+- Fixed: the world details in the chatbox stayed empty when you were already in a world as you signed in.
+- Fixed: with Format my messages for me on, two details typed side by side now get your divider between them.
+
+Version 1.1.0 came out earlier the same day. Its VRChat pages have been used with a real VRChat account; the rest hasn't been tried in VRChat yet.
+
+- Six new VRChat pages, in both apps: **Worlds** searches every world by name and by every tag, including how its author says AI was used, **Instance** shows who's in your world, **Friends**, **Groups**, **My Stuff** and **Safety**. Right-click a world or a person for more, like saving a world to your own list or blocking someone. [What they do](/docs/rust-app-guide#vrchat-pages)
+- **VRChat log** (a new switch under Features) reads VRChat's own log on your PC for who's in your instance. New chain events: someone joins or leaves, a sticker, a VRChat photo, a portal, a vote kick, an instance reset, a friend coming online, an invite, an invite request and a friend request.
+- A chain can set your VRChat status, the chatbox has `{people}` and `{region}`, the Now visiting overlay shows how many are there, and viewers can type `!where`.
+- Fixed: pressing Save on the Chatbox while another chatbox request was still waiting did nothing.
+- Right-click menus everywhere: Cut, Copy and Paste in text boxes, the buttons of a row or card, and Copy for any text, log line or whole log. [How it works](/docs/rust-app-guide)
+- Safety splits blocks, mutes and hides by kind, adds the avatars you hid for everyone, and has a search box.
 
 ### 2026-12-25
 
@@ -77,8 +118,12 @@ The test app is version 1.0.1. Our beta testers get it with every feature unlock
 - Select Chains changes many chains at once: on or off, strength, time, device parts, avatar, delay and queue, find and replace, and delete, with Undo. [How it works](/docs/rust-app-guide#change-many-chains)
 - Convert a chain's device part to another device, like Intiface to Lovense, with its pattern and toys. [How it works](/docs/rust-app-guide#convert-between-devices)
 - A chain's Lovense part can play a pattern now, not only one steady buzz.
-- The VRChat sign-in asks for a two-factor code when VRChat wants one, instead of signing you out without a word. You can also sign in with your email and password, after a clear warning that VRChat's rules don't allow it. [How to set it up](/docs/rust-app-guide#vrchat-account)
+- The VRChat sign-in now takes your email or username and your password, with a two-factor code when VRChat asks for one, behind a clear warning that VRChat's rules don't allow it. The browser sign-in is gone, because it never worked for this app. [How to set it up](/docs/rust-app-guide#vrchat-account)
+- The Command Log Center gives each part of the app its own log: OSC and live touch, Chains, Intiface, Lovense, the other devices, and Overlays and printer have new ones, so App only shows the app itself.
 - When a Lovense toy can't be reached, the log says once why, and a Scan that finds a waiting toy connects it right away.
+- The menu is regrouped into Panels, Tools, Configuration and Help. Devices, App Connections, Streamer Connections and Networking replace Configuration, Stream Toys is now Overlays, Joystick Tools and Extras, Backup moved to Support, and Appearance is part of Accessibility. [Where things are](/docs/rust-app-guide)
+- The Chatbox can format your messages for you: details that are empty right now are left out, extra spaces go, and a long message is shortened at a word so VRChat never cuts it off. [How it works](/docs/rust-app-guide#chatbox)
+- Fixed: Heart rate wiped a stop line or Pulsoid token you were typing, and a reminder you removed came back when another Automations setting changed. A save error you can't see on screen now pops up too.
 
 ### 2026-12-24
 
