@@ -16,7 +16,7 @@ The setup assistant opens the first time you start the app. Open it again any ti
 
 It walks you through seven steps, and skips the ones you don't need:
 
-1. **Easy to read:** read aloud, Dyslexia Friendly, a font and a bigger text size, before anything else. More in [Accessibility](#accessibility).
+1. **Easy to read:** read aloud, Dyslexia Friendly, a font, a bigger text size, colorblind colors and high contrast, before anything else. More in [Accessibility](#accessibility).
 2. **What you use:** switch on what you need, like VRChat, your toys or the stream tools. Anything marked **Network** starts off on a new install, so the app connects to nothing you didn't pick. You can change it later under [Features](#features).
 3. **VRChat:** checks that VRChat and the app can talk over OSC.
 4. **Your avatar:** shows the avatar you're wearing, how many OSC controls it has, and its touch zones. Live touch chains react to touches on those zones.
@@ -84,10 +84,45 @@ Your saved chains. A chain is what happens when something triggers it: a tip, a 
 - A chain with a [keyboard key](#keyboard-key) shows it on its card, so you can run it from any program.
 - Chains are grouped by avatar. A chain with OSC steps only runs on the avatar it was made for.
 - **Create Chain** opens the [chain editor](#chain-editor). **Edit** and **Delete** sit on each card.
+- **New:** **Select Chains** changes many chains at once. More in [Change many chains](#change-many-chains).
 - **Export Chains** and **Import Chains** move chains between PCs or share them.
 - **Clear Queue** stops the running chain and every device, drops the chains that were still waiting, and turns your avatar's fluid toggles off.
 - **Pause live touch while chains run** is on at first: when a tip, command or other trigger runs your devices, live touch waits until those chains are done, then carries on.
 - **Now running** shows what's going on right now. **Running** lists the chain the queue is working on, chains that run right away, and live touch chains driving your devices, each with how long it's been going. **Up next** numbers the waiting chains in the order they'll run. A chain stays under Running until its device buzz and timers finish.
+
+### Change many chains
+
+**New.** Press **Select Chains**, and a tick box shows on every chain. Tick the ones you want, pick a change, then press **Apply**. **Tick All** ticks every chain in the open groups.
+
+![Change many chains](/docs-images/rust/chain-bulk.png)
+
+| Change | What it does |
+|---|---|
+| Switch off, Switch on | Every ticked chain. The Free tier still runs 3 at once, so the rest stay off |
+| Change strength | **Set to** gives every device part the same power. **Scale by** changes each one by a percent: 50 is half as strong, 120 a bit stronger. Live caps change with it, and a pattern keeps its shape |
+| Change time | **Set to** makes every part run that many seconds, and a whole pattern last that long. **Scale by** 200 doubles every time |
+| Switch device parts on or off | One kind of device in every ticked chain, like PiShock off for a calm stream. Switching on only touches chains that already have that part |
+| Convert one device to another | See [Convert between devices](#convert-between-devices) |
+| Copy to an avatar, Move to an avatar | Any avatar you've worn or that has chains. A copy whose name is taken gets "(copy)". Check chains with OSC steps on the new avatar, because its parameters may differ |
+| Delay and queue | The delay between steps and **Queue mode**. Leave a box empty to keep each chain's own |
+| Find and replace text | Words in chain names and chatbox text, and in Stream Connector printer and overlay text too. Tick **Match capitals** to replace only exact matches. Two chains never end up with the same name |
+| Delete | Asks you to press again before it deletes |
+
+- **Undo** puts back your last change, even a delete. Only the last one.
+- Close the chain editor first.
+- It's free on every tier.
+
+### Convert between devices
+
+**New.** Moved your toys from Intiface Central to the app's own Lovense connection, or swapped one device for another? Tick the chains, pick **Convert one device to another**, then **From** and **To**.
+
+![Convert between devices](/docs-images/rust/chain-convert.png)
+
+- The power, time, live touch shape and pattern move to the new device part. The old part is switched off, not deleted, and **Undo** puts it all back.
+- **Intiface and Lovense** keep patterns both ways and find your toys by name: a Lush on Intiface becomes your Lush on Lovense. Add the toy on **Configuration** first, or the app tells you to tick it later.
+- Other devices get one steady step at the pattern's strongest power, for the pattern's whole time.
+- **PiShock and DG-LAB** parts come in switched off, with PiShock set to **Vibrate**. Check them in the chain editor, then switch them on.
+- The message after **Apply** lists anything to check, like toys to tick.
 
 ### Starter chains
 
@@ -248,7 +283,12 @@ Pick channel A, B or both, and set **Power**, **Strength cap** (0 to 200), **Fre
 
 ![Chain editor: Lovense](/docs-images/rust/chain-editor-lovense.png)
 
-Tick the toys connected over your PC's Bluetooth and set **Power**, **Live cap** and **Seconds**. Every motor on a toy runs at the same power.
+Tick the toys connected over your PC's Bluetooth. **Mode** picks how they run:
+
+- **Steady:** one **Power** for a number of **Seconds**.
+- **New:** **Pattern** plays a list of steps, each with its own **Power**, **Seconds** and **Pause**, a rest with the toys off before the next step. **Up** moves a step earlier, **Copy** adds a copy right after it, and **Add step** copies the last one. A pattern holds up to 64 steps.
+
+**Live cap** is the most a live VRChat touch may drive them. Live touch chains follow the touch, so their mode is greyed out. Every motor on a toy runs at the same power.
 
 ### Serial
 
@@ -406,11 +446,19 @@ TikTok, Streamer.bot, the local API, Joystick TV and Going live are in Stream Co
 **New.** Sign in to VRChat to show your world in the chatbox and on stream, run chains when you join a world or a friend boops you, boop friends, and get invites to random worlds.
 
 1. Switch on **VRChat account** under [Features](#features).
-2. On **Configuration > Connections**, press **Sign In**. The app shows a code.
+2. On **Configuration > Connections**, press **Sign In in Browser**. The app shows a code.
 3. Press **Open the VRChat Page**, or **Copy Link** and open it yourself, and approve the sign-in on VRChat's own page. If the page asks for a code, it's the one the app shows.
-4. Once you're in, the panel shows the world you're in, its picture, who made it and the kind of instance.
+4. If VRChat then asks for a two-factor code, the panel shows a **Code** box. Type the code from your authenticator app or your email, or a recovery code, and press **Verify**. The code goes to VRChat and is never saved.
+5. Once you're in, the panel shows the world you're in, its picture, who made it and the kind of instance.
 
-You never type your password into this app. The sign-in stays on this PC, locked to your Windows account, and never goes into a backup. **Sign Out** ends it. VRChat doesn't make or support this app.
+This way you never type your password into the app. The saved sign-in stays on this PC, encrypted so only your Windows user can read it, and never goes into a backup. There's no Windows sign-in. **Sign Out** ends it. VRChat doesn't make or support this app.
+
+**New: sign in with your password instead.** Open **Sign in with your email and password instead** under the panel, and read the warning first, because VRChat's rules don't allow apps to ask for your password:
+
+- [VRChat Creator Guidelines, section "API Usage / Bots"](https://hello.vrchat.com/creator-guidelines#api-usage): apps must not ask you for your VRChat login, and must never ask for or keep your username, password or session. VRChat says it will moderate the app's maker and everyone who uses an app that breaks these rules.
+- [VRChat Terms of Service](https://hello.vrchat.com/legal), section 13.2 "Prohibited Conduct", items i and j: no getting around VRChat's security features, and no reaching VRChat through tools it doesn't provide.
+
+**Signing in with your password can get your VRChat account moderated, up to a ban, and that risk is yours.** **Sign In in Browser** does the same thing without your password. If you still want it, tick **I've read this and accept the risk to my VRChat account**, type your email or username and your password, and press **Sign In With Password**. The password goes straight to VRChat once, and the app never saves it or writes it to the log. If VRChat asks for a two-factor code, the **Code** box follows.
 
 ### Addresses and ports
 
@@ -431,18 +479,23 @@ Pick how the app looks, under **Configuration > Appearance**.
 
 ## Accessibility
 
-**New.** Have the app read to you, and make the text easier to read. Open **Accessibility** at the bottom of the menu, or go to **Configuration > Accessibility**. The setup assistant asks about it first too.
+Have the app read to you, and make the text easier to read and see. Open **Accessibility** at the bottom of the menu, or go to **Configuration > Accessibility**. The setup assistant asks about it first too.
 
 ![Accessibility](/docs-images/rust/accessibility.png)
 
-- **Read aloud:** tick **Read out what the mouse points at**, then point at a button, a box or some text. After a moment the app reads it, with its tip. It can also read where the keyboard is and the messages that pop up. Pick the voice, speed and volume, and press **Esc** to stop. It uses the voices on your PC, so nothing goes online. Windows Settings, Time and language, Speech adds more voices.
+- **Read aloud:** tick **Read out what the mouse points at**, then point at a button, a box or some text. After a moment the app reads it, with its tip. It can also read where the keyboard is and the messages that pop up. Pick the voice, speed and volume, and press **Esc** to stop. It uses the voices on your PC, so nothing goes online. Windows Settings, Time and language, Speech adds more voices. **New:** tick **Only read while Ctrl is held** to keep it quiet until you want it, or **Read text I highlight** to hear any text you select.
 - **Dyslexia Friendly** sets Verdana, more space between letters, words and lines, text lined up on the left, a cream tint and a clear outline. Change any of it afterwards.
+- **New:** **Low Vision** sets bigger text, high contrast, bolder text, bigger buttons, a clear outline and shapes as well as colors.
+- **New:** **Colorblind colors** gives on, waiting and off colors you can tell apart. Pick green-weak, red-weak or blue-yellow, or **No colors** for a grey app. **Shapes as well as colors** adds a tick, a circle or a cross to each status and message, and underlines links. The overlays in OBS keep their own colors.
+- **New:** **High contrast**, **Bolder text** and **Bigger buttons and boxes** make everything easier to see and to hit.
 - **Font:** OpenDyslexic comes with the app. Verdana and Tahoma are on every Windows PC, and **Another font on this PC** takes any font you've installed, like Lexend.
 - **Text size** makes the whole app bigger, buttons too.
 - **Reading tint** puts a soft color over the app. The **Reading ruler** dims everything above and below your mouse, so you keep your place.
-- **Less movement** stops the app's animations, and **Clear focus outline** shows where the keyboard is. The overlays have their own **Less movement** switch.
+- **Less movement** stops the app's animations, and **Clear focus outline** shows where the keyboard is. The overlays have their own **Less movement** switch. **New:** **Keep pop-up messages for** sets how long messages stay, and pointing at one keeps it open.
 
 ![Dyslexia Friendly with OpenDyslexic](/docs-images/rust/dyslexia-friendly.png)
+
+![Low Vision with green-weak colors](/docs-images/rust/low-vision.png)
 
 ## Automations
 
@@ -545,7 +598,7 @@ The overlays only work on your own PC. Nothing outside it can open the links.
 
 ### Holiday overlays
 
-**New.** Four overlays for the holidays, in the **Holidays** group on the left. They work for any holiday, not only Christmas.
+Four overlays for the holidays, in the **Holidays** group on the left. They work for any holiday, not only Christmas.
 
 ![The holiday overlays](/docs-images/rust/holiday-overlays.png)
 

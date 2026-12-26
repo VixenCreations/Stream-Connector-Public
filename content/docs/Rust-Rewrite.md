@@ -1,6 +1,6 @@
 Stream Connector and VixForge Haptics Nexus are being rebuilt in Rust, with a new window. The aim is the same features and the same saved data on a faster, steadier base. This page shows where it's at.
 
-> The first release, version 1.0.0, is planned for January 2, 2027. It isn't out yet, so there's nothing to download: testers are trying it first. The current app stays free and keeps getting fixes.
+> The first release is planned for January 2, 2027. It isn't out yet, so there's nothing to download: testers are trying it first. The current app stays free and keeps getting fixes.
 
 The [Rust App Guide](/docs/rust-app-guide) has a picture of every screen and step-by-step tutorials.
 
@@ -37,7 +37,7 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Stream overlays | Built | 19 overlays for OBS, with your own words, pictures, sounds and chat commands. Testers are trying them now |
 | Live reaction | Built | Your webcam on stream when a chain goes off. Tried with a real webcam, not in OBS yet |
 | Printing | Built | Notes from chains, on normal and receipt printers. Not tried with a real printer yet |
-| License | Built, off for now | A Free tier, a 7-day trial of everything, and Pro and Lifetime keys for each app. It turns on in 1.0.0 |
+| License | Built, off for now | A Free tier, a 7-day trial of everything, and Pro and Lifetime keys for each app. It turns on for the first release |
 | Update check | Built | On the Support screen. It shows new builds once the new app is released |
 | Automations | Built | AFK helper, face automation, reminders, outfit presets and a panic hotkey. A tester has used the hotkey. The rest isn't tried in VRChat yet |
 | TikTok, through TikFinity | Built | Gifts, subscribers, diamond totals, follows and chat commands. Not tried on a real LIVE yet |
@@ -67,6 +67,18 @@ The new app reads the same `saved/app.db`, so your chains, controls and settings
 | Chatbox | Built | Your messages, how long each one stays up, in turn or at random, and Send Now |
 
 ## Progress log
+
+### 2026-12-25
+
+The test app is version 1.0.1. Our beta testers get it with every feature unlocked, before the license check comes back. None of this has been tried in VRChat or on a real stream yet.
+
+- Four holiday overlays: Holiday sky, Holiday tree, Gift box and Countdown fireworks, with `!tree`, `!gift`, `!countdown` and `!snow`. Stream Connector only. [What they do](/docs/rust-app-guide#holiday-overlays)
+- Accessibility: the app can read out what the mouse points at, with the voices on your PC. It has Dyslexia Friendly and Low Vision presets, OpenDyslexic, bigger text, more space between letters, words and lines, a reading tint and ruler, colorblind colors, shapes as well as colors, high contrast, bolder text and bigger buttons. [How to use it](/docs/rust-app-guide#accessibility)
+- Select Chains changes many chains at once: on or off, strength, time, device parts, avatar, delay and queue, find and replace, and delete, with Undo. [How it works](/docs/rust-app-guide#change-many-chains)
+- Convert a chain's device part to another device, like Intiface to Lovense, with its pattern and toys. [How it works](/docs/rust-app-guide#convert-between-devices)
+- A chain's Lovense part can play a pattern now, not only one steady buzz.
+- The VRChat sign-in asks for a two-factor code when VRChat wants one, instead of signing you out without a word. You can also sign in with your email and password, after a clear warning that VRChat's rules don't allow it. [How to set it up](/docs/rust-app-guide#vrchat-account)
+- When a Lovense toy can't be reached, the log says once why, and a Scan that finds a waiting toy connects it right away.
 
 ### 2026-12-24
 

@@ -186,6 +186,21 @@ and the update check.
 
 ---
 
+## Accessibility
+
+**Configuration > Accessibility** makes the app easier to read and use:
+
+- Read aloud: point at a button, a box or some text, and the app reads it with its tip, using the voices on your PC, so nothing goes online. Press Esc to stop
+- Read only while Ctrl is held, read where the keyboard is, and set the wait, speed and volume
+- An easy-to-read font: OpenDyslexic comes with the app, and Verdana, Tahoma or any font on your PC work too
+- Bigger text and bolder text
+- Colorblind colors for green-weak, red-weak and blue-yellow, or no colors at all
+- High contrast and less movement
+- Dyslexia Friendly and Low Vision presets
+- The font, text size, colors and movement change the next time you open the app. Reading aloud works right away
+
+---
+
 ## External API
 
 - Native Streamer.bot integration
